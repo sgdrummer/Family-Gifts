@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gift List">
+<meta name="theme-color" content="#E3ECF4">
+<title>Family Gift List</title>
+<script>
+/* Firebase config for this app. These values are meant to be public:
+   the database rules are what protect the lists.
+   Set it to null to run the page as a demo with made-up people. */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD960Ar5DjMnUqaiH1Tt94vEZdlEQ23eO0",
+  authDomain: "family-gift-list-97021.firebaseapp.com",
+  projectId: "family-gift-list-97021",
+  storageBucket: "family-gift-list-97021.firebasestorage.app",
+  messagingSenderId: "729759225878",
+  appId: "1:729759225878:web:648151a9f23510ae523d37"
+};
+/* ============================================= */
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Grandstander:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E3ECF4;--card:#fff;--ink:#1D2B4F;--soft:#53618A;--line:#C9D5E3;--red:#B8203A;--pine:#1B6A4C;--pinebg:#DDF1E7;--gold:#FFF0C2;--goldink:#6B4B00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+h1,h2,h3,.name{font-family:Grandstander,Figtree,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2rem;font-weight:800}h2{font-size:1.3rem;font-weight:700}
+p{margin:0}.soft{color:var(--soft)}.small{font-size:.9rem}
+.wrap{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;background:#fff;border:1.5px solid var(--line)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.link{background:none;border:0;padding:8px 4px;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2F6FDE;outline-offset:2px}
+input,textarea{width:100%;padding:11px 12px;border:1.5px solid #9AABC4;border-radius:10px;background:#fff;min-height:46px}
+label{display:block;font-weight:600;margin-top:14px}label input,label textarea{margin-top:5px;font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;border-radius:0;padding:10px 12px;color:var(--soft);margin-bottom:-2px;border-bottom:3px solid transparent}
+.tabs button[aria-current=page]{color:var(--ink);border-color:var(--red)}
+/* wrapped presents */
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:34px 16px;padding-top:26px}
+.gift{position:relative;display:flex;align-items:flex-end;padding:0 10px 14px;min-height:170px;border:0;border-radius:5px;text-align:left;width:100%}
+.gift::before,.band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:20px;margin-left:-10px;background:var(--rib)}
+.gift::after{content:"";position:absolute;left:0;right:0;top:46px;height:20px;background:var(--rib)}
+.bow{position:absolute;top:-25px;left:50%;width:74px;margin-left:-37px;z-index:1;fill:var(--rib);stroke:rgba(0,0,0,.28);stroke-width:1.5}
+.tag{position:relative;z-index:1;background:#fff;color:var(--ink);width:100%;padding:10px 12px;border-radius:4px;overflow-wrap:anywhere}
+.tag .name{display:block;font-size:1.25rem;font-weight:700}.tag span:not(.name){font-weight:500;font-size:.88rem;color:var(--soft)}
+.band{position:relative;height:46px;border-radius:5px;margin:10px 0 18px}
+.p0{--rib:#F5C644;background:repeating-linear-gradient(45deg,#B8203A 0 14px,#A01830 14px 28px)}
+.p1{--rib:#E9435A;background:radial-gradient(#fff 3.5px,transparent 4px) 0 0/24px 24px,radial-gradient(#fff 3.5px,transparent 4px) 12px 12px/24px 24px #1B6A4C}
+.p2{--rib:#fff;background:repeating-linear-gradient(90deg,#2F5FB3 0 12px,#5C8BD9 12px 24px)}
+.p3{--rib:#1B6A4C;background:repeating-linear-gradient(0deg,rgba(184,32,58,.55) 0 12px,transparent 12px 32px),repeating-linear-gradient(90deg,rgba(184,32,58,.55) 0 12px,transparent 12px 32px),#FBE3E0}
+.p4{--rib:#B8203A;background:repeating-linear-gradient(135deg,#F5C644 0 10px,#FBDD86 10px 20px)}
+.p5{--rib:#F5C644;background:radial-gradient(#C9B3F0 5px,transparent 5.5px) 0 0/30px 30px #503A8C}
+.p6{--rib:#1D2B4F;background:conic-gradient(#8FD0C4 25%,#D7F1EC 0 50%,#8FD0C4 0 75%,#D7F1EC 0) 0 0/30px 30px}
+/* items */
+.items{list-style:none;margin:14px 0 0;padding:0;background:var(--card);border-radius:12px}
+.items li{padding:15px 16px;border-top:1px solid var(--line)}.items li:first-child{border:0}
+.items .t{font-weight:700;font-size:1.06rem;overflow-wrap:anywhere}.items .t+p{margin-top:2px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.items a{color:var(--red);font-weight:600;display:inline-block;padding:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.st{padding:7px 11px;border-radius:8px;font-weight:600;font-size:.94rem;background:var(--gold);color:var(--goldink)}
+.st.purchased{background:var(--pinebg);color:#124B35}
+.done .t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--soft)}
+.empty{background:#fff;border-radius:12px;padding:20px;margin-top:14px}
+section{margin-top:32px}.sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel{background:#fff;border-radius:14px;padding:22px;max-width:430px;margin:24px auto}
+.panel .main,.panel .full{width:100%;margin-top:16px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.seg button{padding:8px 4px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.err{color:var(--red);font-weight:600;margin-top:12px}.err:empty{display:none}
+.demo{background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.demo div{max-width:720px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.demo button{min-height:44px;padding:4px 13px;background:none;color:#fff;border-color:#7484AE}.demo button[aria-pressed=true]{background:#fff;color:var(--ink)}
+dialog{border:0;border-radius:16px;padding:22px;width:min(440px,calc(100vw - 24px));color:var(--ink)}dialog::backdrop{background:rgba(29,43,79,.55)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:calc(100vw - 32px)}
+</style>
+</head>
+<body>
+<div id="demo"></div>
+<main class="wrap" id="app"><p class="soft">Loading your lists…</p></main>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+const SDK='https://www.gstatic.com/firebasejs/13.5.1/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const passEmail=n=>[...new TextEncoder().encode(slugify(n))].map(b=>(b>=97&&b<=122)||(b>=48&&b<=57)?String.fromCharCode(b):'x'+b.toString(16)).join('')+'@giftlist.example.com';
+const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const safeUrl=u=>{u=(u||'').trim();if(!u)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+
+// phase: loading | out | join | in
+const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[]};
+const ui={tab:'home',open:null,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false};
+
+/* ---------- Demo store: made-up people, nothing saved ---------- */
+function demoStore(){
+  const n=Date.now();
+  const L=[['alex','Alex'],['jamie','Jamie'],['pat','Pat'],['robin','Robin'],['kid','Little Lou',1]].map(([id,name,m],i)=>({id,name,managed:!!m,by:m?'jamie':undefined,createdAt:i}));
+  const g=(id,listId,title,price='',note='',url='',addedBy=listId)=>({id,listId,title,price,note,url,addedBy,createdAt:n+(+id.slice(1))});
+  const db={items:[g('i1','alex','Wool socks','$18','Size large, any dark color'),g('i2','alex','Pour-over coffee kit','$45','','https://example.com'),
+    g('i3','jamie','Bird feeder','$30','The kind squirrels can’t reach'),g('i4','jamie','Cookbook stand','$25'),g('i5','jamie','Movie gift card'),
+    g('i6','pat','Garden kneeling pad','$22'),g('i7','kid','Wooden train set','$40','','','jamie'),g('i8','kid','Rain boots','','Toddler size 9','','jamie')],
+   secrets:[g('s9','jamie','Framed photo from the lake trip','','Splitting this would be great','','pat')],
+   claims:[{id:'i1',listId:'alex',title:'Wool socks',by:'jamie',status:'purchased'},{id:'i3',listId:'jamie',title:'Bird feeder',by:'pat',status:'purchased'},{id:'i4',listId:'jamie',title:'Cookbook stand',by:'robin',status:'reserved'}]};
+  let me='alex',k=100;
+  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),secrets:db.secrets.filter(x=>x.listId!==me),claims:db.claims.filter(x=>x.listId!==me)});render()};
+  const rm=(c,id)=>{const i=db[c].findIndex(x=>x.id===id);if(i>=0)db[c].splice(i,1)};
+  return {demo:true,start:push,viewAs(id){me=id;ui.open=null;push()},signOut(){toast('This is the demo, so there’s nothing to sign out of')},
+    async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:Date.now(),...d});push()},
+    async remove(c,id){rm(c,id);push()},
+    async claim(g,status){const c=db.claims.find(x=>x.id===g.id);if(c)c.status=status;else db.claims.push({id:g.id,listId:g.listId,title:g.title,by:me,status});push()},
+    async unclaim(id){rm('claims',id);push()},
+    async addList(name){L.push({id:'n'+k++,name,managed:true,by:me,createdAt:Date.now()});push()},
+    async removeList(id){db.items.filter(x=>x.listId===id).forEach(x=>rm('items',x.id));L.splice(L.findIndex(x=>x.id===id),1);push()},
+    async privacyCheck(){return 'demo'}};
+}
+
+/* ---------- Firebase store ---------- */
+async function fireStore(cfg){
+  const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
+  const app=A.initializeApp(cfg),auth=U.getAuth(app),db=F.getFirestore(app);
+  const {collection:col,doc,query,where,onSnapshot,getDoc,getDocs,updateDoc,deleteDoc,writeBatch,setDoc}=F;
+  const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+  const fail=e=>{console.error(e);if(auth.currentUser)toast('Can’t load the lists right now. Check your connection and reload.')};
+  let stops=[],per=new Map();
+  const stopAll=()=>{stops.forEach(f=>f());stops=[];per.forEach(p=>p.stop());per.clear()};
+  const merge=()=>{S.claims=[...per.values()].flatMap(p=>p.claims);S.secrets=[...per.values()].flatMap(p=>p.secrets);render()};
+  // Purchases are only ever requested for other people's lists. The database rules refuse your own.
+  const watchLists=()=>{
+    const ids=new Set(S.lists.map(l=>l.id).filter(id=>id!==S.me));
+    per.forEach((p,id)=>{if(!ids.has(id)){p.stop();per.delete(id)}});
+    ids.forEach(id=>{if(per.has(id))return;const p={claims:[],secrets:[]};per.set(id,p);
+      const un=['claims','secrets'].map(c=>onSnapshot(query(col(db,c),where('listId','==',id)),s=>{p[c]=rows(s);p[c+'Ready']=true;merge()},fail));
+      p.stop=()=>un.forEach(f=>f())});
+    merge();
+  };
+  const enter=()=>{stopAll();S.phase='in';S.ready=false;
+    stops.push(onSnapshot(col(db,'lists'),s=>{S.lists=rows(s);S.ready=true;watchLists()},fail));
+    stops.push(onSnapshot(col(db,'items'),s=>{S.items=rows(s);render()},fail));render()};
+  const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
+  return {
+    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[]});
+      if(!u){S.phase='out';return render()}
+      try{const d=await getDoc(doc(db,'lists',u.uid));if(d.exists())return enter();
+        if(!ui.joinName)ui.joinName=(u.displayName||'').split(' ')[0];S.phase='join'}
+      catch(e){console.error(e);ui.err='Can’t reach the gift list. Check your connection and reload.';S.phase='join'}
+      render()})},
+    signIn:(m,id,pw)=>U.signInWithEmailAndPassword(auth,enc(m,id),pw),
+    signUp:(m,id,pw)=>U.createUserWithEmailAndPassword(auth,enc(m,id),pw),
+    google:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),
+    reset:e=>U.sendPasswordResetEmail(auth,e),
+    signOut:()=>U.signOut(auth),
+    async join(name,code){const slug=slugify(name);
+      if((await getDoc(doc(db,'names',slug))).exists())throw{code:'name-taken'};
+      const b=writeBatch(db);b.set(doc(db,'names',slug),{uid:S.me});
+      b.set(doc(db,'lists',S.me),{name,slug,managed:false,code,createdAt:Date.now()});await b.commit();enter()},
+    save:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,addedBy:S.me,createdAt:Date.now()}),
+    remove:(c,id)=>deleteDoc(doc(db,c,id)),
+    claim:(g,status)=>S.claims.some(c=>c.id===g.id)?updateDoc(doc(db,'claims',g.id),{status}):setDoc(doc(db,'claims',g.id),{listId:g.listId,title:g.title,by:S.me,status,at:Date.now()}),
+    unclaim:id=>deleteDoc(doc(db,'claims',id)),
+    addList:name=>setDoc(doc(col(db,'lists')),{name,managed:true,by:S.me,createdAt:Date.now()}),
+    async removeList(id){await Promise.all(S.items.filter(x=>x.listId===id).map(x=>deleteDoc(doc(db,'items',x.id))));await deleteDoc(doc(db,'lists',id))},
+    // Asks the database for purchases on your own list. It must say no.
+    async privacyCheck(){let ok=true;for(const c of ['claims','secrets'])try{await getDocs(query(col(db,c),where('listId','==',S.me)));ok=false}catch(e){if(e.code!=='permission-denied')return 'error'}return ok?'ok':'exposed'}
+  };
+}
+
+/* ---------- Views ---------- */
+const listOf=id=>S.lists.find(l=>l.id===id);
+const nameOf=id=>id===S.me?'You':listOf(id)?.name||'Someone';
+const sorted=()=>[...S.lists].sort((a,b)=>(b.id===S.me)-(a.id===S.me)||(a.createdAt||0)-(b.createdAt||0));
+const paper=id=>'p'+([...S.lists].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).findIndex(l=>l.id===id)+7)%7;
+const byDate=a=>[...a].sort((x,y)=>(x.createdAt||0)-(y.createdAt||0));
+const BOW='<svg class="bow" viewBox="0 0 74 38" aria-hidden="true"><path d="M37 25C25 2 5-1 3 10c-2 12 18 19 34 15zM37 25C49 2 69-1 71 10c2 12-18 19-34 15z"/><path d="M33 24 20 37h9l9-11 8 11h9L41 24z"/><circle cx="37" cy="24" r="6"/></svg>';
+
+function details(g){const u=safeUrl(g.url);let h='';
+  if(g.price)h+=`<p class="soft">${esc(g.price)}</p>`;if(g.note)h+=`<p class="note soft">${esc(g.note)}</p>`;
+  if(u)h+=`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(new URL(u).hostname.replace(/^www\./,''))}</a>`;return h}
+function claimRow(g,c){
+  if(!c)return `<div class="row"><button class="main" data-act="claim" data-id="${g.id}" data-s="reserved">I’ll get this</button><button data-act="claim" data-id="${g.id}" data-s="purchased">Already bought it</button></div>`;
+  const mine=c.by===S.me,done=c.status==='purchased';
+  return `<div class="row"><span class="st ${done?'purchased':''}">${esc(nameOf(c.by))} ${done?'bought this':mine?'are getting this':'is getting this'}</span>${mine?`${done?'':`<button data-act="claim" data-id="${g.id}" data-s="purchased">Mark as bought</button>`}<button class="link" data-act="unclaim" data-id="${g.id}">${done?'Undo':'Never mind'}</button>`:''}</div>`}
+function editRow(g,c){return `<div class="row"><button data-act="edit" data-c="${c}" data-id="${g.id}">Edit</button><button class="link" data-act="del" data-c="${c}" data-id="${g.id}">Remove</button></div>`}
+
+function homeView(){return `<div class="gifts">${sorted().map(l=>{const its=S.items.filter(i=>i.listId===l.id),open=its.filter(i=>!S.claims.some(c=>c.id===i.id)).length,me=l.id===S.me;
+  const t=!its.length?'Nothing listed yet':me?`${its.length} ${its.length===1?'thing':'things'} listed`:open?`${open} of ${its.length} still needed`:'Everything’s covered';
+  return `<button class="gift ${paper(l.id)}" data-act="open" data-id="${l.id}">${BOW}<div class="tag"><span class="name">${esc(me?'Your list':l.name)}</span><span>${t}</span></div></button>`}).join('')}</div>
+  <section><button data-act="addlist">Add a list for someone without an account</button><p class="small soft" style="margin-top:8px">For kids, grandparents or pets. Anyone in the family can edit it and see what’s been bought.</p></section>`}
+
+function listView(l){const me=l.id===S.me,edit=me||l.managed,its=byDate(S.items.filter(i=>i.listId===l.id)),sec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>S.claims.find(c=>c.id===id);
+  const known=new Set([...its,...sec].map(i=>i.id)),gone=me?[]:S.claims.filter(c=>c.listId===l.id&&!known.has(c.id));
+  const li=(g,c)=>{const k=me?null:cl(g.id);return `<li class="${k?.status==='purchased'?'done':''}"><p class="t">${esc(g.title)}</p>${details(g)}${me?'':claimRow(g,k)}${(c==='items'?edit:g.addedBy===S.me)?editRow(g,c):''}</li>`};
+  return `<button class="link" data-act="back">All lists</button><div class="band ${paper(l.id)}"></div>
+  <div class="sechead"><h1>${esc(me?'Your list':l.name+'’s list')}</h1>${edit?`<button class="main" data-act="add" data-c="items">Add a gift</button>`:''}</div>
+  <p class="soft" style="margin-top:6px">${me?'Others can mark these as bought. You won’t see it when they do.':l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p>
+  ${its.length?`<ul class="items">${its.map(g=>li(g,'items')).join('')}</ul>`:`<div class="empty">${edit?'Add the first thing to this list. A link, size or color makes it easier to get right.':`${esc(l.name)} hasn’t added anything yet. You can still add a secret idea below.`}</div>`}
+  ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small">Someone claimed these before they were removed.</p><ul class="items">${gone.map(c=>`<li><p class="t">${esc(c.title)}</p>${claimRow(c,c)}</li>`).join('')}</ul></section>`:''}
+  ${me||l.managed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button data-act="add" data-c="secrets">Add a secret idea</button></div><p class="soft small" style="margin-top:6px">Gifts ${esc(l.name)} didn’t ask for. Everyone but ${esc(l.name)} can see these.</p>${sec.length?`<ul class="items">${sec.map(g=>li(g,'secrets')).join('')}</ul>`:''}</section>`}
+  ${l.managed&&l.by===S.me?`<section><button class="link" data-act="dellist" data-id="${l.id}">Delete this list</button></section>`:''}`}
+
+function shopView(){const mine=S.claims.filter(c=>c.by===S.me);
+  if(!mine.length)return `<div class="empty">Gifts you’re getting will show up here. Open someone’s list and tap “I’ll get this.”</div>`;
+  const left=mine.filter(c=>c.status!=='purchased').length;
+  return `<p class="soft">${left?`${left} left to buy`:'You’ve bought everything you said you would.'}</p>`+sorted().map(l=>{const cs=mine.filter(c=>c.listId===l.id);if(!cs.length)return'';
+   return `<section style="margin-top:22px"><h2>${esc(l.name)}</h2><ul class="items">${cs.map(c=>{const g=[...S.items,...S.secrets].find(i=>i.id===c.id);return `<li class="${c.status==='purchased'?'done':''}"><p class="t">${esc(g?.title||c.title)}</p>${g?details(g):'<p class="soft">Since taken off the list</p>'}${claimRow(g||c,c)}</li>`}).join('')}</ul></section>`}).join('')}
+
+function authView(){const m=ui.method,n=ui.isNew;
+  return `<div class="panel"><h1>Family Gift List</h1><p class="soft" style="margin-top:8px">${n?'Choose how you want to sign in from now on.':'Sign in the same way you did last time.'}</p>
+  <div class="seg" role="group" aria-label="Sign-in method">${[['code','Passcode'],['email','Email'],['google','Google']].map(([k,t])=>`<button data-act="method" data-m="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</div>
+  ${m==='google'?`<button class="main" data-act="google">Continue with Google</button><p class="err" role="alert">${esc(ui.err)}</p>`:
+  `<form data-form="auth">${m==='code'?`<label>Your first name<input name="id" autocomplete="username" required maxlength="40"></label>`:`<label>Email<input name="id" type="email" autocomplete="email" required></label>`}
+  <label>${m==='code'?'Passcode':'Password'}<input name="pw" type="password" minlength="6" required autocomplete="${n?'new-password':'current-password'}"></label>${n?`<p class="small soft" style="margin-top:6px">At least 6 ${m==='code'?'digits or letters. Don’t reuse a bank or phone PIN. It can’t be recovered, so save it on your phone.':'characters.'}</p>`:''}
+  <p class="err" role="alert">${esc(ui.err)}</p><button class="main">${n?'Create my sign-in':'Sign in'}</button></form>
+  ${m==='email'&&!n?'<button class="link" data-act="reset">Forgot your password?</button>':m==='code'&&!n?'<p class="small soft" style="margin-top:12px">Passcodes can’t be recovered. If you saved it on your phone, check your saved passwords.</p>':''}
+  <button class="full" data-act="new">${n?'I already have a sign-in':'First time here? Start here'}</button>`}</div>`}
+function joinView(){return `<div class="panel"><h1>Join the family</h1><p class="soft" style="margin-top:8px">You only do this once.</p><form data-form="join">
+  <label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(ui.joinName)}"></label>
+  <label>Family code<input name="code" required autocomplete="off" autocapitalize="off"></label><p class="err" role="alert">${esc(ui.err)}</p><button class="main">Join</button></form>
+  <button class="link" data-act="signout">Sign in a different way</button></div>`}
+
+let lastPhase='';
+function render(){
+  if(store?.demo)$('#demo').innerHTML=`<div class="d"><span>Demo. See it as</span>${S.lists.filter(l=>!l.managed).map(l=>`<button data-act="viewas" data-id="${l.id}" aria-pressed="${l.id===S.me}">${esc(l.name)}</button>`).join('')}</div>`,$('#demo').className='demo';
+  let h;
+  if(S.phase==='out'||S.phase==='join'){if(lastPhase===S.phase&&!ui.force)return;h=S.phase==='out'?authView():joinView()}
+  else if(S.phase==='in'&&(S.lists.some(l=>l.id===S.me))){const l=ui.open&&listOf(ui.open);
+    h=l?listView(l):`<div class="top"><h1>Family Gift List</h1><button class="link" data-act="menu">Account</button></div><nav class="tabs"><button data-act="tab" data-t="home" ${ui.tab==='home'?'aria-current="page"':''}>Lists</button><button data-act="tab" data-t="shop" ${ui.tab==='shop'?'aria-current="page"':''}>What I’m getting</button></nav>${ui.tab==='shop'?shopView():homeView()}`}
+  else h='<p class="soft">Loading your lists…</p>';
+  ui.force=false;lastPhase=S.phase;$('#app').innerHTML=h;
+}
+const again=()=>{ui.force=true;render()};
+let tt;function toast(m){clearTimeout(tt);$('#toast').className='toast';$('#toast').textContent=m;tt=setTimeout(()=>{$('#toast').className='';$('#toast').textContent=''},3500)}
+
+/* ---------- Dialogs ---------- */
+const dlg=$('#dlg');let onOk;
+function ask(html,ok){onOk=ok;dlg.innerHTML=html;dlg.showModal()}
+const btns=(ok)=>`<p class="err" role="alert"></p><div class="row" style="margin-top:20px"><button class="main">${ok}</button><button type="button" data-act="close">Cancel</button></div>`;
+function giftDialog(c,g){const l=listOf(ui.open);
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${g?'Edit gift':c==='secrets'?`Secret idea for ${esc(l.name)}`:'Add a gift'}</h2>
+  <label>What is it?<input name="title" required maxlength="200" value="${esc(g?.title)}"></label><label>Link (optional)<input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(g?.url)}"></label>
+  <label>Price (optional)<input name="price" maxlength="40" value="${esc(g?.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(g?.note)}</textarea></label>${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
+  async f=>{const title=f.title.trim();if(!title)throw{msg:'Type what the gift is.'};const url=safeUrl(f.url);if(f.url.trim()&&!url)throw{msg:'That link doesn’t look right. Copy it again, or leave it blank.'};
+    await store.save(c,g?.id,{listId:l.id,title,url,price:f.price.trim(),note:f.note.trim()});toast(g?'Changes saved':'Added')})}
+function confirmDialog(t,p,ok,fn){ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(t)}</h2><p style="margin-top:8px">${esc(p)}</p>${btns(ok)}</form>`,fn)}
+
+const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
+const quiet=['auth/popup-closed-by-user','auth/cancelled-popup-request'];
+const say=e=>e?.msg||ERR[e?.code]||(console.error(e),'That didn’t work. Check your connection and try again.');
+async function run(fn,ok){if(ui.busy)return;ui.busy=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e?.code==='permission-denied'?'Someone else may have just claimed it. Check the list again.':say(e))}finally{ui.busy=false}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id,c}=b.dataset,g=id&&[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);
+  const go=()=>{render();scrollTo(0,0)};
+  ({open(){ui.open=id;go()},back(){ui.open=null;go()},tab(){ui.tab=b.dataset.t;go()},viewas(){store.viewAs(id)},close(){dlg.close()},
+    claim(){run(()=>store.claim(g,b.dataset.s),b.dataset.s==='purchased'?'Marked as bought':'You’re getting this')},unclaim(){run(()=>store.unclaim(id),'Taken off your shopping list')},
+    add(){giftDialog(c)},edit(){giftDialog(c,g)},
+    del(){confirmDialog('Remove this gift?',c==='items'&&g.listId===S.me?`“${g.title}” will come off your list. If someone already bought it, they’ll still see it.`:`“${g.title}” will come off the list.`,'Remove gift',()=>store.remove(c,id))},
+    addlist(){ask(`<form data-form="dlg"><h2 id="dlgTitle">Add a list for someone</h2><label>Their name<input name="name" required maxlength="40"></label>${btns('Add list')}</form>`,async f=>{const n=f.name.trim();if(!n)throw{msg:'Type a name.'};await store.addList(n);toast('List added')})},
+    dellist(){confirmDialog('Delete this list?','Every gift on it will be deleted too. This can’t be undone.','Delete list',async()=>{await store.removeList(id);ui.open=null;render()})},
+    menu(){ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:8px">The privacy check asks the database for purchases on your own list, to confirm it refuses.</p><p id="pc" role="status" style="font-weight:600;margin-top:10px"></p><div class="row" style="margin-top:14px"><button data-act="check">Run privacy check</button><button data-act="signout">Sign out</button><button data-act="close">Close</button></div>`)},
+    async check(){const r=await store.privacyCheck();$('#pc').textContent={ok:'Passed. The database refused to show what’s been bought for you.',exposed:'Failed. The database let you see your own purchases. Publish the rules file in Firebase again.',error:'Couldn’t run the check. Check your connection and try again.',demo:'The demo has no database. This works once Firebase is connected.'}[r]},
+    signout(){if(dlg.open)dlg.close();ui.err='';ui.open=null;ui.joinName='';store.signOut()},
+    method(){ui.method=b.dataset.m;ui.err='';again()},new(){ui.isNew=!ui.isNew;ui.err='';again()},
+    async google(){try{await store.google();mem.set('giftMethod','google')}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
+    async reset(){const f=$('[name=id]');if(!f.reportValidity())return;try{await store.reset(f.value.trim());$('.err').textContent='If that email has a sign-in, a reset link is on its way.'}catch(x){$('.err').textContent=say(x)}}
+  })[act]?.()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f)),btn=f.querySelector('.main'),err=f.querySelector('.err');
+  err.textContent='';btn.disabled=true;
+  try{if(k==='dlg'){await onOk(d);dlg.close()}
+    else if(k==='auth'){if(ui.method==='code'&&!slugify(d.id))throw{msg:'Type your name.'};ui.err='';if(ui.isNew){if(ui.method==='code')ui.joinName=d.id.trim();await store.signUp(ui.method,d.id,d.pw)}else await store.signIn(ui.method,d.id,d.pw);mem.set('giftMethod',ui.method);ui.isNew=false}
+    else if(k==='join'){const n=d.name.trim();if(!slugify(n))throw{msg:'Type your name.'};ui.err='';await store.join(n,d.code.trim())}
+  }catch(x){err.textContent=x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
+  finally{btn.disabled=false}});
+
+let store;
+try{store=window.FIREBASE_CONFIG?await fireStore(window.FIREBASE_CONFIG):demoStore();store.start()}
+catch(e){console.error(e);$('#app').innerHTML='<div class="empty"><h2>The gift list couldn’t start</h2><p>Check your connection and reload. If you just set this up, check the Firebase config near the top of index.html.</p></div>'}
+</script>
+</body>
+</html>
