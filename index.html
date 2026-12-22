@@ -182,7 +182,7 @@ async function fireStore(cfg){
   const {collection:col,doc,query,where,onSnapshot,getDoc,getDocs,updateDoc,deleteDoc,writeBatch,setDoc}=F;
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
   const fail=e=>{console.error(e);if(auth.currentUser)toast('Can’t load the lists right now. Check your connection and reload.')};
-  let stops=[],per=new Map(),homes=new Map(),base=[];
+  let stops=[],per=new Map(),homes=new Map(),tries=new Map(),base=[];
   // Household gifts live under the household, so the rules can check who is in it.
   const ref=(c,listId,id)=>{const p=S.houses.some(h=>h.id===listId)?['households',listId,c]:[c];return id?doc(db,...p,id):doc(col(db,...p))};
   const whose=(c,id)=>S[c].find(x=>x.id===id)?.listId;
@@ -199,10 +199,11 @@ async function fireStore(cfg){
   };
   const watchHomes=()=>{
     const want=new Map(S.houses.map(h=>[h.id,(h.members||[]).includes(S.me)]));
+    const again=(p,id)=>{if(p.wait)return;const n=(tries.get(id)||0)+1;tries.set(id,n);if(n>5)return;p.wait=setTimeout(()=>{if(homes.get(id)===p){p.stop();homes.delete(id);watchHomes()}},700*n)};
     homes.forEach((p,id)=>{if(want.get(id)!==p.inside){p.stop();homes.delete(id)}});
     want.forEach((inside,id)=>{if(homes.has(id))return;const p={inside,items:[],claims:[],secrets:[]};homes.set(id,p);
-      const un=(inside?['items']:['items','claims','secrets']).map(c=>onSnapshot(col(db,'households',id,c),s=>{p[c]=rows(s);merge()},e=>{console.warn(e);p[c]=[];merge()}));
-      p.stop=()=>un.forEach(f=>f())});
+      const un=(inside?['items']:['items','claims','secrets']).map(c=>onSnapshot(col(db,'households',id,c),s=>{p[c]=rows(s);if(c!=='items'||inside)tries.delete(id);merge()},e=>{console.warn(e);p[c]=[];merge();again(p,id)}));
+      p.stop=()=>{clearTimeout(p.wait);un.forEach(f=>f())}});
     merge();
   };
   const enter=()=>{stopAll();S.phase='in';S.ready=false;
