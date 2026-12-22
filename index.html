@@ -95,6 +95,10 @@ dialog{border:0;border-radius:26px;padding:24px;width:min(460px,calc(100vw - 20p
 .toast{position:fixed;z-index:9;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fill);color:var(--onfill);padding:12px 20px;border-radius:999px;font-weight:600;width:max-content;max-width:calc(100vw - 32px)}
 .tx{position:relative;display:flex;flex-direction:column;justify-content:space-between;flex:1;width:100%}
 .tile .name.long{font-size:1.3rem}
+.house+.house{margin-top:32px}section.house:first-child{margin-top:0}.house .sechead{margin-bottom:12px;flex-wrap:nowrap}.house .sechead h2{overflow-wrap:anywhere}.house .sechead button{flex:none;padding:8px 15px;font-size:.95rem}
+.group{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px 12px 12px}.group .sechead{padding:0 4px 0 8px}.group .sechead h2{font-size:1.5rem}.group .sechead button{background:var(--bg)}.group .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.group .tile{border-radius:20px;padding:16px}.group .tile.s-gift{padding:9px}
+.group .hgifts{width:100%;margin-top:8px;background:var(--bg);border-color:transparent;border-radius:18px;min-height:50px}.group+.house{margin-top:22px}.group+.house:not(.group){margin-top:34px}
+.ch{--c:#262B3B;--x:#fff}.chips input:disabled+span{opacity:.75}
 .own{display:block;font:600 .92rem/1.25 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin-top:5px}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .s-photo{--x:#fff;--c:#1A1D28}.s-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,10,18,.12) 25%,rgba(8,10,18,.8));pointer-events:none}
@@ -136,7 +140,7 @@ const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"
 const KINDS={person:'A person',dog:'Dog',cat:'Cat',horse:'Horse',rabbit:'Rabbit',bird:'Bird',fish:'Fish',other:'Another pet'};
 const TYPES={birthday:'Birthday',holiday:'Holiday',anniversary:'Anniversary',graduation:'Graduation',event:'Something else'};
 // phase: loading | out | join | in
-const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[]};
+const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[]};
 const ui={tab:'home',open:null,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false};
 
 /* ---------- Demo store: made-up people, nothing saved ---------- */
@@ -151,9 +155,10 @@ function demoStore(){
    claims:[{id:'i1',listId:'alex',title:'Wool socks',by:'jamie',status:'purchased',eventId:'christmas'},{id:'i3',listId:'jamie',title:'Bird feeder',by:'pat',status:'purchased',eventId:'e1'},{id:'i4',listId:'jamie',title:'Cookbook stand',by:'robin',status:'reserved',eventId:'christmas'}],
    events:[{id:'e1',name:'Jamie’s birthday',type:'birthday',date:soon(18).slice(5),listId:'jamie',by:'pat'},{id:'e2',name:'Housewarming',type:'event',date:soon(40),listId:'robin',by:'alex'}],
    surprises:[{id:'e3',name:'Surprise party',type:'event',date:soon(60),listId:'pat',by:'alex'}]};
-  db.items.find(x=>x.id==='i3').eventId='e1';db.looks=[{id:'pat',style:'gift',hue:1,photo:'',pos:'50 50'}];L.find(l=>l.id==='dog').owners=['alex','jamie'];L.find(l=>l.id==='cat').owners=['robin'];
+  db.items.find(x=>x.id==='i3').eventId='e1';db.houses=[{id:'h1',name:'Alex & Jamie',members:['alex','jamie','kid','dog'],by:'alex',createdAt:1},{id:'h2',name:'Pat & Robin',members:['pat','robin'],by:'pat',createdAt:2}];db.items.push(g('i12','h1','Air fryer','$90','Basket style, 5 quarts or bigger','','jamie'),g('i13','h2','Outdoor string lights','$35','','','robin'),g('i14','h2','Board game','$40','Something for four or more','','pat'));db.claims.push({id:'i12',listId:'h1',title:'Air fryer',by:'robin',status:'purchased',eventId:'christmas'},{id:'i13',listId:'h2',title:'Outdoor string lights',by:'jamie',status:'reserved',eventId:'christmas'});
+  const hid=id=>id===me||db.houses.some(h=>h.id===id&&h.members.includes(me));db.looks=[{id:'pat',style:'gift',hue:1,photo:'',pos:'50 50'}];L.find(l=>l.id==='cat').owners=['robin'];
   let me='alex',k=100;
-  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),secrets:db.secrets.filter(x=>x.listId!==me),claims:db.claims.filter(x=>x.listId!==me),events:db.events.slice(),looks:db.looks.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});render()};
+  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)),events:db.events.slice(),looks:db.looks.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});render()};
   const rm=(c,id)=>{const i=db[c].findIndex(x=>x.id===id);if(i>=0)db[c].splice(i,1)};
   return {demo:true,start:push,viewAs(id){me=id;ui.open=null;push()},signOut(){toast('This is the demo, so there’s nothing to sign out of')},
     async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:Date.now(),...d});push()},
@@ -163,7 +168,9 @@ function demoStore(){
     async saveLook(id,d){const i=db.looks.findIndex(x=>x.id===id);if(i>=0)db.looks.splice(i,1);db.looks.push({id,...d});push()},
     async editList(id,d){Object.assign(L.find(x=>x.id===id),d);push()},
     async unclaim(id){rm('claims',id);push()},
-    async addList(name,kind,owners){L.push({id:'n'+k++,name,kind,owners,managed:true,by:me,createdAt:Date.now()});push()},
+    async addList(name,kind,owners){const id='n'+k++;L.push({id,name,kind,owners,managed:true,by:me,createdAt:Date.now()});push();return id},
+    async saveHouse(id,d){if(id)Object.assign(db.houses.find(h=>h.id===id),d);else db.houses.push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
+    async removeHouse(id){rm('houses',id);['items','secrets'].forEach(c=>db[c].filter(x=>x.listId===id).forEach(x=>rm(c,x.id)));push()},
     async removeList(id){db.items.filter(x=>x.listId===id).forEach(x=>rm('items',x.id));L.splice(L.findIndex(x=>x.id===id),1);push()},
     async privacyCheck(){return 'demo'}};
 }
@@ -175,9 +182,12 @@ async function fireStore(cfg){
   const {collection:col,doc,query,where,onSnapshot,getDoc,getDocs,updateDoc,deleteDoc,writeBatch,setDoc}=F;
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
   const fail=e=>{console.error(e);if(auth.currentUser)toast('Can’t load the lists right now. Check your connection and reload.')};
-  let stops=[],per=new Map();
-  const stopAll=()=>{stops.forEach(f=>f());stops=[];per.forEach(p=>p.stop());per.clear()};
-  const merge=()=>{S.claims=[...per.values()].flatMap(p=>p.claims);S.secrets=[...per.values()].flatMap(p=>p.secrets);S.surprises=[...per.values()].flatMap(p=>p.surprises);render()};
+  let stops=[],per=new Map(),homes=new Map(),base=[];
+  // Household gifts live under the household, so the rules can check who is in it.
+  const ref=(c,listId,id)=>{const p=S.houses.some(h=>h.id===listId)?['households',listId,c]:[c];return id?doc(db,...p,id):doc(col(db,...p))};
+  const whose=(c,id)=>S[c].find(x=>x.id===id)?.listId;
+  const stopAll=()=>{stops.forEach(f=>f());stops=[];per.forEach(p=>p.stop());per.clear();homes.forEach(p=>p.stop());homes.clear();base=[]};
+  const merge=()=>{const all=[...per.values(),...homes.values()];S.claims=all.flatMap(p=>p.claims);S.secrets=all.flatMap(p=>p.secrets);S.items=[...base,...[...homes.values()].flatMap(p=>p.items)];S.surprises=[...per.values()].flatMap(p=>p.surprises);render()};
   // Purchases are only ever requested for other people's lists. The database rules refuse your own.
   const watchLists=()=>{
     const ids=new Set(S.lists.map(l=>l.id).filter(id=>id!==S.me));
@@ -187,14 +197,23 @@ async function fireStore(cfg){
       p.stop=()=>un.forEach(f=>f())});
     merge();
   };
+  const watchHomes=()=>{
+    const want=new Map(S.houses.map(h=>[h.id,(h.members||[]).includes(S.me)]));
+    homes.forEach((p,id)=>{if(want.get(id)!==p.inside){p.stop();homes.delete(id)}});
+    want.forEach((inside,id)=>{if(homes.has(id))return;const p={inside,items:[],claims:[],secrets:[]};homes.set(id,p);
+      const un=(inside?['items']:['items','claims','secrets']).map(c=>onSnapshot(col(db,'households',id,c),s=>{p[c]=rows(s);merge()},e=>{console.warn(e);p[c]=[];merge()}));
+      p.stop=()=>un.forEach(f=>f())});
+    merge();
+  };
   const enter=()=>{stopAll();S.phase='in';S.ready=false;
     stops.push(onSnapshot(col(db,'lists'),s=>{S.lists=rows(s);S.ready=true;watchLists()},fail));
-    stops.push(onSnapshot(col(db,'items'),s=>{S.items=rows(s);render()},fail));
+    stops.push(onSnapshot(col(db,'items'),s=>{base=rows(s);merge()},fail));
+    stops.push(onSnapshot(col(db,'households'),s=>{S.houses=rows(s);watchHomes()},fail));
     stops.push(onSnapshot(col(db,'looks'),s=>{S.looks=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'events'),s=>{S.events=rows(s);render()},fail));render()};
   const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
   return {
-    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[]});
+    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[]});
       if(!u){S.phase='out';return render()}
       try{const d=await getDoc(doc(db,'lists',u.uid));if(d.exists())return enter();
         if(!ui.joinName)ui.joinName=(u.displayName||'').split(' ')[0];S.phase='join'}
@@ -209,22 +228,31 @@ async function fireStore(cfg){
       if((await getDoc(doc(db,'names',slug))).exists())throw{code:'name-taken'};
       const b=writeBatch(db);b.set(doc(db,'names',slug),{uid:S.me});
       b.set(doc(db,'lists',S.me),{name,slug,managed:false,code,createdAt:Date.now()});await b.commit();enter()},
-    save:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,addedBy:S.me,createdAt:Date.now()}),
-    remove:(c,id)=>deleteDoc(doc(db,c,id)),
-    claim:(g,status,eventId)=>S.claims.some(c=>c.id===g.id)?updateDoc(doc(db,'claims',g.id),{status,eventId}):setDoc(doc(db,'claims',g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:Date.now()}),
+    save:(c,id,d)=>id?updateDoc(ref(c,d.listId,id),d):setDoc(ref(c,d.listId),{...d,addedBy:S.me,createdAt:Date.now()}),
+    remove:(c,id)=>deleteDoc(ref(c,whose(c,id),id)),
+    claim:(g,status,eventId)=>S.claims.some(c=>c.id===g.id)?updateDoc(ref('claims',g.listId,g.id),{status,eventId}):setDoc(ref('claims',g.listId,g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:Date.now()}),
     saveEvent:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,by:S.me,createdAt:Date.now()}),
     saveLook:(id,d)=>setDoc(doc(db,'looks',id),d),
     editList:(id,d)=>updateDoc(doc(db,'lists',id),d),
-    unclaim:id=>deleteDoc(doc(db,'claims',id)),
-    addList:(name,kind,owners)=>setDoc(doc(col(db,'lists')),{name,kind,owners,managed:true,by:S.me,createdAt:Date.now()}),
+    unclaim:id=>deleteDoc(ref('claims',whose('claims',id),id)),
+    async addList(name,kind,owners){const d=doc(col(db,'lists'));await setDoc(d,{name,kind,owners,managed:true,by:S.me,createdAt:Date.now()});return d.id},
+    saveHouse:(id,d)=>id?updateDoc(doc(db,'households',id),d):setDoc(doc(col(db,'households')),{...d,by:S.me,createdAt:Date.now()}),
+    async removeHouse(id){await Promise.all(S.items.filter(x=>x.listId===id).map(x=>deleteDoc(doc(db,'households',id,'items',x.id))));await deleteDoc(doc(db,'households',id))},
     async removeList(id){await Promise.all(S.items.filter(x=>x.listId===id).map(x=>deleteDoc(doc(db,'items',x.id))));await deleteDoc(doc(db,'looks',id));await deleteDoc(doc(db,'lists',id))},
     // Asks the database for purchases on your own list. It must say no.
-    async privacyCheck(){let ok=true;for(const c of ['claims','secrets','surprises'])try{await getDocs(query(col(db,c),where('listId','==',S.me)));ok=false}catch(e){if(e.code!=='permission-denied')return 'error'}return ok?'ok':'exposed'}
+    async privacyCheck(){let ok=true;for(const h of S.houses.filter(h=>(h.members||[]).includes(S.me)))for(const c of ['claims','secrets'])try{await getDocs(col(db,'households',h.id,c));ok=false}catch(e){if(e.code!=='permission-denied')return 'error'}
+      for(const c of ['claims','secrets','surprises'])try{await getDocs(query(col(db,c),where('listId','==',S.me)));ok=false}catch(e){if(e.code!=='permission-denied')return 'error'}return ok?'ok':'exposed'}
   };
 }
 
 /* ---------- Views ---------- */
-const listOf=id=>S.lists.find(l=>l.id===id);
+const listOf=id=>S.lists.find(l=>l.id===id)||S.houses.map(h=>({...h,house:true})).find(h=>h.id===id);
+const houseOf=id=>S.houses.find(h=>(h.members||[]).includes(id));
+// Lists whose purchases must stay hidden from you: your own, and your household's.
+// A pet sits with the household it belongs to, or with its owner's household.
+const homeOf=l=>houseOf(l.id)||(kindOf(l)==='person'?undefined:(l.owners||[]).map(houseOf).find(Boolean));
+const canEditHouse=h=>(h.members||[]).includes(S.me)||h.by===S.me;
+const isMine=l=>l.id===S.me||!!l.house&&(l.members||[]).includes(S.me);
 const nameOf=id=>id===S.me?'You':listOf(id)?.name||'Someone';
 const sorted=()=>[...S.lists].sort((a,b)=>(b.id===S.me)-(a.id===S.me)||(a.createdAt||0)-(b.createdAt||0));
 const lookOf=id=>S.looks.find(x=>x.id===id)||{};
@@ -241,7 +269,7 @@ const BOW='<svg class="bow" viewBox="0 0 90 52" aria-hidden="true"><path d="M43 
 // The background of a square: a photo, gift wrap, or a color with an initial or pet icon.
 const art=(l,k=lookOf(l.id))=>({photo:()=>`<img class="pic" alt="" draggable="false" src="${safePhoto(k.photo)}" style="object-position:${safePos(k.pos)}">`,gift:()=>`<span class="rib v"></span><span class="rib h"></span>${BOW}`,color:()=>mark(l)})[styleOf(k)]();
 const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
-const ownersOf=l=>{if(kindOf(l)==='person')return '';const o=(l.owners||[]).map(listOf).filter(Boolean);if(!o.length)return '';const pet=kindOf(l)!=='person',noun=l.kind==='other'?'pet':l.kind;
+const ownersOf=l=>{if(l.house||kindOf(l)==='person')return '';const o=(l.owners||[]).map(listOf).filter(Boolean);if(!o.length)return '';const pet=kindOf(l)!=='person',noun=l.kind==='other'?'pet':l.kind;
   if(o.length===1&&o[0].id===S.me)return pet?`Your ${noun}`:'Looked after by you';const n=names(o.map(x=>x.id===S.me?'you':x.name));
   return pet?(o.some(x=>x.id===S.me)?`Belongs to ${n}`:`${n}’s ${noun}`):`Looked after by ${n}`};
 const mark=l=>kindOf(l)==='person'?`<span class="mark" aria-hidden="true">${esc([...l.name][0]?.toUpperCase())}</span>`:icon(kindOf(l),'mark');
@@ -269,21 +297,27 @@ function claimRow(g,c){
 function editRow(g,c){return `<div class="row"><button data-act="edit" data-c="${c}" data-id="${g.id}">Edit</button><button class="link" data-act="del" data-c="${c}" data-id="${g.id}">Remove</button></div>`}
 
 function homeView(){const tile=l=>{const its=S.items.filter(i=>i.listId===l.id),cov=its.filter(i=>S.claims.some(c=>c.id===i.id)).length,me=l.id===S.me,open=its.length-cov;
-  const t=!its.length?'Nothing listed yet':me?`${its.length} ${its.length===1?'thing':'things'} listed`:open?`${open} of ${its.length} still needed`:'Everything’s covered';
+  const t=!its.length?'Nothing listed yet':me?`${its.length} ${its.length===1?'thing':'things'} listed`:open?`${open} of ${its.length} needed`:'Everything’s covered';
   return `<button class="tile ${hue(l.id)} s-${styleOf(lookOf(l.id))} ${me?'me':''}" data-act="open" data-id="${l.id}">${art(l)}<span class="tx"><span class="name${Math.max(...l.name.split(/\s+/).map(w=>w.length))>8&&!me?' long':''}">${esc(me?'Your list':l.name)}${ownersOf(l)?`<span class="own">${esc(ownersOf(l))}</span>`:''}</span><span class="st0">${t}${me||!its.length?'':`<span class="bar" aria-hidden="true"><i style="width:${cov/its.length*100}%"></i></span>`}</span></span></button>`};
-  const L=sorted(),pets=L.filter(l=>kindOf(l)!=='person'),ppl=L.filter(l=>kindOf(l)==='person');
-  return `<div class="grid">${ppl.map(tile).join('')}</div>${pets.length?`<section><h2 style="margin-bottom:14px">Pets</h2><div class="grid">${pets.map(tile).join('')}</div></section>`:''}
-  <section><button data-act="addlist">${icon('plus')} Add a pet or person</button><p class="small soft" style="margin-top:10px">For pets, or kids who won’t sign in. Already signed in? You have your own list at the top.</p></section>`}
+  const L=sorted(),isPet=l=>kindOf(l)!=='person',order=a=>[...a.filter(l=>!isPet(l)),...a.filter(isPet)],grid=a=>`<div class="grid">${order(a).map(tile).join('')}</div>`;
+  const homes=[...S.houses].sort((a,b)=>(b.members||[]).includes(S.me)-(a.members||[]).includes(S.me)||(a.createdAt||0)-(b.createdAt||0));
+  const free=L.filter(l=>!homeOf(l)),ppl=free.filter(l=>!isPet(l)),pets=free.filter(isPet),mineFree=ppl.some(l=>l.id===S.me);
+  const house=h=>{const in_=(h.members||[]).includes(S.me),its=S.items.filter(i=>i.listId===h.id),open=its.filter(i=>!S.claims.some(c=>c.id===i.id)).length;
+    const t=!its.length?'':in_?` (${its.length})`:open?` (${open} needed)`:' (covered)';
+    return `<section class="house group" aria-label="${esc(h.name)}"><div class="sechead"><h2>${esc(h.name)}</h2></div>${grid(L.filter(l=>homeOf(l)?.id===h.id))}<button class="hgifts" data-act="open" data-id="${h.id}">Household gifts${t}</button></section>`};
+  const loose=`${ppl.length?`<section class="house">${homes.length&&!mineFree?'<div class="sechead"><h2>Everyone else</h2></div>':''}${grid(ppl)}</section>`:''}`,loosePets=pets.length?`<section class="house"><div class="sechead"><h2>${homes.length?'Other pets':'Pets'}</h2></div>${grid(pets)}</section>`:'';
+  return `${mineFree?loose:''}${homes.map(house).join('')}${mineFree?'':loose}${loosePets}
+  <section><div class="row"><button data-act="addlist">${icon('plus')} Add a pet or person</button>${houseOf(S.me)?'':`<button data-act="addhouse">${icon('plus')} Set up your household</button>`}</div><p class="small soft" style="margin-top:10px">For pets, or kids who won’t sign in. Already signed in? You already have your own list.</p></section>`}
 
-function listView(l){const me=l.id===S.me,edit=me||l.managed,its=byDate(S.items.filter(i=>i.listId===l.id)),sec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>S.claims.find(c=>c.id===id);
+function listView(l){const me=isMine(l),edit=me||l.managed,its=byDate(S.items.filter(i=>i.listId===l.id)),sec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>S.claims.find(c=>c.id===id);
   const known=new Set([...its,...sec].map(i=>i.id)),gone=me?[]:S.claims.filter(c=>c.listId===l.id&&!known.has(c.id));
   const li=(g,c)=>{const k=me?null:cl(g.id);return `<li class="${k?.status==='purchased'?'done':''}"><p class="t">${esc(g.title)}</p>${details(g)}${me?'':claimRow(g,k)}${(c==='items'?edit:g.addedBy===S.me)?editRow(g,c):''}</li>`};
-  return `<div class="hero ${hue(l.id)} s-${styleOf(lookOf(l.id))}">${art(l)}<div class="row"><button class="round" data-act="back" aria-label="All lists">${icon('back')}</button>${edit?`<span class="row"><button data-act="look" data-id="${l.id}">Change look</button><button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
-  <div><h1>${esc(me?'Your list':l.name)}</h1>${ownersOf(l)?`<p><strong>${esc(ownersOf(l))}</strong></p>`:''}<p>${me?'Others can mark these as bought. You won’t see it when they do.':l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p></div></div>
+  return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="All lists">${icon('back')}</button>${edit?`<span class="row">${l.house?'':`<button data-act="look" data-id="${l.id}">Change look</button>`}<button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
+  <div><h1>${esc(l.id===S.me?'Your list':l.name)}</h1>${ownersOf(l)?`<p><strong>${esc(ownersOf(l))}</strong></p>`:!l.house&&kindOf(l)!=='person'&&houseOf(l.id)?`<p><strong>Belongs to ${esc(houseOf(l.id).name)}</strong></p>`:''}<p>${l.house?(me?'Gifts for the whole household. No one in it can see what’s been bought.':'Gifts for the whole household. They can’t see who’s buying what.'):me?'Others can mark these as bought. You won’t see it when they do.':l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p></div></div>
   ${its.length?`<ul class="items">${its.map(g=>li(g,'items')).join('')}</ul>`:`<div class="empty">${edit?'Add the first thing to this list. A link, size or color makes it easier to get right.':`${esc(l.name)} hasn’t added anything yet. You can still add a secret idea below.`}</div>`}
   ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small" style="margin-top:6px">Someone claimed these before they were removed.</p><ul class="items">${gone.map(c=>`<li><p class="t">${esc(c.title)}</p>${claimRow(c,c)}</li>`).join('')}</ul></section>`:''}
-  ${me||l.managed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button data-act="add" data-c="secrets">Add a secret idea</button></div><p class="soft small" style="margin-top:6px">Gifts ${esc(l.name)} didn’t ask for. Everyone but ${esc(l.name)} can see these.</p>${sec.length?`<ul class="items">${sec.map(g=>li(g,'secrets')).join('')}</ul>`:''}</section>`}
-  ${l.managed?`<section class="row"><button data-act="editlist" data-id="${l.id}">${kindOf(l)==='person'?'Edit details':'Edit name, type or owners'}</button>${l.by===S.me||(l.owners||[]).includes(S.me)?`<button class="link" data-act="dellist" data-id="${l.id}">Delete this list</button>`:''}</section>`:''}`}
+  ${me||l.managed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button data-act="add" data-c="secrets">Add a secret idea</button></div><p class="soft small" style="margin-top:6px">Gifts ${esc(l.name)} didn’t ask for. ${l.house?'Everyone outside the household':`Everyone but ${esc(l.name)}`} can see these.</p>${sec.length?`<ul class="items">${sec.map(g=>li(g,'secrets')).join('')}</ul>`:''}</section>`}
+  ${l.house&&(me||l.by===S.me)?`<section class="row"><button data-act="edithouse" data-id="${l.id}">Edit household</button><button class="link" data-act="delhouse" data-id="${l.id}">Delete household</button></section>`:''}${l.managed?`<section class="row"><button data-act="editlist" data-id="${l.id}">${kindOf(l)==='person'?'Edit details':'Edit name, type or owner'}</button>${l.by===S.me||(l.owners||[]).includes(S.me)?`<button class="link" data-act="dellist" data-id="${l.id}">Delete this list</button>`:''}</section>`:''}`}
 
 function eventView(){const ev=allEvents(),up=ev.filter(e=>daysTo(e)>=0),past=ev.filter(e=>daysTo(e)<0).reverse();
   const card=e=>{const d=nextDate(e),l=e.listId&&listOf(e.listId),cs=S.claims.filter(c=>c.eventId===e.id);
@@ -338,11 +372,14 @@ function giftDialog(c,g){const l=listOf(ui.open);
   async f=>{const title=f.title.trim();if(!title)throw{msg:'Type what the gift is.'};const url=safeUrl(f.url);if(f.url.trim()&&!url)throw{msg:'That link doesn’t look right. Copy it again, or leave it blank.'};
     await store.save(c,g?.id,{listId:l.id,title,url,price:f.price.trim(),note:f.note.trim(),eventId:f.eventId||''});toast(g?'Changes saved':'Added')})}
 function getDialog(g){const c=S.claims.find(x=>x.id===g.id),l=listOf(g.listId);
-  ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(g.title)}</h2><p class="soft" style="margin-top:6px">${l.managed?`For ${esc(l.name)}`:`${esc(l.name)} won’t see any of this.`}</p><fieldset><legend>What’s it for?</legend>${eventChips(g.listId,c?c.eventId||'':g.eventId||'',true)}</fieldset>
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(g.title)}</h2><p class="soft" style="margin-top:6px">${l.managed?`For ${esc(l.name)}`:l.house?`No one in ${esc(l.name)} will see any of this.`:`${esc(l.name)} won’t see any of this.`}</p><fieldset><legend>What’s it for?</legend>${eventChips(g.listId,c?c.eventId||'':g.eventId||'',true)}</fieldset>
   <fieldset><legend>Have you bought it?</legend>${chips('status',[['reserved','Not yet'],['purchased','Yes, it’s bought']],c?.status||'reserved')}</fieldset>${btns(c?'Save changes':'I’m getting this')}</form>`,
   async f=>{await store.claim(g,f.status,f.eventId);toast(c?'Changes saved':f.status==='purchased'?'Marked as bought':'You’re getting this')})}
-function listDialog(l){ask(`<form data-form="dlg"><h2 id="dlgTitle">${l?'Edit list':'Add a pet or person'}</h2><label>Name<input name="name" required maxlength="40" value="${esc(l?.name)}"></label><fieldset><legend>What are they?</legend>${chips('kind',Object.entries(KINDS).map(([k,t])=>[k,t,k==='person'?'user':k]),l?kindOf(l):'dog')}</fieldset><p id="solo" class="soft" style="margin-top:16px">Only for someone who won’t use the app, like a young child. Anyone who signs in gets their own list when they join, and that’s the only kind that keeps their gifts a surprise.</p><fieldset id="own"><legend>Who do they belong to? (optional)</legend><div class="chips">${sorted().filter(x=>!x.managed).map(x=>`<label><input type="checkbox" name="owners" value="${esc(x.id)}" ${(l?.owners||(l?[]:[S.me])).includes(x.id)?'checked':''}><span>${esc(x.id===S.me?'Me':x.name)}</span></label>`).join('')}</div></fieldset>${btns(l?'Save changes':'Add list')}</form>`,
-  async(f,all)=>{const n=f.name.trim(),owners=f.kind==='person'?[]:all.getAll('owners');if(!n)throw{msg:'Type a name.'};if(!l&&f.kind==='person'&&S.lists.some(x=>!x.managed&&slugify(x.name)===slugify(n)))throw{msg:`${n} already has a list. Sign in as ${n} to change it.`};await(l?store.editList(l.id,{name:n,kind:f.kind,owners}):store.addList(n,f.kind,owners));toast(l?'Changes saved':'List added')});
+function listDialog(l){const at=l&&kindOf(l)!=='person'?houseOf(l.id):null,locked=at&&!canEditHouse(at);
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${l?'Edit list':'Add a pet or person'}</h2><label>Name<input name="name" required maxlength="40" value="${esc(l?.name)}"></label><fieldset><legend>What are they?</legend>${chips('kind',Object.entries(KINDS).map(([k,t])=>[k,t,k==='person'?'user':k]),l?kindOf(l):'dog')}</fieldset><p id="solo" class="soft" style="margin-top:16px">Only for someone who won’t use the app, like a young child. Anyone who signs in gets their own list when they join, and that’s the only kind that keeps their gifts a surprise.</p><fieldset id="own"><legend>Who do they belong to?</legend>${locked?`<p class="soft" style="margin-top:6px">${esc(at.name)}. Someone in that household can change this.</p>`:chips('owner',[...S.houses.filter(canEditHouse).map(h=>['h:'+h.id,h.name,'lists']),...sorted().filter(x=>!x.managed).map(x=>['p:'+x.id,x.id===S.me?'Me':x.name,'user'])],at?'h:'+at.id:l?'p:'+(l.owners||[])[0]:houseOf(S.me)?'h:'+houseOf(S.me).id:'p:'+S.me)}</fieldset>${btns(l?'Save changes':'Add list')}</form>`,
+  async(f,all)=>{const n=f.name.trim(),pet=f.kind!=='person',own=pet&&!locked?f.owner||'':'',owners=own.startsWith('p:')?[own.slice(2)]:own||!l||!pet?[]:l.owners||[],to=own.startsWith('h:')?own.slice(2):'';if(pet&&!locked&&!own)throw{msg:'Choose who they belong to.'};if(!n)throw{msg:'Type a name.'};if(!l&&f.kind==='person'&&S.lists.some(x=>!x.managed&&slugify(x.name)===slugify(n)))throw{msg:`${n} already has a list. Sign in as ${n} to change it.`};const add=async(hid,lid)=>{const h=S.houses.find(h=>h.id===hid);if(h&&!h.members.includes(lid))await store.saveHouse(hid,{members:[...h.members,lid]})};
+    if(l){await store.editList(l.id,{name:n,kind:f.kind,owners});if(pet&&!locked){if(at&&at.id!==to)await store.saveHouse(at.id,{members:at.members.filter(x=>x!==l.id)});if(to)await add(to,l.id)}}
+    else{const nid=await store.addList(n,f.kind,owners);await add(pet?to:houseOf(S.me)?.id,nid)}toast(l?'Changes saved':'List added')});
   const kinds=dlg.querySelectorAll('[name=kind]'),ownText=()=>{const p=dlg.querySelector('[name=kind]:checked').value==='person';$('#own').hidden=p;$('#solo').hidden=!p};kinds.forEach(i=>i.onchange=ownText);ownText()}
 // Shrinks a photo on the device before saving. Redrawing it also drops hidden details like where it was taken.
 async function shrink(file){let url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
@@ -365,6 +402,12 @@ function lookDialog(l){const o=lookOf(l.id),k={style:styleOf(o),hue:hueNo(l.id),
     at={x:e.clientX,y:e.clientY,p:k.pos.split(' ').map(Number),ox:im.naturalWidth*s-b.width,oy:im.naturalHeight*s-b.height};pv.setPointerCapture(e.pointerId)};
   pv.onpointermove=e=>{if(!at)return;const m=(p,d,o)=>o>1?Math.round(Math.min(100,Math.max(0,p-d/o*100))):50;k.pos=m(at.p[0],e.clientX-at.x,at.ox)+' '+m(at.p[1],e.clientY-at.y,at.oy);pv.querySelector('.pic').style.objectPosition=safePos(k.pos)};
   pv.onpointerup=pv.onpointercancel=()=>{at=null};draw()}
+function houseDialog(h){const was=h?.members||[S.me],inside=h&&was.includes(S.me),L=sorted().filter(l=>{const o=homeOf(l);return !o||o.id===h?.id}),box=l=>`<label><input type="checkbox" name="m" value="${esc(l.id)}" ${was.includes(l.id)?'checked':''} ${inside&&l.id===S.me?'disabled':''}><span>${icon(kindOf(l)==='person'?'user':kindOf(l))}${esc(l.id===S.me?'Me':l.name)}</span></label>`,ppl=L.filter(l=>kindOf(l)==='person'),pets=L.filter(l=>kindOf(l)!=='person');
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${h?'Edit household':'Set up your household'}</h2><label>Household name<input name="name" required maxlength="40" value="${esc(h?.name)}" placeholder="Like “The Garcias”"></label>
+  <fieldset><legend>Who’s in it?</legend><div class="chips">${ppl.map(box).join('')}</div></fieldset>
+  ${pets.length?`<fieldset><legend>Which pets belong to the whole household?</legend><div class="chips">${pets.map(box).join('')}</div><p class="soft small" style="margin-top:8px">A pet that belongs to one person will sit with them automatically.</p></fieldset>`:''}
+  <p class="soft small" style="margin-top:12px">Their squares will sit together, and you can list gifts for everyone to share.${inside?' Someone else in the household has to take you out of it.':''}</p>${btns(h?'Save changes':'Set up household')}</form>`,
+  async(f,all)=>{const name=f.name.trim(),members=[...new Set([...(inside?[S.me]:[]),...all.getAll('m')])];if(!name)throw{msg:'Type a name.'};if(!members.length)throw{msg:'Choose at least one person or pet.'};await store.saveHouse(h?.id,{name,members});for(const p of pets.filter(p=>members.includes(p.id)&&(p.owners||[]).length))await store.editList(p.id,{name:p.name,kind:kindOf(p),owners:[]});toast(h?'Changes saved':'Household set up')})}
 function eventDialog(e){const yearly=e?e.date.length===5:true,sel=(v,t,c)=>`<option value="${esc(v)}" ${c?'selected':''}>${esc(t)}</option>`;
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${e?'Edit event':'Add an event'}</h2><fieldset><legend>What kind?</legend>${chips('type',Object.entries(TYPES).map(([k,t])=>[k,t,k]),e?.type||'birthday')}</fieldset>
   ${e?`<input type="hidden" name="listId" value="${esc(e.listId)}">`:`<label>Who’s it for?<select name="listId">${sel('','Everyone')}${sorted().map(l=>sel(l.id,l.id===S.me?'Me':l.name)).join('')}</select></label>`}
@@ -383,10 +426,10 @@ async function run(fn,ok){if(ui.busy)return;ui.busy=true;try{await fn();if(ok)to
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id,c}=b.dataset,g=id&&[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);
   const go=()=>{render();scrollTo(0,0)};
   ({open(){ui.open=id;go()},back(){ui.open=null;go()},tab(){ui.tab=b.dataset.t;ui.open=null;go()},viewas(){store.viewAs(id)},close(){dlg.close()},
-    get(){getDialog(g)},look(){lookDialog(listOf(id))},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${e.name}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
+    get(){getDialog(g)},look(){lookDialog(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared gifts will be deleted. This can’t be undone.','Delete household',async()=>{await store.removeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${e.name}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
     claim(){run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'You’re getting this')},unclaim(){run(()=>store.unclaim(id),'Taken off your shopping list')},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
-    del(){confirmDialog('Remove this gift?',c==='items'&&g.listId===S.me?`“${g.title}” will come off your list. If someone already bought it, they’ll still see it.`:`“${g.title}” will come off the list.`,'Remove gift',()=>store.remove(c,id))},
+    del(){confirmDialog('Remove this gift?',c==='items'&&isMine(listOf(g.listId))?`“${g.title}” will come off the list. If someone already bought it, they’ll still see it.`:`“${g.title}” will come off the list.`,'Remove gift',()=>store.remove(c,id))},
     addlist(){listDialog()},
     dellist(){confirmDialog('Delete this list?','Every gift on it will be deleted too. This can’t be undone.','Delete list',async()=>{await store.removeList(id);ui.open=null;render()})},
     menu(){ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:8px">The privacy check asks the database for purchases on your own list, to confirm it refuses.</p><p id="pc" role="status" style="font-weight:600;margin-top:10px"></p><div class="row" style="margin-top:14px"><button data-act="check">Run privacy check</button><button data-act="signout">Sign out</button><button data-act="close">Close</button></div>`)},
