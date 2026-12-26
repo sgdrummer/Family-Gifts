@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gift List">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
+<link rel="icon" type="image/png" href="app-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F2F3F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)">
@@ -178,6 +178,7 @@ button,.tile,.gift{-webkit-touch-callout:none;touch-action:manipulation}
 .gift .t:focus-visible{outline:0}.gift .t:focus-visible::after{outline:3px solid var(--acc);outline-offset:-3px;border-radius:22px}
 .gift:has(.t:active){background:var(--press)}
 .gift.done .t{color:var(--soft)}
+.chg{display:flex;align-items:center;gap:7px;margin-top:5px;font-weight:600;font-size:.95rem;color:var(--ink)}.chg::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#F06A47}.chgrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.chgrow .chg{margin:0}.chgrow .link{min-height:44px;color:var(--acc);padding:8px 0 8px 12px}
 .gift .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;color:var(--soft);margin-top:2px}
 .gift .note{color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .want{display:inline-flex;gap:5px;align-items:center;color:var(--ink);font-weight:600;font-size:.95rem}.want svg{width:1em;height:1em;fill:var(--star);stroke:var(--star)}
@@ -312,7 +313,7 @@ const TYPES={birthday:'Birthday',adoption:'Adoption date',holiday:'Holiday',anni
 // phase: loading | out | join | in
 const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[],goneItems:[],goneLists:[]};
 let skew=0;const clock=()=>Date.now()+skew;
-const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false};
+const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map()};
 
 /* ---------- Demo store: made-up people, nothing saved ---------- */
 function demoStore(){
@@ -331,7 +332,7 @@ function demoStore(){
   const hid=id=>id===me||db.houses.some(h=>h.id===id&&everIn(h).includes(me));db.looks=[{id:'pat',style:'gift',hue:1,photo:'',pos:'50 50'}];L.find(l=>l.id==='cat').owners=['robin'];
   db.items.find(x=>x.id==='i5').createdAt=n-36e5;db.items.find(x=>x.id==='i3').want=true;db.items.find(x=>x.id==='i2').want=true;
   db.items.push({...g('i20','jamie','Rain jacket','$80'),got:n-864e5});db.claims.push({id:'i20',listId:'jamie',title:'Rain jacket',by:'alex',status:'purchased',eventId:'christmas'},{id:'i7',listId:'kid',title:'Wooden train set',by:'alex',status:'purchased',eventId:'christmas'},{id:'s9',listId:'jamie',title:'Framed photo from the lake trip',by:'pat',status:'reserved',eventId:'e1'});
-  db.claims.find(x=>x.id==='i3').status='reserved';db.claims.find(x=>x.id==='i4').status='purchased';db.claims.forEach(c=>c.at=parse('2026-12-10').getTime());
+  db.claims.find(x=>x.id==='i3').status='reserved';db.claims.find(x=>x.id==='i4').status='purchased';db.claims.forEach(c=>c.at=parse('2026-12-10').getTime());Object.assign(db.items.find(x=>x.id==='i13'),{edited:n-864e5,url:'https://example.com/lights'});db.claims.find(x=>x.id==='i13').eventId='';
   db.about=[{id:'jamie',tops:'Medium',shoes:'9 women’s',colors:'Green, navy',likes:'Birds, hiking, anything lemon',avoid:'Scented candles'},{id:'dog',collar:'16 inches',likes:'Squeaky toys, peanut butter treats'}];
   let me='alex',k=100;
   const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)),events:db.events.slice(),looks:db.looks.slice(),about:db.about.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});render()};
@@ -339,7 +340,8 @@ function demoStore(){
   return {demo:true,start:push,viewAs(id){me=id;ui.open=null;push()},signOut(){toast('This is the demo, so there’s nothing to sign out of')},
     async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:clock(),...d});push()},
     async remove(c,id){rm(c,id);push()},
-    async claim(g,status,eventId,at){const c=db.claims.find(x=>x.id===g.id);if(c){if(c.eventId!==eventId)c.at=clock();Object.assign(c,{status,eventId})}else db.claims.push({id:g.id,listId:g.listId,title:g.title,by:me,status,eventId,at:at||clock()});push()},
+    async claim(g,status,eventId,was){const c=db.claims.find(x=>x.id===g.id);if(c){c.saw=c.saw??c.at??0;if(c.eventId!==eventId)c.at=clock();Object.assign(c,{status,eventId})}else db.claims.push({id:g.id,listId:g.listId,title:g.title,by:me,status,eventId,at:was?.at||clock(),...(was?.saw?{saw:was.saw}:{})});push()},
+    async setSaw(c,t){db.claims.find(x=>x.id===c.id).saw=t;push()},
     async bring(c,g){db[c].push({...g});push()},
     async chipIn(g,on){const c=db.claims.find(x=>x.id===g.id),w=(c.with||[]).filter(x=>x!==me);c.with=on?[...w,me]:w;push()},
     async handOff(c){const x=db.claims.find(y=>y.id===c.id);[x.by,...x.with]=c.with;push()},
@@ -414,7 +416,8 @@ async function fireStore(cfg){
       b.set(doc(db,'lists',S.me),{name,slug,managed:false,code,createdAt:Date.now()});await b.commit();enter()},
     save:(c,id,d)=>id?updateDoc(ref(c,d.listId,id),d):setDoc(ref(c,d.listId),{...d,addedBy:S.me,createdAt:Date.now()}),
     remove:(c,id)=>deleteDoc(ref(c,whose(c,id),id)),
-    claim:(g,status,eventId,at)=>S.claims.some(c=>c.id===g.id)?updateDoc(ref('claims',g.listId,g.id),{status,eventId,...((S.claims.find(c=>c.id===g.id).eventId||'')!==eventId?{at:Date.now()}:{})}):setDoc(ref('claims',g.listId,g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:at||Date.now()}),
+    claim:(g,status,eventId,was)=>S.claims.some(c=>c.id===g.id)?updateDoc(ref('claims',g.listId,g.id),{status,eventId,saw:(c=>c.saw??c.at??0)(S.claims.find(c=>c.id===g.id)),...((S.claims.find(c=>c.id===g.id).eventId||'')!==eventId?{at:Date.now()}:{})}):setDoc(ref('claims',g.listId,g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:was?.at||Date.now(),...(was?.saw?{saw:was.saw}:{})}),
+    setSaw:(c,t)=>updateDoc(ref('claims',c.listId,c.id),{saw:t}),
     bring:(c,{id,...d})=>setDoc(ref(c,d.listId,id),d),
     saveEvent:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,by:S.me,createdAt:Date.now()}),
     chipIn:(g,on)=>updateDoc(ref('claims',g.listId,g.id),{with:on?F.arrayUnion(S.me):F.arrayRemove(S.me)}),
@@ -505,6 +508,9 @@ const claimOn=g=>{const l=listOf(g.listId);return l&&isMine(l)?null:S.claims.fin
 const cost=g=>g?.price?(/^\d[\d,.]*$/.test(g.price)?'$':'')+esc(g.price):'';
 const tookOff=c=>{const l=listOf(c.listId);return l&&!l.managed&&!l.house?`${esc(l.name)} took this off the list`:'Taken off the list'};
 const already=c=>{const l=listOf(c.listId);return `${esc(l?.name||'They')} already ${l?.house?'have':'has'} this. Was it from you?`};
+// If the details of a gift changed after you claimed it, say so. Every edit is stamped, claimed or not, so the stamp says nothing about purchases. It stays until you clear it.
+const changed=c=>{const g=itemOf(c.id);return !!g?.edited&&inOn(c)&&!moot(c)&&!given(c)&&g.edited>(c.saw??c.at??0)&&g.edited>(ui.read.get(S.me+c.id)||+mem.get('read:'+S.me+c.id)||0)};
+const CHANGED='<p class="chg">Changed since you claimed it</p>';
 const linkTo=g=>{const u=safeUrl(g.url);return u?{u,host:new URL(u).hostname.replace(/^www\./,'')}:null};
 const ttl=(g,fresh)=>`<button class="t" data-act="gift" data-id="${g.id}">${esc(g.title)}</button>${fresh?' <span class="pill new">New</span>':''}`;
 function details(g,c){const k=linkTo(g),e=eventOf(g.eventId),m=[g.want&&!g.got?`<span class="want">${icon('star')}Most wanted</span>`:'',g.price?`<span>${cost(g)}</span>`:'',e&&c?.eventId!==e.id?`<span>For ${esc(e.name)}</span>`:''].join('');
@@ -521,7 +527,7 @@ const fold=(key,title,n,body,sub='')=>`<details class="more" data-k="${key}" ${u
 // The sizes someone saved, in one quiet line, for whoever is shopping for them.
 const sizesOf=l=>{const a=S.about.find(x=>x.id===l?.id),k=['tops','bottoms','shoes','collar','clothes'].filter(k=>a?.[k]&&factsFor(l).includes(k));return k.map(k=>`${FACTS[k]}: ${esc(a[k])}`).join(', ')};
 // Everything you can do with one gift, in one place.
-function giftSheet(g){const l=listOf(g.listId),me=!!l&&isMine(l),c=claimOn(g),it=itemOf(g.id),sec=S.secrets.some(x=>x.id===g.id),k=linkTo(g),e=eventOf(it?.eventId),old=!!c&&given(c),mine=c?.by===S.me,done=c?.status==='purchased',ed=it&&l&&(sec?g.addedBy===S.me:canEditList(l));
+function giftSheet(g){const l=listOf(g.listId),news=S.claims.some(x=>x.id===g.id&&changed(x)),me=!!l&&isMine(l),c=claimOn(g),it=itemOf(g.id),sec=S.secrets.some(x=>x.id===g.id),k=linkTo(g),e=eventOf(it?.eventId),old=!!c&&given(c),mine=c?.by===S.me,done=c?.status==='purchased',ed=it&&l&&(sec?g.addedBy===S.me:canEditList(l));
   const b=(act,t,x='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${g.id}" ${x}>${t}</button>`;let main='',a=[];
   if(c&&moot(c)&&inOn(c)){main=mine?b('claim','Yes, I gave it','data-x data-s="purchased"','main wideb'):b('chip','OK','data-x data-on=""','main wideb');if(mine)a.push(b('unclaim','No, it wasn’t from me','data-x'))}
   else if(l&&!me&&(!it?.got||old)){if(!c)main=it?b('get','I’ll get this','','main wideb'):'';
@@ -532,7 +538,7 @@ function giftSheet(g){const l=listOf(g.listId),me=!!l&&isMine(l),c=claimOn(g),it
     if(it.got)a.push(b('again','Ask for it again','data-x'),b('ungot','Put it back on the list','data-x'));
     else a.push(b('edit','Edit',cc),sec?'':b('got',l.id===S.me?'I have this':l.house?'We have this':`${esc(l.name)} has this`,'data-x'),b('del','Remove',cc,'bad'))}
   ask(`<h2 id="dlgTitle">${esc(g.title)}</h2><div class="facts"><p class="soft">${l?.id===S.me?'On your list':`For ${esc(l?.name||'someone')}`}${e?`, wanted for ${esc(e.name)}`:''}</p>${it?.price?`<p class="price">${cost(it)}</p>`:''}${it?.want&&!it.got?`<p class="want">${icon('star')}Most wanted</p>`:''}${it?.note?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(it.note)}</p>`:''}${it?'':`<p class="soft">${tookOff(g)}</p>`}${l&&l.id!==S.me&&!l.house&&!it?.got&&!old&&sizesOf(l)?`<p class="soft sizes">${sizesOf(l)}</p>`:''}</div>
-  ${c?`<div class="say">${claimLine(c)}</div>`:''}${main}${k||a.length?`<div class="acts">${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}${go_}</a>`:''}${a.join('')}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
+  ${news?`<div class="chgrow">${CHANGED}<button class="link" data-act="clear" data-id="${g.id}" data-x aria-label="Clear this note">Clear</button></div>`:''}${c?`<div class="say">${claimLine(c)}</div>`:''}${main}${k||a.length?`<div class="acts">${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}${go_}</a>`:''}${a.join('')}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
 
 // After an event, offer to tick off what arrived. This never looks at purchases, so it can't hint at them.
 const tickable=()=>{const h=houseOf(S.me),L=[listOf(S.me),h&&listOf(h.id),...sorted().filter(l=>l.managed&&(h?homeOf(l)?.id===h.id:(l.owners||[]).includes(S.me)||l.by===S.me))].filter(Boolean);return L.map(l=>({l,its:byDate(S.items.filter(i=>i.listId===l.id&&!i.got))})).filter(x=>x.its.length)};
@@ -606,7 +612,7 @@ function shopView(){const all=S.claims.filter(inOn),mine=all.filter(c=>!given(c)
   const live=mine.filter(c=>!moot(c)),left=live.filter(c=>c.status!=='purchased'),had=live.length-left.length;
   const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?`About $${Math.round(sum).toLocaleString('en-US')}${no?`, plus ${no} with no price`:''}`:''};
   const tick=c=>{const on=c.status==='purchased';return c.by===S.me?`<button class="tick ${on?'on':''}" data-act="tick" data-id="${c.id}" aria-pressed="${on}" aria-label="Bought: ${esc(itemOf(c.id)?.title||c.title)}"><i>${icon('check')}</i></button>`:`<span class="tick">${faceOf(c.by)}</span>`};
-  const row=c=>{const g=itemOf(c.id)||c,w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${w.length?`, with ${esc(names(w))}`:''}</div>${itemOf(c.id)?'':`<div class="meta">${tookOff(c)}</div>`}${moot(c)?`<div class="meta">${already(c)}</div>`:''}`})};
+  const row=c=>{const g=itemOf(c.id)||c,k=linkTo(g),w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${w.length?`, with ${esc(names(w))}`:''}</div>${itemOf(c.id)?'':`<div class="meta">${tookOff(c)}</div>`}${moot(c)?`<div class="meta">${already(c)}</div>`:''}${changed(c)?CHANGED:''}${k&&c.status!=='purchased'&&!moot(c)?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`})};
   const group=(name,note,cs)=>cs.length?`<section class="grp"><div class="sechead"><h2>${name}</h2>${note?`<span class="soft">${note}</span>`:''}</div>${total(cs)?`<p class="soft" style="padding:2px 6px 0">${total(cs)}</p>`:''}<ul class="items">${cs.map(row).join('')}</ul></section>`:'';
   const late=live.filter(passed),now=live.filter(c=>!passed(c));
   return `${live.length?`<div class="sum"><div class="big">${left.length?`<span class="num">${left.length}</span><b>left to buy</b>`:`${icon('check')}<b>Everything’s bought</b>`}</div><span class="bar" aria-hidden="true"><i style="width:${had/live.length*100}%"></i></span><p><span>${had} of ${live.length} bought</span>${left.length&&total(left)?`<span>${total(left).split(',')[0]} to go</span>`:''}</p></div>`:`<div class="empty" style="margin-top:0"><h2>Nothing to buy right now</h2><p>Open someone’s list and tap “I’ll get this.” It’ll show up here, sorted by event.</p><button class="main" data-act="tab" data-t="home">See everyone’s lists</button></div>`}
@@ -634,7 +640,7 @@ function navView(on){const n=$('#nav');if(!on){n.innerHTML='';return}
   if(!n.firstChild)n.innerHTML=`<nav class="tabs" aria-label="Main">${TABS.map(([t,i,l])=>`<button data-act="tab" data-t="${t}">${icon(i)}${l}</button>`).join('')}</nav>`;
   n.firstChild.style.setProperty('--i',TABS.findIndex(t=>t[0]===ui.tab));n.querySelectorAll('button').forEach(b=>b.dataset.t===ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function render(){
-  if(S.phase==='in')sift();
+  if(S.phase==='in'){sift();usePlace()}
   if(store?.demo)$('#demo').innerHTML=`<div class="d"><span>Two days after Christmas. Preview as</span>${S.lists.filter(l=>!l.managed).map(l=>`<button data-act="viewas" data-id="${l.id}" aria-pressed="${l.id===S.me}">${esc(l.name)}</button>`).join('')}</div>`,$('#demo').className='demo';
   let h,inside=false;
   if(S.phase==='out'||S.phase==='join'){if(lastPhase===S.phase&&!ui.force)return;h=S.phase==='out'?authView():joinView()}
@@ -655,7 +661,7 @@ function swap(fn,kind='fade',el){if(!document.startViewTransition||calm.matches|
 const again=()=>{ui.force=true;render()};
 // An open list is a step in the browser's history, so the back swipe or back button returns to where you were.
 let step=false,leaving=false;
-function syncStep(){if(leaving)return;const on=!!ui.open&&S.phase==='in';if(on&&!step){step=true;history.pushState({list:1},'')}else if(!on&&step){step=false;leaving=true;history.back()}}
+function syncStep(){if(leaving||S.phase==='loading'||ui.place)return;const on=!!ui.open&&S.phase==='in';if(on&&!step){step=true;history.pushState({list:1},'')}else if(!on&&step){step=false;leaving=true;history.back()}}
 try{history.scrollRestoration='manual'}catch{}
 addEventListener('popstate',()=>{if(leaving){leaving=false;return syncStep()}if(!step)return;step=false;
   // With a sheet open, going back closes just the sheet.
@@ -667,7 +673,7 @@ function toast(m,label,fn){clearTimeout(tt);const t=$('#toast');toastDo=fn||null
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let onOk;
-function ask(html,ok){onOk=ok;dlg.draft=null;dlg.more=false;dlg.innerHTML='<div class="grab"></div>'+html;dlg.style.removeProperty('--drag');if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+function ask(html,ok){onOk=ok;dlg.draft=null;dlg.form=null;dlg.more=false;dlg.innerHTML='<div class="grab"></div>'+html;dlg.style.removeProperty('--drag');if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
   // Start on the title, so the keyboard doesn't jump up and VoiceOver reads what opened.
   const h=dlg.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 // If a sheet for adding a gift is closed by accident, what was typed is there next time. Cancel clears it.
@@ -690,13 +696,14 @@ const nearest=listId=>eventsFor(listId,true).find(e=>daysTo(e)<=90)?.id||'';
 const nextFor=g=>g.eventId&&eventsFor(g.listId,true).some(e=>e.id===g.eventId)?g.eventId:nearest(g.listId);
 const eventChips=(listId,val,sur)=>{const o=eventsFor(listId,sur),cur=eventOf(val);if(cur&&!o.includes(cur)&&!o.some(e=>e.id===cur.id))o.push(cur);return chips('eventId',[...o.map(e=>[e.id,e.name,TYPES[e.type]?e.type:'event']),['','Any time']],cur?val:'')};
 const btns=(ok)=>`<p class="err" role="alert"></p><div class="row" style="margin-top:20px"><button class="main">${ok}</button><button type="button" data-act="close">Cancel</button></div>`;
-function giftDialog(c,g,added){const l=listOf(ui.open),key=c+l.id,d=g||(added?{eventId:added.eventId}:ui.drafts.get(key))||{};
+function giftDialog(c,g,added,typed){const l=listOf(ui.open),key=c+l.id,d=typed||g||(added?{eventId:added.eventId}:ui.drafts.get(key))||{};
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${g?'Edit gift':c==='secrets'?`Secret idea for ${esc(l.name)}`:'Add a gift'}</h2>${added?`<p class="soft" role="status" style="margin-top:6px">Added “${esc(added.title)}.” What’s next?</p>`:''}
   <label>Link (optional)<span class="paste"><input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(d.url)}"><button type="button" data-act="paste">Paste</button></span></label><label>What is it?<input name="title" required maxlength="200" value="${esc(d.title)}"></label>
   <label>Price (optional)<input name="price" inputmode="decimal" maxlength="40" value="${esc(d.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(d.note)}</textarea></label>${c==='items'?`<fieldset><legend>Wanted for</legend>${eventChips(l.id,d.eventId||'')}</fieldset><label class="check"><input type="checkbox" name="want" ${d.want?'checked':''}>Most wanted</label>`:''}${g?'':'<button type="button" class="link more1" data-act="more">Save and add another</button>'}${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
   async f=>{const more=dlg.more;dlg.more=false;const title=f.title.trim();if(!title)throw{msg:'Type what the gift is.'};const url=safeUrl(f.url);if(f.url.trim()&&!url)throw{msg:'That link doesn’t look right. Copy it again, or leave it blank.'};
     const same=!g&&!warned&&[...S.items,...S.secrets].find(x=>x.listId===l.id&&!x.got&&(slugify(x.title)===slugify(title)||url&&x.url===url));if(same){warned=true;throw{msg:`“${same.title}” is already on this list. To add this anyway, tap the button again.`}}
-    await store.save(c,g?.id,{listId:l.id,title,url,price:f.price.trim(),note:f.note.trim(),eventId:f.eventId||'',...(c==='items'?{want:!!f.want}:{})});dlg.draft=null;ui.drafts.delete(key);if(more){giftDialog(c,null,{title,eventId:f.eventId||''});return true}toast(g?'Changes saved':'Added')});if(!g)dlg.draft=key;
+    const note=f.note.trim(),fix=g&&(g.title!==title||(g.url||'')!==url||(g.note||'')!==note);if(fix){ui.read.set(S.me+g.id,clock()+1e4);if(!store.demo)mem.set('read:'+S.me+g.id,clock()+1e4)}
+    await store.save(c,g?.id,{...(fix?{edited:clock()}:{}),listId:l.id,title,url,price:f.price.trim(),note,eventId:f.eventId||'',...(c==='items'?{want:!!f.want}:{})});dlg.draft=null;ui.drafts.delete(key);if(more){giftDialog(c,null,{title,eventId:f.eventId||''});return true}toast(g?'Changes saved':'Added')});if(!g)dlg.draft=key;dlg.form={c,id:g?.id||''};
   let warned=false;const U=dlg.querySelector('[name=url]'),N=dlg.querySelector('[name=title]');let auto='';
   const take=t=>{const p=fromLink(t);U.value=p.url||t.trim();if(!N.value.trim()||N.value===auto)N.value=auto=p.title};
   U.onpaste=e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t)}};U.onchange=()=>take(U.value);
@@ -779,7 +786,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     // A double tap on “I’ll get this” must not land on “Mark bought,” which takes its place.
     claim(){if(ui.just===id&&!b.closest('dialog'))return;run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'Back to not bought')},putback(){run(()=>store.save('items',id,{listId:S.goneItems.find(x=>x.id===id).listId,gone:0}),'Back on the list')},
     async restore(){await run(()=>store.restoreList(id),'List restored');dlg.close()},
-    unclaim(){const c=S.claims.find(c=>c.id===id);if(dlg.open)dlg.close();if(c.with?.length)run(()=>store.handOff(c),`${nameOf(c.with[0])} has this one now`);else{const known=itemOf(id)||S.goneItems.some(x=>x.id===id);run(()=>store.unclaim(id),given(c)&&!itemOf(id)?.got?'Up for grabs again':'Taken off your Buying list',known&&'Undo',known&&(()=>run(()=>store.claim(c,c.status,c.eventId||'',c.at),'It’s yours again')))}},
+    unclaim(){const c=S.claims.find(c=>c.id===id);if(dlg.open)dlg.close();if(c.with?.length)run(()=>store.handOff(c),`${nameOf(c.with[0])} has this one now`);else{const known=itemOf(id)||S.goneItems.some(x=>x.id===id);run(()=>store.unclaim(id),given(c)&&!itemOf(id)?.got?'Up for grabs again':'Taken off your Buying list',known&&'Undo',known&&(()=>run(()=>store.claim(c,c.status,c.eventId||'',c),'It’s yours again')))}},
     chip(){const on=!!b.dataset.on;run(()=>store.chipIn(S.claims.find(c=>c.id===id),on),on?'You’re in on this gift':'You’ve left this gift',!on&&!moot(S.claims.find(c=>c.id===id))&&'Undo',!on&&!moot(S.claims.find(c=>c.id===id))&&(()=>run(()=>store.chipIn(S.claims.find(c=>c.id===id)||g,true),'You’re in on this gift')))},
     got(){run(()=>store.save('items',id,{listId:g.listId,got:clock()}),'Moved to “Already have”','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list'))},ungot(){run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list')},
     again(){run(()=>store.save('items',null,{listId:g.listId,title:g.title,url:g.url||'',price:g.price||'',note:g.note||'',eventId:'',want:false}),'Added to the list again')},
@@ -789,14 +796,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     async addgoogle(){try{await store.addGoogle();toast('Google added');accountDialog()}catch(x){if(!quiet.includes(x.code))dlg.querySelector('.err').textContent=say(x)}},
     async paste(){const er=dlg.querySelector('.err');er.textContent='';try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;dlg.takeLink(t)}catch{dlg.querySelector('[name=url]').focus();er.textContent='Press and hold the link box, then tap Paste.'}},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
+    // Whoever claimed it clears the note everywhere. Someone sharing the gift clears it on their own device.
+    clear(){const c=S.claims.find(x=>x.id===id),was=c.saw??c.at??0,k=S.me+id,mark=v=>{ui.read.set(k,v);if(!store.demo)mem.set('read:'+k,v);render()},old=ui.read.get(k)||+mem.get('read:'+k)||0;
+      if(c.by===S.me)run(()=>store.setSaw(c,clock()),'Note cleared','Undo',()=>run(()=>store.setSaw(c,was),'Note is back'));else{mark(clock());toast('Note cleared','Undo',()=>mark(old))}},
     // Removing is easy to take back, so it doesn't ask first.
     del(){if(dlg.open)dlg.close();if(c==='items')return run(()=>store.save('items',id,{listId:g.listId,gone:clock()}),'Gift removed','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,gone:0}),'Back on the list'));
       const k=S.claims.find(x=>x.id===id),mine=k?.by===S.me&&!k.with?.length?k:null;
-      run(async()=>{if(mine)await store.unclaim(id);await store.remove(c,id)},'Secret idea removed','Undo',()=>run(async()=>{await store.bring(c,g);if(mine)await store.claim(mine,mine.status,mine.eventId||'',mine.at)},'Back on the list'))},
+      run(async()=>{if(mine)await store.unclaim(id);await store.remove(c,id)},'Secret idea removed','Undo',()=>run(async()=>{await store.bring(c,g);if(mine)await store.claim(mine,mine.status,mine.eventId||'',mine)},'Back on the list'))},
     addlist(){listDialog()},
     dellist(){confirmDialog('Delete this list?','You can bring it back from your profile for 30 days.','Delete list',async()=>{await store.removeList(id);ui.open=null;render();toast('List deleted')})},
 menu(){accountDialog()},
-    signout(){if(dlg.open)dlg.close();hush_();ui.drafts.clear();ui.err='';ui.open=null;ui.tab='home';ui.joinName='';ui.typed='';ui.askName=false;store.signOut()},
+    signout(){if(dlg.open)dlg.close();hush_();ui.drafts.clear();ui.place=null;try{localStorage.removeItem('place')}catch{}ui.err='';ui.open=null;ui.tab='home';ui.joinName='';ui.typed='';ui.askName=false;store.signOut()},
     method(){ui.typed=$('[name=id]')?.value||ui.typed;ui.method=b.dataset.m;ui.err='';again()},new(){ui.typed=$('[name=id]')?.value||ui.typed;ui.isNew=!ui.isNew;ui.err='';again()},
     async google(){try{await store.google();mem.set('giftMethod','google')}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
     async reset(){const f=$('[name=id]');if(!f.reportValidity())return;try{await store.reset(f.value.trim());$('.err').textContent='If that email has a sign-in, a reset link is on its way.'}catch(x){$('.err').textContent=say(x)}}
@@ -810,7 +820,29 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     err.textContent=x?.code==='auth/email-already-in-use'&&ui.method==='code'&&k==='auth'?`Someone already signs in as ${d.id.trim()}. If that’s you, tap “I already have a sign-in.” If not, add a last initial.`:x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
   finally{btn.disabled=false}});
 
+// Leaving the app saves where you were and what you were typing, on this device only, for half an hour.
+// iPhones often reload an app in the background, and this puts it back the way it was.
+const HALF=18e5;
+function savePlace(){if(store?.demo||S.phase!=='in'||!S.me||ui.place)return;const f=dlg.open&&dlg.form&&dlg.querySelector('form');
+  mem.set('place',JSON.stringify({me:S.me,at:Date.now(),tab:ui.tab,open:ui.open,y:scrollY,up:ui.y,drafts:[...ui.drafts],form:f?{...dlg.form,vals:Object.fromEntries(new FormData(f))}:null}))}
+function loadPlace(){try{const p=JSON.parse(mem.get('place'));localStorage.removeItem('place');if(p&&Date.now()-p.at<HALF)ui.place=p}catch{}step=history.state?.list===1}
+function usePlace(){const p=ui.place;if(!p||S.phase!=='in'||!S.ready)return;
+  if(p.me!==S.me){ui.place=null;return}
+  if(!p.set){p.set=true;p.until=Date.now()+8000;ui.tab=['home','events','shop'].includes(p.tab)?p.tab:'home';ui.y=p.up||0;ui.drafts=new Map(p.drafts||[]);ui.open=p.open||null;setTimeout(()=>{if(ui.place===p){ui.place=null;if(ui.open&&!listOf(ui.open)){ui.open=null;render()}}},8000)}
+  if(ui.open&&!listOf(ui.open))return;
+  const g=p.form?.id&&[...S.items,...S.secrets].find(x=>x.id===p.form.id);if(p.form?.id&&!g)return;
+  ui.place=null;const y=p.y;setTimeout(()=>{scrollTo(0,y);if(p.form&&ui.open&&!dlg.open)giftDialog(p.form.c,g||undefined,null,p.form.vals)},60)}
+// Coming back to the app checks for a newer version and switches to it, unless you're in the middle of something.
+let checked=Date.now();
+const mine_=[...document.querySelectorAll('style,script[type=module]')].map(x=>x.textContent).filter(x=>x.length>9000);
+async function freshen(){if(store?.demo||Date.now()-checked<6e4)return;checked=Date.now();
+  try{const q=await fetch(location.pathname,{cache:'no-store'});if(!q.ok)return;const t=await q.text();if(!t.includes('</html>')||mine_.every(x=>t.includes(x)))return;
+    if(Date.now()-(+mem.get('fresh')||0)<6e5)return;
+    if(dlg.open||ui.busy||toastDo||S.phase!=='in'||ui.place||document.hidden){checked=0;return}
+    mem.set('fresh',Date.now());savePlace();location.reload()}catch{}}
+document.addEventListener('visibilitychange',()=>{document.hidden?savePlace():freshen()});addEventListener('pagehide',savePlace);
 let store;
+loadPlace();
 try{store=window.FIREBASE_CONFIG&&!new URLSearchParams(location.search).has('demo')?await fireStore(window.FIREBASE_CONFIG):demoStore();store.start()}
 catch(e){console.error(e);$('#app').innerHTML='<div class="empty"><h2>The gift list couldn’t start</h2><p>Check your connection and reload. If you just set this up, check the Firebase config near the top of index.html.</p></div>'}
 </script>
