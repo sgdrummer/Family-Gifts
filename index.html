@@ -101,6 +101,12 @@ dialog{border:0;border-radius:26px;padding:24px;width:min(460px,calc(100vw - 20p
 .house+.house{margin-top:32px}section.house:first-child{margin-top:0}.house .sechead{margin-bottom:12px;flex-wrap:nowrap}.house .sechead h2{overflow-wrap:anywhere}.house .sechead button{flex:none;padding:8px 15px;font-size:.95rem}
 .group{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px 12px 12px}.group .sechead{padding:0 4px 0 8px}.group .sechead h2{font-size:1.5rem}.group .sechead button{background:var(--bg)}.group .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.group .tile{border-radius:20px;padding:16px}.group .tile.s-gift{padding:9px}
 .group .hgifts{width:100%;margin-top:8px;background:var(--bg);border-color:transparent;border-radius:18px;min-height:50px}.group+.house{margin-top:22px}.group+.house:not(.group){margin-top:34px}
+.pill{display:inline-block;font:600 .8rem/1.2 "Hanken Grotesk",system-ui,sans-serif;padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--bg);vertical-align:.12em;white-space:nowrap}.pill.new{background:var(--acc);color:var(--bg)}
+.more{margin-top:26px}.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--soft);list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px 0 2px}.more[open] summary::before{transform:rotate(45deg)}.more .items{margin-top:4px}
+.about{background:var(--card);border-radius:20px;padding:6px 18px 10px}.about dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:0 18px}.about dl div{padding:10px 0 4px}.about dt{color:var(--soft);font-size:.92rem}.about dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.wrapup{margin:0 0 22px;background:var(--fill);color:var(--onfill);border-radius:26px;padding:20px}.wrapup p{margin-top:6px}.wrapup .main{background:var(--onfill);color:var(--fill);border-color:var(--onfill)}.wrapup .link{color:inherit}
+.paste{display:flex;gap:8px;margin-top:6px}.paste input{margin:0!important;flex:1;min-width:0}.paste button{min-height:48px}
+.quit{display:block;margin-top:18px;color:var(--bad)!important;padding-left:0!important}
 .ch{--c:#262B3B;--x:#fff}.chips input:disabled+span{opacity:.75}
 .own{display:block;font:600 .92rem/1.25 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin-top:5px}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -121,11 +127,170 @@ dialog{border:0;border-radius:26px;padding:24px;width:min(460px,calc(100vw - 20p
 .pick{display:grid;place-items:center;position:relative;min-height:48px;border-radius:999px;border:1px solid var(--field);background:var(--card)}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 @media (max-width:360px){.tabs button{padding:10px 11px;font-size:.92rem}}
+
+/* ===== REDESIGN =====
+   Everything below overrides or adds to the styles above. */
+:root{--tint:#ECEEF3;--press:#E4E7EE;--star:#D99A00;--sheet:#F2F3F6;--navbg:#151823}
+@media (prefers-color-scheme:dark){:root{--tint:#2B3040;--press:#343A4C;--star:#F4CF58;--sheet:#171A24;--navbg:#2A2F40}}
+h1{font-size:2.3rem}.num{font-variant-numeric:tabular-nums}
+.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{margin-bottom:18px;min-height:48px}.top h1{flex:1;min-width:0}
+.top .add{padding:8px 15px 8px 12px;border:0;background:var(--card)}
+/* touch feedback */
+button,.tile,.gift{-webkit-touch-callout:none;touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference){
+  button:not(.go),.tile{transition:transform .18s cubic-bezier(.2,.8,.3,1),background-color .15s}
+  button:not(.go):active{transform:scale(.96)}.tile:active,.evhero:active{transform:scale(.975)}
+}
+/* avatars */
+.av{display:inline-grid;place-items:center;overflow:hidden;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--x);font:700 .78rem/1 "Bricolage Grotesque",system-ui,sans-serif;flex:none;box-shadow:0 0 0 2px var(--card)}
+.av+.av{margin-left:-7px}.av img{width:100%;height:100%;object-fit:cover}
+.round.mine{padding:0;border:0;background:none}.round.mine .av{width:44px;height:44px;font-size:1.25rem;box-shadow:none}
+/* home */
+.group{border:0;border-radius:28px;padding:16px 10px 10px}.group .sechead{padding:0 6px 0 8px;margin-bottom:12px}
+.group+.house{margin-top:16px}.group .sechead .link{background:none;min-width:44px;padding:8px 6px;margin:-10px 0;font-size:.98rem}
+.grid,.group .grid{display:flex;flex-wrap:wrap;gap:8px}
+.tile{flex:1 1 calc(50% - 4px);min-width:0;min-height:178px}.group .tile{min-height:178px;padding:15px 15px 14px}
+.tile.wide,.tile.me.wide,.group .tile.wide{flex-basis:100%;min-height:136px}
+@media (min-width:600px){.tile,.tile.wide,.tile.me.wide,.group .tile.wide{flex-basis:calc(25% - 6px);min-height:178px}}
+.tile:not(.wide) .mark{font-size:176px;right:-18px;bottom:-30px}.tile:not(.wide) svg.mark{width:122px;height:122px;right:-24px;bottom:-14px}.tile.wide .mark{font-size:200px;right:-8px}.tile.wide svg.mark{width:142px;height:142px;right:-16px;bottom:-22px}
+.tile .name{line-height:1.08}
+.stat{position:relative;display:flex;align-items:flex-end;gap:7px;min-height:38px}
+.stat .num{font-size:2.6rem;font-weight:700;line-height:.86;letter-spacing:-.04em}
+.stat .lb{font-weight:600;font-size:.92rem;line-height:1.15}.stat .lb b{display:block;font-weight:700}
+.stat .ic{width:1.5em;height:1.5em;stroke-width:2.6;align-self:flex-end}
+.tile .bar{margin-top:10px}
+.tile.s-gift .stat{min-height:0}.tile.s-gift .stat .num{font-size:1.9rem}.tile.s-gift .bar{margin-top:7px}
+.group .hgifts{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;margin-top:4px;background:none;border:0;border-radius:18px;min-height:52px;padding:8px 8px 8px 10px}
+.hgifts .soft{font-weight:500;margin-left:auto}
+.go{color:var(--soft);width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.foot{padding:0 8px}.foot button{border:0;background:none;padding:8px 0;color:var(--ink)}.foot .row{gap:4px 22px}
+.slot+.house{margin-top:0}.slot{background:var(--card);border-radius:28px;margin:0 0 16px}.slot.wrapup{color:var(--ink);padding:18px 18px 16px}
+.slot.wrapup p{color:var(--soft)}.slot.wrapup .main{background:var(--fill);color:var(--onfill);border-color:var(--fill)}.slot.wrapup .link{color:var(--soft);padding:8px 12px}
+/* gift rows: one tap target, at most one button */
+.items{border-radius:22px;overflow:hidden}
+.items li.gift{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:14px 14px 14px 18px;min-height:68px;border:0}
+.items li.gift.lead{grid-template-columns:44px minmax(0,1fr) auto;padding-left:10px;gap:0 6px}
+.items li.gift+li.gift::before{content:"";position:absolute;top:0;left:18px;right:0;height:1px;background:var(--line)}.items li.gift.lead+li.gift::before{left:60px}
+.gift .t{display:inline;padding:0;margin:0;min-height:0;border:0;border-radius:6px;background:none;text-align:left;font-weight:650;font-size:1.08rem;line-height:1.28;color:var(--ink)}
+.gift .t:active{transform:none}.gift .t::after{content:"";position:absolute;inset:0;z-index:0}
+.gift .t:focus-visible{outline:0}.gift .t:focus-visible::after{outline:3px solid var(--acc);outline-offset:-3px;border-radius:22px}
+.gift:has(.t:active){background:var(--press)}
+.gift.done .t{color:var(--soft)}
+.gift .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;color:var(--soft);margin-top:2px}
+.gift .note{color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.want{display:inline-flex;gap:5px;align-items:center;color:var(--ink);font-weight:600;font-size:.95rem}.want svg{width:1em;height:1em;fill:var(--star);stroke:var(--star)}
+.gift a{position:relative;z-index:1;padding:11px 0;margin:-3px 0 -9px}
+.gift .do{position:relative;z-index:1;background:var(--tint);border:0;padding:8px 15px;white-space:nowrap}
+.gift .price{font-weight:600;color:var(--ink)}
+.who{display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:500;font-size:.96rem;line-height:1.25}.who .avs{display:flex}
+.who .ok{color:var(--okink);display:inline-flex}.who .ok svg{width:1.15em;height:1.15em;stroke-width:3}
+.pill.new{background:var(--acc);color:var(--card);margin-left:3px}
+.tick{position:relative;z-index:1;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.tick i,label.check input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--field);border-radius:50%;background:none;padding:0}
+.tick svg{width:18px;height:18px;stroke:var(--onfill);stroke-width:3.2;opacity:0}.tick.on i{background:var(--fill);border-color:var(--fill)}.tick.on svg{opacity:1}
+label.check input{min-height:0;cursor:pointer}label.check input:checked{border-color:var(--fill);background:var(--fill)}
+label.check input::before{content:"";width:12px;height:6px;border:solid var(--onfill);border-width:0 0 3px 3px;transform:translateY(-1.5px) rotate(-45deg);opacity:0}label.check input:checked::before{opacity:1}
+label.check{gap:12px}
+@media (prefers-reduced-motion:no-preference){.tick.pop i{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{40%{transform:scale(1.18)}}}
+/* list page */
+.hero{border-radius:28px;padding:12px 12px 20px;min-height:200px;gap:30px;margin-bottom:12px}.hero>div:last-child{padding:0 8px}
+.hero h1{font-size:2.9rem;line-height:.98}.hero p{line-height:1.35}
+.hero .row{flex-wrap:nowrap}.hero .row .row{gap:6px}.hero button{padding:8px 15px;white-space:nowrap}
+.hero .quiet{background:color-mix(in srgb,var(--x) 14%,var(--c));color:var(--x)}
+.hero.s-photo .round,.hero.s-photo .quiet{background:rgba(8,10,18,.6);color:#fff}
+.hero.s-gift>div:last-child{padding:12px 16px;margin:34px 0 0}.hero.s-gift{padding-bottom:12px}.hero.s-gift h1{font-size:2.4rem}
+.fold{background:var(--card);border-radius:22px;overflow:hidden;margin:12px 0 0}
+.fold .more{margin:0}.fold .more+.more{border-top:1px solid var(--line);margin-left:18px}.fold .more+.more>summary{padding-left:0}.fold .more+.more>.items{margin-left:-18px}
+.fold summary{padding:10px 14px 10px 18px;min-height:56px;color:var(--ink);gap:10px}.fold summary::before{display:none}
+.fold summary>span:first-child{flex:1;min-width:0}.fold summary .soft{font-weight:500}
+.fold summary small{display:block;font-size:.95rem;font-weight:400;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold summary .go{transition:transform .2s}.fold .more[open]>summary .go{transform:rotate(90deg)}
+.fold summary:focus-visible{outline-offset:-3px;border-radius:22px}
+.fold .items{margin:0;border-radius:0;background:none}
+.fold .about{background:none;padding:0 18px 12px}.fold .about .link{padding:8px 0;min-width:44px;text-align:left}
+.addfacts{display:flex;width:100%;align-items:center;gap:8px;border:0;border-radius:22px;min-height:56px;padding:8px 18px;margin-top:12px}
+.sechead h2{font-size:1.45rem}section{margin-top:30px}.sechead .add{border:0;padding:8px 15px 8px 12px}
+.empty{border-radius:22px;color:var(--soft)}.empty h2{color:var(--ink);margin-bottom:6px}
+/* events */
+.evhero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:228px;text-align:left;border:0;border-radius:28px;padding:20px;background:var(--c);color:var(--x)}
+.evhero>*:not(.mark){position:relative}.evhero .cnt{display:flex;align-items:flex-end;gap:9px}
+.evhero .cnt .num{font-size:5.6rem;font-weight:700;line-height:.78;letter-spacing:-.05em}.evhero .cnt.word .num{font-size:3.6rem;line-height:.9}.evhero .cnt b{font-size:1.25rem;line-height:1}
+.evhero h2{font-size:1.7rem}.evhero p{font-weight:500;margin-top:5px}
+.evhero svg.mark{width:186px;height:186px;right:-26px;top:-10px;bottom:auto;stroke-width:1.7}
+.evs{background:var(--card);border-radius:22px;margin-top:12px;overflow:hidden}.evs.slot{margin:0 0 16px;border-radius:28px}
+.evrow{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:12px 14px 12px 12px;min-height:80px;font-weight:400}
+.evrow:not(.x):active{transform:none;background:var(--press)}.evrow+.evrow::before{content:"";position:absolute;top:0;left:84px;right:0;height:1px;background:var(--line)}
+.evrow:focus-visible{outline-offset:-3px;border-radius:22px}
+.evrow>span:nth-child(2){flex:1;min-width:0}.evrow strong{display:block;font-size:1.08rem;font-weight:650;line-height:1.25}
+.cal{display:grid;align-content:center;justify-items:center;width:58px;height:58px;border-radius:16px;background:var(--c);color:var(--x);flex:none;font-weight:600;font-size:.82rem;line-height:1.1}.cal .num{font-size:1.7rem;font-weight:700;line-height:.95}
+.ch{--t:#3A4156}
+.past .cal{--c:var(--tint);--x:var(--ink)}
+/* getting */
+.sum{background:var(--card);border-radius:28px;padding:20px}
+.sum .big{display:flex;align-items:flex-end;gap:9px}.sum .big .num{font-size:4rem;font-weight:700;line-height:.8;letter-spacing:-.045em}.sum .big b{font-size:1.2rem;line-height:1.1}
+.sum .big svg{width:3rem;height:3rem;stroke-width:2.6;margin:-4px 0 -8px -6px}
+.sum .bar{height:8px;margin-top:20px;background:var(--tint)}.sum .bar i{background:var(--fill)}
+.sum p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--soft)}
+.grp{margin-top:28px}.grp .sechead{padding:0 6px;align-items:baseline}.grp .items{margin-top:10px}
+/* tab bar: same dark bar, now with a sliding marker, over a soft fade so content never collides with it */
+#nav:empty{display:none}#nav::before{content:"";position:fixed;z-index:4;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 55%);pointer-events:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:min(350px,calc(100vw - 24px));background:var(--navbg);border:0;box-shadow:0 6px 20px rgba(10,12,22,.22);isolation:isolate}
+.tabs button{justify-content:center;padding:10px 4px;min-height:48px;gap:7px;border-radius:999px}.tabs button[aria-current=page]{background:none}
+.tabs::before{content:"";position:absolute;z-index:-1;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:#fff;transform:translateX(calc(var(--i,0)*100%))}
+@media (prefers-reduced-motion:no-preference){.tabs::before{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}.tabs button{transition:color .2s,transform .18s}}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+/* sheets */
+html:has(dialog[open]){overflow:hidden}
+dialog{background:var(--sheet);border-radius:28px;padding:22px 20px 0;overscroll-behavior:contain}
+dialog h2{font-size:1.6rem;outline:0}dialog h2:focus-visible{outline:0}
+dialog form>.row:last-child,.dfoot{position:sticky;z-index:2;bottom:0;margin:22px -20px 0!important;padding:12px 20px 20px;background:var(--sheet);flex-direction:row-reverse;flex-wrap:nowrap}
+dialog form>.row:last-child>button,.dfoot>button{min-height:52px;flex:1}dialog form>.row:last-child>.main{flex:1.7}
+dialog form>.row:last-child>button:not(.main),.dfoot>button:not(.main){background:var(--tint);border-color:transparent}
+.grab{display:none}
+@media (max-width:599px){
+  dialog{width:100%;max-width:none;margin:auto 0 0;bottom:var(--kb,0);border-radius:28px 28px 0 0;padding-top:0;max-height:calc(100dvh - 28px - env(safe-area-inset-top) - var(--kb,0px))}
+  dialog form>.row:last-child,.dfoot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .grab{display:grid;place-items:center;position:sticky;z-index:3;top:0;height:30px;margin:0 -20px;background:var(--sheet);touch-action:none;cursor:grab}
+  .grab::before{content:"";width:38px;height:5px;border-radius:9px;background:var(--field);opacity:.6}
+}
+@media (prefers-reduced-motion:no-preference){
+  dialog{transition:transform .36s cubic-bezier(.25,1,.4,1),opacity .2s,display .36s allow-discrete,overlay .36s allow-discrete;transform:translateY(24px);opacity:0}
+  dialog[open]{transform:translateY(var(--drag,0));opacity:1}dialog.dragging{transition:none}
+  @starting-style{dialog[open]{transform:translateY(24px);opacity:0}}
+  dialog::backdrop{transition:background .3s,display .3s allow-discrete,overlay .3s allow-discrete;background:transparent}dialog[open]::backdrop{background:rgba(10,12,22,.5)}
+  @starting-style{dialog[open]::backdrop{background:transparent}}
+  @media (max-width:599px){dialog{transform:translateY(100%);opacity:1}@starting-style{dialog[open]{transform:translateY(100%);opacity:1}}}
+}
+.acts{display:grid;gap:0;background:var(--card);border-radius:20px;margin-top:12px;overflow:hidden}
+.acts button,.acts a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;padding:12px 16px;border:0;border-radius:0;background:none;text-align:left;font-weight:600;color:var(--ink);text-decoration:none}
+.acts>*+*{border-top:1px solid var(--line)!important}.acts button:active,.acts a:active{transform:none;background:var(--press)}.acts .bad{color:var(--bad)}.acts :focus-visible{outline-offset:-3px;border-radius:20px}
+.wideb{display:block;width:100%;min-height:54px;margin-top:20px}
+.facts{margin-top:8px;display:grid;gap:3px}.facts .price{font:700 1.5rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0}
+.say{background:var(--card);border-radius:20px;padding:14px 16px;margin-top:16px}.say .who{margin:0}
+.glist{list-style:none;margin:16px 0 0;padding:2px 16px;background:var(--card);border-radius:20px}.glist li{padding:12px 0}.glist li+li{border-top:1px solid var(--line)}.glist .who{margin-top:5px;color:var(--soft)}
+.ticks{background:var(--card);border-radius:20px;margin-top:8px;padding:0 14px}.ticks .check{margin:0;min-height:54px;font-weight:600}.ticks .check+.check{border-top:1px solid var(--line)}
+dialog .more summary{color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:0;max-width:350px}.sw label{width:100%;max-width:44px}.sw span{margin:4px auto}
+.err{margin-bottom:0}
+/* page motion: a tile opens into its list. Ignored by browsers without view transitions */
+.tabs,#nav{view-transition-name:none}
+html[data-vt] .tabs{view-transition-name:tabs}html[data-vt] .demo{view-transition-name:demo}
+html[data-vt=card] .hero{view-transition-name:card}
+::view-transition-group(card){animation-duration:.42s;animation-timing-function:cubic-bezier(.25,1,.4,1);border-radius:26px;overflow:clip}
+::view-transition-old(card),::view-transition-new(card){height:100%;width:100%;object-fit:cover;object-position:0 0;animation-duration:.22s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-group(tabs){z-index:3}
+@media (max-width:374px){.tabs button{font-size:.92rem;gap:5px}.hero button{padding:8px 12px}.stat .num{font-size:2.3rem}.stat .lb{font-size:.86rem}}
+@media (prefers-contrast:more){.group,.items,.fold,.evs,.sum,.slot{outline:1px solid var(--field)}}
+/* ===== END REDESIGN ===== */
 </style>
 </head>
 <body>
 <div id="demo"></div>
 <main class="wrap" id="app"><p class="soft">Loading your lists…</p></main>
+<div id="nav"></div>
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
@@ -135,22 +300,25 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slugify=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const passEmail=n=>[...new TextEncoder().encode(slugify(n))].map(b=>(b>=97&&b<=122)||(b>=48&&b<=57)?String.fromCharCode(b):'x'+b.toString(16)).join('')+'@giftlist.example.com';
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const safeUrl=u=>{u=(u||'').trim();if(!u)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+const safeUrl=u=>{u=(u||'').trim();if(!u||/\s/.test(u))return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&/^[^.%]+(\.[^.%]+)+$/.test(x.hostname)?x.href:''}catch{return''}};
 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ICON={"adoption": "<path d=\"M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "horse": "<path d=\"M7 10l-.85 8.507a1.357 1.357 0 0 0 1.35 1.493h.146a2 2 0 0 0 1.857 -1.257l.994 -2.486a2 2 0 0 1 1.857 -1.257h1.292a2 2 0 0 1 1.857 1.257l.994 2.486a2 2 0 0 0 1.857 1.257h.146a1.37 1.37 0 0 0 1.364 -1.494l-.864 -9.506h-8c0 -3 -3 -5 -6 -5l-3 6l2 2l3 -2\" /> <path d=\"M22 14v-2a3 3 0 0 0 -3 -3\" />", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\" /> <path d=\"M16 14v.5\" /> <path d=\"M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309\" /> <path d=\"M8 14v.5\" /> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\" />", "cat": "<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17z\" />", "rabbit": "<path d=\"M13 16a3 3 0 0 1 2.24 5\" /> <path d=\"M18 12h.01\" /> <path d=\"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3\" /> <path d=\"M20 8.54V4a2 2 0 1 0-4 0v3\" /> <path d=\"M7.612 12.524a3 3 0 1 0-1.6 4.3\" />", "bird": "<path d=\"M16 7h.01\" /> <path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\" /> <path d=\"m20 7 2 .5-2 .5\" /> <path d=\"M10 18v3\" /> <path d=\"M14 17.75V21\" /> <path d=\"M7 18a6 6 0 0 0 3.84-10.61\" />", "fish": "<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\" /> <path d=\"M18 12v.5\" /> <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /> <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /> <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /> <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />", "other": "<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z\" />", "birthday": "<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\" /> <path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\" /> <path d=\"M2 21h20\" /> <path d=\"M7 8v3\" /> <path d=\"M12 8v3\" /> <path d=\"M17 8v3\" /> <path d=\"M7 4h.01\" /> <path d=\"M12 4h.01\" /> <path d=\"M17 4h.01\" />", "holiday": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z\" /> <path d=\"M12 22v-3\" />", "anniversary": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "graduation": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "event": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "lists": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "buy": "<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "back": "<path d=\"m15 18-6-6 6-6\" />", "user": "<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\" /> <circle cx=\"12\" cy=\"11\" r=\"4\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "eye": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />"};
+Object.assign(ICON,{next:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'});
 const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const KINDS={person:'A person',dog:'Dog',cat:'Cat',horse:'Horse',rabbit:'Rabbit',bird:'Bird',fish:'Fish',other:'Another pet'};
 const TYPES={birthday:'Birthday',adoption:'Adoption date',holiday:'Holiday',anniversary:'Anniversary',graduation:'Graduation',event:'Something else'};
 // phase: loading | out | join | in
-const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[]};
-const ui={tab:'home',open:null,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false};
+const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[],goneItems:[],goneLists:[]};
+let skew=0;const clock=()=>Date.now()+skew;
+const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0};
 
 /* ---------- Demo store: made-up people, nothing saved ---------- */
 function demoStore(){
-  const n=Date.now(),soon=d=>iso(new Date(n+d*864e5));
+  const day=new URLSearchParams(location.search).get('day')||'2026-12-27';skew=parse(day).getTime()+432e5-Date.now();
+  const n=clock(),before=parse('2026-12-01').getTime(),soon=d=>iso(new Date(n+d*864e5));
   const L=[['alex','Alex'],['jamie','Jamie'],['pat','Pat'],['robin','Robin'],['kid','Little Lou',1],['dog','Biscuit',1,'dog'],['cat','Olive',1,'cat']].map(([id,name,m,kind],i)=>({id,name,kind:kind||'person',managed:!!m,by:m?'jamie':undefined,createdAt:i}));
-  const g=(id,listId,title,price='',note='',url='',addedBy=listId)=>({id,listId,title,price,note,url,addedBy,createdAt:n+(+id.slice(1))});
+  const g=(id,listId,title,price='',note='',url='',addedBy=listId)=>({id,listId,title,price,note,url,addedBy,createdAt:before+(+id.slice(1))});
   const db={items:[g('i1','alex','Wool socks','$18','Size large, any dark color'),g('i2','alex','Pour-over coffee kit','$45','','https://example.com'),
     g('i3','jamie','Bird feeder','$30','The kind squirrels can’t reach'),g('i4','jamie','Cookbook stand','$25'),g('i5','jamie','Movie gift card'),
     g('i6','pat','Garden kneeling pad','$22'),g('i7','kid','Wooden train set','$40','','','jamie'),g('i8','kid','Rain boots','','Toddler size 9','','jamie'),g('i10','dog','Squeaky duck','$12','He destroyed the last one','','jamie'),g('i11','cat','Window perch','$35','','','jamie')],
@@ -160,13 +328,21 @@ function demoStore(){
    surprises:[{id:'e3',name:'Surprise party',type:'event',date:soon(60),listId:'pat',by:'alex'}]};
   db.items.find(x=>x.id==='i3').eventId='e1';db.houses=[{id:'h1',name:'Alex & Jamie',members:['alex','jamie','kid','dog'],by:'alex',createdAt:1},{id:'h2',name:'Pat & Robin',members:['pat','robin'],by:'pat',createdAt:2}];db.items.push(g('i12','h1','Air fryer','$90','Basket style, 5 quarts or bigger','','jamie'),g('i13','h2','Outdoor string lights','$35','','','robin'),g('i14','h2','Board game','$40','Something for four or more','','pat'));db.claims.push({id:'i12',listId:'h1',title:'Air fryer',by:'robin',status:'purchased',eventId:'christmas'},{id:'i13',listId:'h2',title:'Outdoor string lights',by:'jamie',status:'reserved',eventId:'christmas'});
   const hid=id=>id===me||db.houses.some(h=>h.id===id&&everIn(h).includes(me));db.looks=[{id:'pat',style:'gift',hue:1,photo:'',pos:'50 50'}];L.find(l=>l.id==='cat').owners=['robin'];
+  db.items.find(x=>x.id==='i5').createdAt=n-36e5;db.items.find(x=>x.id==='i3').want=true;db.items.find(x=>x.id==='i2').want=true;
+  db.items.push({...g('i20','jamie','Rain jacket','$80'),got:n-864e5});db.claims.push({id:'i20',listId:'jamie',title:'Rain jacket',by:'alex',status:'purchased',eventId:'christmas'},{id:'i7',listId:'kid',title:'Wooden train set',by:'alex',status:'purchased',eventId:'christmas'},{id:'s9',listId:'jamie',title:'Framed photo from the lake trip',by:'pat',status:'reserved',eventId:'e1'});
+  db.claims.find(x=>x.id==='i3').status='reserved';db.claims.find(x=>x.id==='i4').status='purchased';db.claims.forEach(c=>c.at=parse('2026-12-10').getTime());
+  db.about=[{id:'jamie',tops:'Medium',shoes:'9 women’s',colors:'Green, navy',likes:'Birds, hiking, anything lemon',avoid:'Scented candles'},{id:'dog',collar:'16 inches',likes:'Squeaky toys, peanut butter treats'}];
   let me='alex',k=100;
-  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)),events:db.events.slice(),looks:db.looks.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});render()};
+  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)),events:db.events.slice(),looks:db.looks.slice(),about:db.about.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});render()};
   const rm=(c,id)=>{const i=db[c].findIndex(x=>x.id===id);if(i>=0)db[c].splice(i,1)};
   return {demo:true,start:push,viewAs(id){me=id;ui.open=null;push()},signOut(){toast('This is the demo, so there’s nothing to sign out of')},
-    async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:Date.now(),...d});push()},
+    async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:clock(),...d});push()},
     async remove(c,id){rm(c,id);push()},
-    async claim(g,status,eventId){const c=db.claims.find(x=>x.id===g.id);if(c)Object.assign(c,{status,eventId});else db.claims.push({id:g.id,listId:g.listId,title:g.title,by:me,status,eventId});push()},
+    async claim(g,status,eventId){const c=db.claims.find(x=>x.id===g.id);if(c){if(c.eventId!==eventId)c.at=clock();Object.assign(c,{status,eventId})}else db.claims.push({id:g.id,listId:g.listId,title:g.title,by:me,status,eventId,at:clock()});push()},
+    async chipIn(g,on){const c=db.claims.find(x=>x.id===g.id),w=(c.with||[]).filter(x=>x!==me);c.with=on?[...w,me]:w;push()},
+    async handOff(c){const x=db.claims.find(y=>y.id===c.id);[x.by,...x.with]=c.with;push()},
+    async saveAbout(id,d){const i=db.about.findIndex(x=>x.id===id);if(i>=0)db.about.splice(i,1);db.about.push({id,...d});push()},
+    methods(){return {code:true,google:false,email:false}},async addGoogle(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},async useEmail(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},
     async saveEvent(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
     async saveLook(id,d){const i=db.looks.findIndex(x=>x.id===id);if(i>=0)db.looks.splice(i,1);db.looks.push({id,...d});push()},
     async editList(id,d){Object.assign(L.find(x=>x.id===id),d);push()},
@@ -174,7 +350,8 @@ function demoStore(){
     async addList(name,kind,owners){const id='n'+k++;L.push({id,name,kind,owners,managed:true,by:me,createdAt:Date.now()});push();return id},
     async saveHouse(id,d){if(id)Object.assign(db.houses.find(h=>h.id===id),d);else db.houses.push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
     async closeHouse(id){db.houses.find(h=>h.id===id).closed=true;push()},
-    async removeList(id){db.items.filter(x=>x.listId===id).forEach(x=>rm('items',x.id));L.splice(L.findIndex(x=>x.id===id),1);push()},
+    async removeList(id){L.find(x=>x.id===id).gone=clock();push()},
+    async restoreList(id){L.find(x=>x.id===id).gone=0;push()},
     };
 }
 
@@ -210,14 +387,15 @@ async function fireStore(cfg){
     merge();
   };
   const enter=()=>{stopAll();S.phase='in';S.ready=false;
-    stops.push(onSnapshot(col(db,'lists'),s=>{S.lists=rows(s);S.ready=true;watchLists()},fail));
+    stops.push(onSnapshot(col(db,'lists'),s=>{S.lists=rows(s);S.ready=true;sift();watchLists()},fail));
     stops.push(onSnapshot(col(db,'items'),s=>{base=rows(s);merge()},fail));
     stops.push(onSnapshot(col(db,'households'),s=>{S.houses=rows(s);watchHomes()},fail));
+    stops.push(onSnapshot(col(db,'about'),s=>{S.about=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'looks'),s=>{S.looks=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'events'),s=>{S.events=rows(s);render()},fail));render()};
   const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
   return {
-    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[]});
+    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[]});
       if(!u){S.phase='out';return render()}
       try{const d=await getDoc(doc(db,'lists',u.uid));if(d.exists())return enter();
         if(!ui.joinName)ui.joinName=(u.displayName||'').split(' ')[0];S.phase='join'}
@@ -234,18 +412,29 @@ async function fireStore(cfg){
       b.set(doc(db,'lists',S.me),{name,slug,managed:false,code,createdAt:Date.now()});await b.commit();enter()},
     save:(c,id,d)=>id?updateDoc(ref(c,d.listId,id),d):setDoc(ref(c,d.listId),{...d,addedBy:S.me,createdAt:Date.now()}),
     remove:(c,id)=>deleteDoc(ref(c,whose(c,id),id)),
-    claim:(g,status,eventId)=>S.claims.some(c=>c.id===g.id)?updateDoc(ref('claims',g.listId,g.id),{status,eventId}):setDoc(ref('claims',g.listId,g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:Date.now()}),
+    claim:(g,status,eventId)=>S.claims.some(c=>c.id===g.id)?updateDoc(ref('claims',g.listId,g.id),{status,eventId,...((S.claims.find(c=>c.id===g.id).eventId||'')!==eventId?{at:Date.now()}:{})}):setDoc(ref('claims',g.listId,g.id),{listId:g.listId,title:g.title,by:S.me,status,eventId,at:Date.now()}),
     saveEvent:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,by:S.me,createdAt:Date.now()}),
+    chipIn:(g,on)=>updateDoc(ref('claims',g.listId,g.id),{with:on?F.arrayUnion(S.me):F.arrayRemove(S.me)}),
+    handOff:c=>updateDoc(ref('claims',c.listId,c.id),{by:c.with[0],with:c.with.slice(1)}),
+    saveAbout:(id,d)=>setDoc(doc(db,'about',id),d),
+    methods(){const u=auth.currentUser,has=p=>u.providerData.some(x=>x.providerId===p),code=/@giftlist\.example\.com$/.test(u.email||'');return {code:code&&has('password'),google:has('google.com'),email:!code&&has('password')}},
+    addGoogle:()=>U.linkWithPopup(auth.currentUser,new U.GoogleAuthProvider()),
+    useEmail:e=>U.verifyBeforeUpdateEmail(auth.currentUser,e),
     saveLook:(id,d)=>setDoc(doc(db,'looks',id),d),
     editList:(id,d)=>updateDoc(doc(db,'lists',id),d),
     unclaim:id=>deleteDoc(ref('claims',whose('claims',id),id)),
     async addList(name,kind,owners){const d=doc(col(db,'lists'));await setDoc(d,{name,kind,owners,managed:true,by:S.me,createdAt:Date.now()});return d.id},
     saveHouse:(id,d)=>id?updateDoc(doc(db,'households',id),d):setDoc(doc(col(db,'households')),{...d,by:S.me,createdAt:Date.now()}),
     closeHouse:id=>updateDoc(doc(db,'households',id),{closed:true}),
-    async removeList(id){await Promise.all(S.items.filter(x=>x.listId===id).map(x=>deleteDoc(doc(db,'items',x.id))));await deleteDoc(doc(db,'looks',id));await deleteDoc(doc(db,'lists',id))},
+    removeList:id=>updateDoc(doc(db,'lists',id),{gone:Date.now()}),
+    restoreList:id=>updateDoc(doc(db,'lists',id),{gone:0}),
   };
 }
 
+const KEEP=30*864e5;
+// Splits removed gifts and lists away from current ones. They stay recoverable for 30 days.
+function sift(){const cur=(k,b)=>{if(sift[k]===S[k])return;S[b]=S[k].filter(x=>x.gone&&clock()-x.gone<KEEP);sift[k]=S[k]=S[k].filter(x=>!x.gone)};
+  cur('items','goneItems');cur('lists','goneLists')}
 /* ---------- Views ---------- */
 const listOf=id=>S.lists.find(l=>l.id===id)||S.houses.map(h=>({...h,house:true})).find(h=>h.id===id);
 const houseOf=id=>S.houses.find(h=>!h.closed&&(h.members||[]).includes(id));
@@ -279,7 +468,7 @@ const mark=l=>kindOf(l)==='person'?`<span class="mark" aria-hidden="true">${esc(
 // Yearly events are stored as MM-DD, one-time events as YYYY-MM-DD.
 const XMAS={id:'christmas',name:'Christmas',type:'holiday',date:'12-25',listId:'',builtin:true};
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const today=()=>parse(iso(new Date()));
+const today=()=>parse(iso(new Date(clock())));
 const nextDate=e=>{if(e.date.length>5)return parse(e.date);const y=today().getFullYear(),d=parse(y+'-'+e.date);return d<today()?parse(y+1+'-'+e.date):d};
 const daysTo=e=>Math.round((nextDate(e)-today())/864e5);
 const allEvents=()=>[XMAS,...S.events,...S.surprises.map(e=>({...e,surprise:true}))].sort((a,b)=>nextDate(a)-nextDate(b));
@@ -287,97 +476,217 @@ const eventOf=id=>id&&allEvents().find(e=>e.id===id);
 // Events that make sense for a gift: the shared ones and that person's own.
 const eventsFor=(listId,surprises)=>allEvents().filter(e=>(!e.listId||e.listId===listId)&&daysTo(e)>=0&&(surprises||!e.surprise));
 const when=n=>n<0?'Past':n===0?'Today':n===1?'Tomorrow':n<60?`In ${n} days`:`In ${Math.round(n/30.4)} months`;
+// Which Christmas (or birthday) a gift was for: the first one on or after the day it was claimed.
+const dayOf=c=>{const e=eventOf(c.eventId);if(!e)return null;if(e.date.length>5)return parse(e.date);const a=parse(iso(new Date(c.at||clock()))),y=a.getFullYear(),d=parse(y+'-'+e.date);return d<a?parse(y+1+'-'+e.date):d};
+const passed=c=>{const d=dayOf(c);return !!d&&d<today()};
+const itemOf=id=>[...S.items,...S.secrets].find(i=>i.id===id);
+const given=(c,g=itemOf(c.id))=>c.status==='purchased'&&(!!g?.got||passed(c));
+// They already have it, but nobody marked this one as bought. Ask the buyer instead of guessing.
+const moot=(c,g=itemOf(c.id))=>!!g?.got&&c.status!=='purchased';
+const whoOn=c=>{const a=[c.by,...(c.with||[])];return names([...a.filter(x=>x===S.me),...a.filter(x=>x!==S.me)].map(nameOf))};
+const inOn=c=>c.by===S.me||(c.with||[]).includes(S.me);
+const monthYear=t=>new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const lastPast=e=>{if(e.date.length>5)return parse(e.date);const y=today().getFullYear(),d=parse(y+'-'+e.date);return d<today()?d:parse(y-1+'-'+e.date)};
+const whenFor=c=>{const e=eventOf(c.eventId),d=dayOf(c);return e?`${esc(e.name)}${e.date.length===5?' '+d.getFullYear():''}`:''};
+const money=g=>{const m=String(g?.price||'').match(/\d[\d,]*(\.\d+)?/);return m?+m[0].replace(/,/g,''):null};
+// "New since you last looked" is remembered on this device only. It counts what people asked for, never purchases.
+const look={m:null,get all(){if(!this.m||this.who!==S.me){this.who=S.me;try{this.m=JSON.parse(store.demo?'null':mem.get('seen:'+S.me))}catch{}this.m||={base:store.demo?parse('2026-12-20').getTime():Date.now()};this.save()}return this.m},save(){if(!store.demo)mem.set('seen:'+S.me,JSON.stringify(this.m))},at(id){return this.all[id]||this.all.base},mark(id){this.all[id]=clock();this.save()}};
+const isNew=(g,since)=>g.addedBy!==S.me&&!g.got&&(g.createdAt||0)>since;
 const forEvent=id=>{const e=eventOf(id);return e?` for ${esc(e.name)}`:''};
 
-function details(g){const u=safeUrl(g.url),e=eventOf(g.eventId);let h='';
-  if(e)h+=`<p class="soft">Wanted for ${esc(e.name)}</p>`;
-  if(g.price)h+=`<p class="soft">${esc(g.price)}</p>`;if(g.note)h+=`<p class="note soft">${esc(g.note)}</p>`;
-  if(u)h+=`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(new URL(u).hostname.replace(/^www\./,''))}</a>`;return h}
-function claimRow(g,c){
-  if(!c)return `<div class="row"><button class="main" data-act="get" data-id="${g.id}">Get this gift</button></div>`;
-  const mine=c.by===S.me,done=c.status==='purchased';
-  return `<div class="row"><span class="st ${done?'purchased':''}">${esc(nameOf(c.by))} ${done?'bought this':mine?'are getting this':'is getting this'}${forEvent(c.eventId)}</span></div>${mine?`<div class="row">${done?'':`<button class="main" data-act="claim" data-id="${g.id}" data-s="purchased">Mark as bought</button>`}<button class="link" data-act="get" data-id="${g.id}">Change event</button><button class="link" data-act="unclaim" data-id="${g.id}">${done?'Undo':'Never mind'}</button></div>`:''}`}
-function editRow(g,c){return `<div class="row"><button data-act="edit" data-c="${c}" data-id="${g.id}">Edit</button><button class="link" data-act="del" data-c="${c}" data-id="${g.id}">Remove</button></div>`}
+const faceOf=id=>{const l=listOf(id),o=lookOf(id);return l?`<span class="av ${hue(id)}" aria-hidden="true">${styleOf(o)==='photo'?`<img alt="" src="${safePhoto(o.photo)}" style="object-position:${safePos(o.pos)}">`:esc([...l.name][0]?.toUpperCase())}</span>`:''};
+const go_=icon('next','go');
+const canEditList=l=>l.house?isMine(l)&&l.members.includes(S.me):isMine(l)||!!l.managed;
+// Purchases on your own or your household's lists are never looked up, so nothing drawn from this can hint at them.
+const claimOn=g=>{const l=listOf(g.listId);return l&&isMine(l)?null:S.claims.find(c=>c.id===g.id)};
+const cost=g=>g?.price?(/^\d[\d,.]*$/.test(g.price)?'$':'')+esc(g.price):'';
+const tookOff=c=>{const l=listOf(c.listId);return l&&!l.managed&&!l.house?`${esc(l.name)} took this off the list`:'Taken off the list'};
+const already=c=>{const l=listOf(c.listId);return `${esc(l?.name||'They')} already ${l?.house?'have':'has'} this. Was it from you?`};
+const linkTo=g=>{const u=safeUrl(g.url);return u?{u,host:new URL(u).hostname.replace(/^www\./,'')}:null};
+const ttl=(g,fresh)=>`<button class="t" data-act="gift" data-id="${g.id}">${esc(g.title)}</button>${fresh?' <span class="pill new">New</span>':''}`;
+function details(g,c){const k=linkTo(g),e=eventOf(g.eventId),m=[g.want&&!g.got?`<span class="want">${icon('star')}Most wanted</span>`:'',g.price?`<span>${cost(g)}</span>`:'',e&&c?.eventId!==e.id?`<span>For ${esc(e.name)}</span>`:''].join('');
+  return `${m?`<div class="meta">${m}</div>`:''}${g.note?`<p class="note">${esc(g.note)}</p>`:''}${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`}
+function claimLine(c){if(moot(c)&&inOn(c))return `<div class="who"><span>${already(c)}</span></div>`;
+  const all=[c.by,...(c.with||[])],many=all.length>1||c.by===S.me,done=c.status==='purchased',old=given(c);
+  return `<div class="who"><span class="avs">${all.map(faceOf).join('')}</span><span>${esc(whoOn(c))} ${old&&done?'gave this':done?'bought this':many?'are getting this':'is getting this'}${old&&c.eventId?` for ${whenFor(c)}`:forEvent(c.eventId)}</span>${done?`<span class="ok">${icon('check')}</span>`:''}</div>`}
+// One row for every gift. The whole row opens its sheet; at most one button sits beside it.
+function giftRow(g,{fresh,side,lead,sub,plain}={}){const c=claimOn(g),l=listOf(g.listId);
+  side??=!c&&!g.got&&l&&!isMine(l)?`<button class="do" data-act="get" data-id="${g.id}" aria-label="I’ll get this: ${esc(g.title)}">I’ll get this</button>`:c&&c.by===S.me&&c.status!=='purchased'&&!moot(c)?`<button class="do" data-act="claim" data-s="purchased" data-id="${g.id}" aria-label="Mark bought: ${esc(g.title)}">Mark bought</button>`:go_;
+  return `<li class="gift ${lead?'lead':''} ${c?.status==='purchased'?'done':''}">${lead||''}<div>${ttl(g,fresh)}${sub??details(g,c)}${c&&!plain?claimLine(c):''}</div>${side}</li>`}
+const fold=(key,title,n,body,sub='')=>`<details class="more" data-k="${key}" ${ui.folds.has(key)?'open':''}><summary><span>${title}${sub?`<small>${sub}</small>`:''}</span>${n?`<span class="soft">${n}</span>`:''}${go_}</summary>${body}</details>`;
 
-function homeView(){const tile=l=>{const its=S.items.filter(i=>i.listId===l.id),cov=its.filter(i=>S.claims.some(c=>c.id===i.id)).length,me=l.id===S.me,open=its.length-cov;
-  const t=!its.length?'Nothing listed yet':me?`${its.length} ${its.length===1?'thing':'things'} listed`:open?`${open} of ${its.length} needed`:'Everything’s covered';
-  return `<button class="tile ${hue(l.id)} s-${styleOf(lookOf(l.id))} ${me?'me':''}" data-act="open" data-id="${l.id}">${art(l)}<span class="tx"><span class="name${Math.max(...l.name.split(/\s+/).map(w=>w.length))>8&&!me?' long':''}">${esc(me?'Your list':l.name)}${ownersOf(l)?`<span class="own">${esc(ownersOf(l))}</span>`:''}</span><span class="st0">${t}${me||!its.length?'':`<span class="bar" aria-hidden="true"><i style="width:${cov/its.length*100}%"></i></span>`}</span></span></button>`};
-  const L=sorted(),isPet=l=>kindOf(l)!=='person',order=a=>[...a.filter(l=>!isPet(l)),...a.filter(isPet)],grid=a=>`<div class="grid">${order(a).map(tile).join('')}</div>`;
+// Everything you can do with one gift, in one place.
+function giftSheet(g){const l=listOf(g.listId),me=!!l&&isMine(l),c=claimOn(g),it=itemOf(g.id),sec=S.secrets.some(x=>x.id===g.id),k=linkTo(g),e=eventOf(it?.eventId),old=!!c&&given(c),mine=c?.by===S.me,done=c?.status==='purchased',ed=it&&l&&(sec?g.addedBy===S.me:canEditList(l));
+  const b=(act,t,x='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${g.id}" ${x}>${t}</button>`;let main='',a=[];
+  if(c&&moot(c)&&inOn(c)){main=mine?b('claim','Yes, I gave it','data-x data-s="purchased"','main wideb'):b('chip','OK','data-x data-on=""','main wideb');if(mine)a.push(b('unclaim','No, it wasn’t from me','data-x'))}
+  else if(l&&!me&&(!it?.got||old)){if(!c)main=it?b('get','I’ll get this','','main wideb'):'';
+    else if(old){if(mine)a.push(b('unclaim','I didn’t give this','data-x'))}
+    else if(mine){if(!done)main=b('claim','Mark as bought','data-x data-s="purchased"','main wideb');a.push(b('get','Change'),b('unclaim','I’m not getting this','data-x'))}
+    else if(inOn(c))a.push(b('chip','Leave this gift','data-x data-on=""'));else main=b('chip','Go in on this','data-x data-on="1"','main wideb')}
+  if(ed&&(!old||it.got)){const cc=`data-c="${sec?'secrets':'items'}"`;
+    if(it.got)a.push(b('again','Ask for it again','data-x'),b('ungot','Put it back on the list','data-x'));
+    else a.push(b('edit','Edit',cc),sec?'':b('got',l.id===S.me?'I have this':l.house?'We have this':`${esc(l.name)} has this`,'data-x'),b('del','Remove',cc,'bad'))}
+  ask(`<h2 id="dlgTitle">${esc(g.title)}</h2><div class="facts"><p class="soft">${l?.id===S.me?'On your list':`For ${esc(l?.name||'someone')}`}${e?`, wanted for ${esc(e.name)}`:''}</p>${it?.price?`<p class="price">${cost(it)}</p>`:''}${it?.want&&!it.got?`<p class="want">${icon('star')}Most wanted</p>`:''}${it?.note?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(it.note)}</p>`:''}${it?'':`<p class="soft">${tookOff(g)}</p>`}</div>
+  ${c?`<div class="say">${claimLine(c)}</div>`:''}${main}${k||a.length?`<div class="acts">${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}${go_}</a>`:''}${a.join('')}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
+
+// After an event, offer to tick off what arrived. This never looks at purchases, so it can't hint at them.
+const tickable=()=>{const h=houseOf(S.me),L=[listOf(S.me),h&&listOf(h.id),...sorted().filter(l=>l.managed&&(h?homeOf(l)?.id===h.id:(l.owners||[]).includes(S.me)||l.by===S.me))].filter(Boolean);return L.map(l=>({l,its:byDate(S.items.filter(i=>i.listId===l.id&&!i.got))})).filter(x=>x.its.length)};
+const wrapEvent=()=>{const T=tickable(),ids=new Set(T.map(x=>x.l.id));return [XMAS,...S.events].filter(e=>!e.listId||ids.has(e.listId)).map(e=>({e,d:lastPast(e)})).filter(({e,d})=>{const n=(today()-d)/864e5;return n>0&&n<=45&&T.some(x=>(!e.listId||x.l.id===e.listId)&&x.its.some(i=>(i.createdAt||0)<d.getTime()+864e5))}).sort((a,b)=>b.d-a.d).find(({e,d})=>!ui.later.has(e.id+iso(d))&&!(+mem.get('later:'+S.me+e.id+iso(d))>clock()))};
+const hush=(k,days)=>{ui.later.add(k);if(!store.demo)mem.set('later:'+S.me+k,clock()+days*864e5)};
+function wrapBanner(){const w=wrapEvent();return w?`<section class="wrapup slot"><div><h2>${esc(w.e.name)} is over</h2><p>Tick off what you got so your list starts fresh.</p></div><div class="row"><button class="main" data-act="wrap" data-id="${w.e.id}">Tick off gifts</button><button class="link" data-act="later" data-id="${w.e.id}" data-d="${iso(w.d)}">Not now</button></div></section>`:''}
+function backupBanner(){if(store.demo||ui.later.has('backup')||+mem.get('later:'+S.me+'backup')>clock())return '';const m=store.methods();return m.code&&!m.google?`<section class="wrapup slot"><h2>Add a backup sign-in</h2><p>If you forget your passcode, there’s no other way back into your list.</p><div class="row"><button class="main" data-act="menu">Add a backup</button><button class="link" data-act="nobackup">Not now</button></div></section>`:''}
+function wrapDialog(){const T=tickable(),mineT=T.filter(x=>x.l.id===S.me),restT=T.filter(x=>x.l.id!==S.me),tickBox=({l,its})=>`<fieldset><legend>${esc(l.id===S.me?'Your list':l.house?`${l.name} household gifts`:l.name)}</legend><div class="ticks">${its.map(i=>`<label class="check"><input type="checkbox" name="g" value="${i.id}">${esc(i.title)}</label>`).join('')}</div></fieldset>`;
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">What did you get?</h2><p class="soft" style="margin-top:6px">Tick what you have now. Anything you leave stays on the list.</p>${mineT.length?mineT.map(tickBox).join(''):'<p style="margin-top:16px">There’s nothing left to tick off on your own list.</p>'}${restT.length?`<details class="more" ${mineT.length?'':'open'}><summary>Also tick off for your household${restT.some(x=>x.l.managed)?', kids or pets':''}</summary><p class="soft small">These are shared lists, so anyone in the household can do it. Other people tick off their own.</p>${restT.map(tickBox).join('')}</details>`:''}${btns('Tick these off')}</form>`,
+  async(f,all)=>{const ids=all.getAll('g');if(!ids.length)throw{msg:'Tick at least one gift, or tap Cancel.'};for(const id of ids){const g=itemOf(id);if(g)await store.save('items',id,{listId:g.listId,got:clock()})}for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast(ids.length===1?'Moved to “Already have”':`${ids.length} gifts moved to “Already have”`)})}
+
+// The one spot above the lists: a wrap-up after an event, otherwise the next event if it's close.
+function slotView(){const w=wrapBanner()||backupBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
+function homeView(){const claimFor=claimOn,openOn=id=>S.items.filter(i=>i.listId===id&&!i.got&&!(claimFor(i)&&given(claimFor(i),i)));
+  const tile=(l,wide)=>{const me=l.id===S.me,its=openOn(l.id),n=its.length,cov=me?0:its.filter(claimFor).length,open=n-cov,fresh=me?0:its.filter(i=>isNew(i,look.at(l.id))).length;
+  const t=!n?`<span class="lb">${me?'Tap to add your first gift':'Nothing listed yet'}</span>`:me?`<span class="num">${n}</span><span class="lb">${n===1?'gift':'gifts'} listed</span>`:open?`<span class="num">${open}</span><span class="lb">${fresh?`<b>${fresh} new</b>`:''}${cov?`of ${n} `:''}to get</span>`:`${icon('check')}<span class="lb">All covered</span>`;
+  return `<button class="tile ${hue(l.id)} s-${styleOf(lookOf(l.id))} ${me?'me':''} ${wide?'wide':''}" data-act="open" data-id="${l.id}">${art(l)}<span class="tx"><span class="name${Math.max(...l.name.split(/\s+/).map(w=>w.length))>8&&!me?' long':''}">${esc(me?'Your list':l.name)}${ownersOf(l)?`<span class="own">${esc(ownersOf(l))}</span>`:''}</span><span><span class="stat">${t}</span>${cov&&open?`<span class="bar" aria-hidden="true"><i style="width:${cov/n*100}%"></i></span>`:''}</span></span></button>`};
+  // Two across, never a gap: with an odd number, your own list goes wide, or the last one does.
+  const L=sorted(),isPet=l=>kindOf(l)!=='person',order=a=>[...a.filter(l=>!isPet(l)),...a.filter(isPet)],grid=a=>{const o=order(a),odd=o.length%2,w=o.some(l=>l.id===S.me)?S.me:o.at(-1)?.id;return `<div class="grid">${o.map(l=>tile(l,odd&&l.id===w)).join('')}</div>`};
   const homes=S.houses.filter(h=>!h.closed).sort((a,b)=>(b.members||[]).includes(S.me)-(a.members||[]).includes(S.me)||(a.createdAt||0)-(b.createdAt||0));
   const free=L.filter(l=>!homeOf(l)),ppl=free.filter(l=>!isPet(l)),pets=free.filter(isPet),mineFree=ppl.some(l=>l.id===S.me);
-  const house=h=>{const in_=everIn(h).includes(S.me),its=S.items.filter(i=>i.listId===h.id),open=its.filter(i=>!S.claims.some(c=>c.id===i.id)).length;
-    const t=!its.length?'':in_?` (${its.length})`:open?` (${open} needed)`:' (covered)';
-    return `<section class="house group" aria-label="${esc(h.name)}"><div class="sechead"><h2>${esc(h.name)}</h2></div>${grid(L.filter(l=>homeOf(l)?.id===h.id))}<button class="hgifts" data-act="open" data-id="${h.id}">Household gifts${t}</button></section>`};
+  const house=h=>{const in_=everIn(h).includes(S.me),its=openOn(h.id),open=in_?0:its.filter(i=>!claimFor(i)).length;
+    const t=!its.length?'None yet':in_?`${its.length} listed`:open?`${open} to get`:'All covered';
+    return `<section class="house group" aria-label="${esc(h.name)}"><div class="sechead"><h2>${esc(h.name)}</h2>${canEditHouse(h)?`<button class="link" data-act="edithouse" data-id="${h.id}" aria-label="Edit ${esc(h.name)}">Edit</button>`:''}</div>${grid(L.filter(l=>homeOf(l)?.id===h.id))}<button class="hgifts" data-act="open" data-id="${h.id}">Household gifts<span class="soft">${t}</span>${go_}</button></section>`};
   const loose=`${ppl.length?`<section class="house">${homes.length&&!mineFree?'<div class="sechead"><h2>Everyone else</h2></div>':''}${grid(ppl)}</section>`:''}`,loosePets=pets.length?`<section class="house"><div class="sechead"><h2>${homes.length?'Other pets':'Pets'}</h2></div>${grid(pets)}</section>`:'';
-  return `${mineFree?loose:''}${homes.map(house).join('')}${mineFree?'':loose}${loosePets}
-  <section><div class="row"><button data-act="addlist">${icon('plus')} Add a pet or person</button>${houseOf(S.me)?'':`<button data-act="addhouse">${icon('plus')} Set up your household</button>`}</div><p class="small soft" style="margin-top:10px">For pets, or kids who won’t sign in. Already signed in? You already have your own list.</p></section>`}
+  return `${slotView()}${mineFree?loose:''}${homes.map(house).join('')}${mineFree?'':loose}${loosePets}
+  <section class="foot" style="margin-top:18px"><div class="row"><button data-act="addlist">${icon('plus')} Add a pet or person</button>${houseOf(S.me)?'':`<button data-act="addhouse">${icon('plus')} Set up your household</button>`}</div></section>`}
 
-function listView(l){const me=isMine(l),left=l.house&&me&&!l.members.includes(S.me),edit=l.house?me&&!left:me||l.managed,its=byDate(S.items.filter(i=>i.listId===l.id)),sec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>S.claims.find(c=>c.id===id);
-  const known=new Set([...its,...sec].map(i=>i.id)),gone=me?[]:S.claims.filter(c=>c.listId===l.id&&!known.has(c.id));
-  const li=(g,c)=>{const k=me?null:cl(g.id);return `<li class="${k?.status==='purchased'?'done':''}"><p class="t">${esc(g.title)}</p>${details(g)}${me?'':claimRow(g,k)}${(c==='items'?edit:g.addedBy===S.me)?editRow(g,c):''}</li>`};
-  return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="All lists">${icon('back')}</button>${edit?`<span class="row">${l.house?'':`<button data-act="look" data-id="${l.id}">Change look</button>`}<button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
+const FACTS={tops:'Tops',bottoms:'Bottoms',shoes:'Shoes',collar:'Collar',clothes:'Clothes',colors:'Favorite colors',likes:'Into',avoid:'Please no'};
+const factsFor=l=>kindOf(l)==='person'?['tops','bottoms','shoes','colors','likes','avoid']:['collar','clothes','likes','avoid'];
+function aboutView(l,edit){if(l.house)return '';const a=S.about.find(x=>x.id===l.id)||{},rows=factsFor(l).filter(k=>a[k]);
+  if(!rows.length)return edit?`<button class="addfacts" data-act="about" data-id="${l.id}">${icon('plus')} Add sizes and favorites</button>`:'';
+  const label=k=>k==='likes'&&kindOf(l)!=='person'?'Loves':FACTS[k];
+  return `<div class="fold">${fold('about'+l.id,'Sizes and favorites','',`<div class="about"><dl>${rows.map(k=>`<div><dt>${label(k)}</dt><dd>${esc(a[k])}</dd></div>`).join('')}</dl>${edit?`<button class="link" data-act="about" data-id="${l.id}">Edit</button>`:''}</div>`,rows.slice(0,2).map(k=>`${label(k)}: ${esc(a[k])}`).join(', '))}</div>`}
+function aboutDialog(l){const a=S.about.find(x=>x.id===l.id)||{},pet=kindOf(l)!=='person',hint={tops:'Like “Medium, tall”',bottoms:'Like “32 x 32”',shoes:'Like “10.5”',collar:'Like “16 inches”',clothes:'Like “Large”',colors:'',likes:pet?'Toys and treats they love':'Hobbies, teams, favorite shops',avoid:'Things to skip'};
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">Sizes and favorites</h2><p class="soft" style="margin-top:6px">Fill in what’s useful. The whole family can see this.</p>${factsFor(l).map(k=>`<label>${k==='likes'&&pet?'Loves':FACTS[k]}<input name="${k}" maxlength="300" value="${esc(a[k])}" placeholder="${hint[k]}"></label>`).join('')}${btns('Save')}</form>`,
+  async f=>{const d={};factsFor(l).forEach(k=>{const v=(f[k]||'').trim();if(v)d[k]=v});await store.saveAbout(l.id,d);toast('Saved')})}
+
+function listView(l){const me=isMine(l),left=l.house&&me&&!l.members.includes(S.me),edit=canEditList(l),every=byDate(S.items.filter(i=>i.listId===l.id)),allSec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>me?null:S.claims.find(c=>c.id===id),isOld=i=>!i.got&&cl(i.id)&&given(cl(i.id),i);
+  const its=every.filter(i=>!i.got&&!isOld(i)).sort((a,b)=>!!b.want-!!a.want),got=every.filter(i=>i.got).reverse(),sec=allSec.filter(i=>!isOld(i)),old=[...every,...allSec].filter(isOld);
+  const known=new Set([...every,...allSec].map(i=>i.id)),gone=me?[]:S.claims.filter(c=>c.listId===l.id&&!known.has(c.id)),bin=edit?S.goneItems.filter(i=>i.listId===l.id):[];
+  const rows=a=>`<ul class="items">${a.join('')}</ul>`;
+  const past=[old.length+got.length?fold('done'+l.id,me?'Already have':'Already given',old.length+got.length,rows([...old.map(g=>giftRow(g,{sub:''})),...got.map(g=>{const k=cl(g.id),ask_=k&&moot(k)&&inOn(k);return giftRow(g,{plain:!ask_,side:edit||ask_||k?.by===S.me?go_:'',sub:`<div class="meta">${monthYear(g.got)}${k?.status==='purchased'?`, from ${esc(whoOn(k).replace(/^You/,'you'))}`:''}</div>`})})])):'',
+    bin.length?fold('bin'+l.id,'Recently removed',bin.length,rows(bin.map(g=>`<li class="gift"><div><strong>${esc(g.title)}</strong><div class="meta">Kept for 30 days</div></div><button class="do" data-act="putback" data-id="${g.id}">Put it back</button></li>`))):''].join('');
+  return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button>${edit?`<span class="row">${l.house?'':`<button class="quiet" data-act="look" data-id="${l.id}">Change look</button>`}<button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
   <div><h1>${esc(l.id===S.me?'Your list':l.name)}</h1>${ownersOf(l)?`<p><strong>${esc(ownersOf(l))}</strong></p>`:!l.house&&kindOf(l)!=='person'&&houseOf(l.id)?`<p><strong>Belongs to ${esc(houseOf(l.id).name)}</strong></p>`:''}<p>${l.house?(left?'You used to be in this household, so what’s been bought for it stays hidden from you.':me?'Gifts for the whole household. No one in it can see what’s been bought.':'Gifts for the whole household. They can’t see who’s buying what.'):me?'Others can mark these as bought. You won’t see it when they do.':l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p></div></div>
-  ${its.length?`<ul class="items">${its.map(g=>li(g,'items')).join('')}</ul>`:`<div class="empty">${edit?'Add the first thing to this list. A link, size or color makes it easier to get right.':`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
-  ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small" style="margin-top:6px">Someone claimed these before they were removed.</p><ul class="items">${gone.map(c=>`<li><p class="t">${esc(c.title)}</p>${claimRow(c,c)}</li>`).join('')}</ul></section>`:''}
-  ${me||l.managed||l.closed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button data-act="add" data-c="secrets">Add a secret idea</button></div><p class="soft small" style="margin-top:6px">Gifts ${esc(l.name)} didn’t ask for. ${l.house?'Everyone outside the household':`Everyone but ${esc(l.name)}`} can see these.</p>${sec.length?`<ul class="items">${sec.map(g=>li(g,'secrets')).join('')}</ul>`:''}</section>`}
-  ${l.house&&!l.closed&&canEditHouse(l)?`<section class="row"><button data-act="edithouse" data-id="${l.id}">Edit household</button><button class="link" data-act="delhouse" data-id="${l.id}">Delete household</button></section>`:''}${l.managed?`<section class="row"><button data-act="editlist" data-id="${l.id}">${kindOf(l)==='person'?'Edit details':'Edit name, type or owner'}</button>${l.by===S.me||(l.owners||[]).includes(S.me)?`<button class="link" data-act="dellist" data-id="${l.id}">Delete this list</button>`:''}</section>`:''}`}
+  ${aboutView(l,l.id===S.me||l.managed)}
+  ${its.length?rows(its.map(g=>giftRow(g,{fresh:!me&&!cl(g.id)&&isNew(g,ui.seen)}))):every.length?`<div class="empty">${edit?'Nothing on this list right now. Add something whenever you think of it.':'Nothing new on this list right now.'}</div>`:`<div class="empty">${edit?`<h2>Start ${l.id===S.me?'your':'the'} list</h2><p>A link, size or color makes a gift easier to get right.</p><button class="main" data-act="add" data-c="items">Add the first gift</button>`:`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
+  ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small" style="margin-top:6px">Someone claimed these before they were removed.</p>${rows(gone.map(c=>giftRow(c,{sub:''})))}</section>`:''}
+  ${me||l.managed||l.closed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button class="add" data-act="add" data-c="secrets" aria-label="Add a secret idea">${icon('plus')} Add idea</button></div><p class="soft small" style="margin-top:4px">Things ${esc(l.name)} didn’t ask for. ${l.house?'Only people outside the household':`Everyone but ${esc(l.name)}`} can see these.</p>${sec.length?rows(sec.map(g=>giftRow(g))):''}</section>`}
+  ${past?`<section class="fold" style="margin-top:30px">${past}</section>`:''}
+  ${l.managed?`<section class="foot row"><button data-act="editlist" data-id="${l.id}">${kindOf(l)==='person'?'Edit details':'Edit name, type or owner'}</button>${l.by===S.me||(l.owners||[]).includes(S.me)?`<button class="link" data-act="dellist" data-id="${l.id}">Delete this list</button>`:''}</section>`:''}`}
 
-function eventView(){const ev=allEvents(),up=ev.filter(e=>daysTo(e)>=0),past=ev.filter(e=>daysTo(e)<0).reverse();
-  const card=e=>{const d=nextDate(e),l=e.listId&&listOf(e.listId),cs=S.claims.filter(c=>c.eventId===e.id);
-   return `<article class="ev"><div><div class="mon">${d.toLocaleDateString('en-US',{month:'short'})}</div><div class="num">${d.getDate()}</div></div><div><h2>${icon(TYPES[e.type]?e.type:'event')}${esc(e.name)}</h2><p class="soft" style="margin-top:6px">${when(daysTo(e))}</p>${e.surprise?`<p class="soft small" style="margin-top:4px">${icon('eye')} Hidden from ${esc(l?.name||'them')}</p>`:''}
-   ${cs.length?`<ul>${cs.map(c=>`<li><strong>${esc(c.title)}</strong> for ${esc(listOf(c.listId)?.name||'someone')}<br><span class="soft small">${esc(nameOf(c.by))} ${c.status==='purchased'?'bought it':c.by===S.me?'are getting it':'is getting it'}</span></li>`).join('')}</ul>`:''}
-   ${l||e.by===S.me?`<div class="row">${l?`<button data-act="open" data-id="${l.id}">${l.id===S.me?'Open your list':`See ${esc(l.name)}’s list`}</button>`:''}${e.by===S.me?`<button class="link" data-act="editevent" data-id="${e.id}">Edit</button><button class="link" data-act="delevent" data-id="${e.id}">Remove</button>`:''}</div>`:''}</div></article>`};
-  return `<button class="main" data-act="addevent">${icon('plus')} Add an event</button>${up.map(card).join('')}${past.length?`<section><h2>Past</h2>${past.map(card).join('')}</section>`:''}`}
+const evHue=e=>e.listId&&listOf(e.listId)&&!listOf(e.listId).house?hue(e.listId):'ch';
+const evClaims=e=>S.claims.filter(c=>{const l=listOf(c.listId);return c.eventId===e.id&&!(l&&isMine(l))&&(e.date.length>5||!passed(c)&&!given(c))});
+const planned=e=>{const n=evClaims(e).length;return n?`${n} ${n===1?'gift':'gifts'} planned`:''};
+function eventRow(e){const d=nextDate(e),n=planned(e);return `<button class="evrow" data-act="event" data-id="${e.id}"><span class="cal ${evHue(e)}"><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><span class="num">${d.getDate()}</span></span><span><strong>${esc(e.name)}</strong><span class="soft">${when(daysTo(e))}${n?`, ${n}`:''}</span>${e.surprise?`<span class="soft small" style="display:block">${icon('eye')} Hidden from ${esc(listOf(e.listId)?.name||'them')}</span>`:''}</span>${go_}</button>`}
+function eventView(){const ev=allEvents(),[next,...up]=ev.filter(e=>daysTo(e)>=0),past=ev.filter(e=>daysTo(e)<0).reverse(),n=next?daysTo(next):0;
+  const hero=next?`<button class="evhero ${evHue(next)}" data-act="event" data-id="${next.id}">${icon(TYPES[next.type]?next.type:'event','mark')}<span class="cnt ${n<2?'word':''}"><span class="num">${n===0?'Today':n===1?'Tomorrow':n}</span>${n>1?'<b>days</b>':''}</span><span><h2>${esc(next.name)}</h2><p>${nextDate(next).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${planned(next)?`<br>${planned(next)}`:''}</p>${next.surprise?`<p>${icon('eye')} Hidden from ${esc(listOf(next.listId)?.name||'them')}</p>`:''}</span></button>`:'';
+  return `${hero}${up.length?`<div class="evs">${up.map(eventRow).join('')}</div>`:''}${past.length?`<section class="past"><h2>Past</h2><div class="evs">${past.map(eventRow).join('')}</div></section>`:''}`}
+function eventSheet(e){const l=e.listId&&listOf(e.listId),cs=evClaims(e);
+  ask(`<h2 id="dlgTitle">${esc(e.name)}</h2><div class="facts"><p class="soft">${nextDate(e).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><p class="price">${when(daysTo(e))}</p>${e.surprise?`<p class="soft">${icon('eye')} Hidden from ${esc(l?.name||'them')}</p>`:''}</div>
+  ${cs.length?`<ul class="glist">${cs.map(c=>`<li><strong>${esc(c.title)}</strong> for ${esc(listOf(c.listId)?.name||'someone')}<div class="who"><span class="avs">${[c.by,...(c.with||[])].map(faceOf).join('')}</span><span>${esc(whoOn(c))} ${c.status==='purchased'?'bought it':c.by===S.me||c.with?.length?'are getting it':'is getting it'}</span></div></li>`).join('')}</ul>`:''}
+  ${l||e.by===S.me?`<div class="acts">${l?`<button data-act="open" data-x data-id="${l.id}">${l.id===S.me?'Open your list':`See ${esc(l.name)}’s list`}${go_}</button>`:''}${e.by===S.me?`<button data-act="editevent" data-id="${e.id}">Edit</button><button class="bad" data-act="delevent" data-id="${e.id}">Remove</button>`:''}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
 
-function shopView(){const mine=S.claims.filter(c=>c.by===S.me);
-  if(!mine.length)return `<div class="empty">Gifts you’re getting will show up here. Open someone’s list and tap “Get this gift.”</div>`;
-  const left=mine.filter(c=>c.status!=='purchased').length,groups=[...allEvents(),{id:'',name:'No event'}];
-  return `<p class="soft">${left?`${left} left to buy`:'You’ve bought everything you said you would.'}</p>`+groups.map(e=>{const cs=mine.filter(c=>(eventOf(c.eventId)?.id||'')===e.id);if(!cs.length)return'';
-   return `<section style="margin-top:24px"><div class="sechead"><h2>${esc(e.name)}</h2>${e.date?`<span class="soft">${when(daysTo(e))}</span>`:''}</div><ul class="items">${cs.map(c=>{const g=[...S.items,...S.secrets].find(i=>i.id===c.id);return `<li class="${c.status==='purchased'?'done':''}"><p class="t">${esc(g?.title||c.title)}</p><p>For ${esc(listOf(c.listId)?.name||'someone')}</p>${g?details(g):'<p class="soft">Since taken off the list</p>'}${claimRow(g||c,c)}</li>`}).join('')}</ul></section>`}).join('')}
+function shopView(){const all=S.claims.filter(inOn),mine=all.filter(c=>!given(c)),old=all.filter(c=>given(c)).sort((a,b)=>(dayOf(b)||b.at||0)-(dayOf(a)||a.at||0));
+  const live=mine.filter(c=>!moot(c)),left=live.filter(c=>c.status!=='purchased'),had=live.length-left.length;
+  const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?`About $${Math.round(sum).toLocaleString('en-US')}${no?`, plus ${no} with no price`:''}`:''};
+  const tick=c=>{const on=c.status==='purchased';return c.by===S.me?`<button class="tick ${on?'on':''}" data-act="tick" data-id="${c.id}" aria-pressed="${on}" aria-label="Bought: ${esc(itemOf(c.id)?.title||c.title)}"><i>${icon('check')}</i></button>`:`<span class="tick">${faceOf(c.by)}</span>`};
+  const row=c=>{const g=itemOf(c.id)||c,w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${w.length?`, with ${esc(names(w))}`:''}</div>${itemOf(c.id)?'':`<div class="meta">${tookOff(c)}</div>`}${moot(c)?`<div class="meta">${already(c)}</div>`:''}`})};
+  const group=(name,note,cs)=>cs.length?`<section class="grp"><div class="sechead"><h2>${name}</h2>${note?`<span class="soft">${note}</span>`:''}</div>${total(cs)?`<p class="soft" style="padding:2px 6px 0">${total(cs)}</p>`:''}<ul class="items">${cs.map(row).join('')}</ul></section>`:'';
+  const late=live.filter(passed),now=live.filter(c=>!passed(c));
+  return `${live.length?`<div class="sum"><div class="big">${left.length?`<span class="num">${left.length}</span><b>left to buy</b>`:`${icon('check')}<b>Everything’s bought</b>`}</div><span class="bar" aria-hidden="true"><i style="width:${had/live.length*100}%"></i></span><p><span>${had} of ${live.length} bought</span>${left.length&&total(left)?`<span>${total(left).split(',')[0]} to go</span>`:''}</p></div>`:`<div class="empty" style="margin-top:0"><h2>Nothing to buy right now</h2><p>Open someone’s list and tap “I’ll get this.” It’ll show up here, sorted by event.</p><button class="main" data-act="tab" data-t="home">See everyone’s lists</button></div>`}
+  ${group('They already have these','',mine.filter(c=>moot(c)))}${group('Still to buy','The event has passed',late)}${[...allEvents(),{id:'',name:'Any time'}].map(e=>group(esc(e.name),e.date?when(daysTo(e)):'',now.filter(c=>(eventOf(c.eventId)?.id||'')===e.id))).join('')}
+  ${old.length?`<section class="fold" style="margin-top:28px">${fold('shopgiven','Already given',old.length,`<ul class="items">${old.map(c=>giftRow(itemOf(c.id)||c,{plain:1,side:go_,sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${whenFor(c)?`, ${whenFor(c)}`:''}</div>`})).join('')}</ul>`)}</section>`:''}`}
 
 function authView(){const m=ui.method,n=ui.isNew;
   return `<div class="panel"><h1>Family Gift List</h1><p class="soft" style="margin-top:8px">${n?'Choose how you want to sign in from now on.':'Sign in the same way you did last time.'}</p>
   <div class="seg" role="group" aria-label="Sign-in method">${[['code','Passcode'],['email','Email'],['google','Google']].map(([k,t])=>`<button data-act="method" data-m="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</div>
   ${m==='google'?`<button class="main" data-act="google">Continue with Google</button><p class="err" role="alert">${esc(ui.err)}</p>`:
-  `<form data-form="auth">${m==='code'?`<label>Your first name<input name="id" autocomplete="username" required maxlength="40"></label>`:`<label>Email<input name="id" type="email" autocomplete="email" required></label>`}
-  <label>${m==='code'?'Passcode':'Password'}<input name="pw" type="password" minlength="6" required autocomplete="${n?'new-password':'current-password'}"></label>${n?`<p class="small soft" style="margin-top:6px">At least 6 ${m==='code'?'digits or letters. Don’t reuse a bank or phone PIN. It can’t be recovered, so save it on your phone.':'characters.'}</p>`:''}
+  `<form data-form="auth">${m==='code'?`<label>Your first name<input name="id" autocomplete="username" required maxlength="40" value="${esc(ui.typed)}"></label>`:`<label>Email<input name="id" type="email" autocomplete="email" required value="${esc(ui.typed.includes('@')?ui.typed:'')}"></label>`}
+  <label>${m==='code'?'Passcode':'Password'}<input name="pw" type="password" minlength="6" required autocomplete="${n?'new-password':'current-password'}"></label>${n?`<p class="small soft" style="margin-top:6px">At least 6 ${m==='code'?'digits or letters. Don’t reuse a bank or phone PIN. Save it on your phone. You can add a backup from your profile after you join.':'characters.'}</p>`:''}
   <p class="err" role="alert">${esc(ui.err)}</p><button class="main">${n?'Create my sign-in':'Sign in'}</button></form>
-  ${m==='email'&&!n?'<button class="link" data-act="reset">Forgot your password?</button>':m==='code'&&!n?'<p class="small soft" style="margin-top:12px">Passcodes can’t be recovered. If you saved it on your phone, check your saved passwords.</p>':''}
+  ${m==='email'&&!n?'<button class="link" data-act="reset">Forgot your password?</button>':m==='code'&&!n?'<p class="small soft" style="margin-top:12px">Forgot your passcode? Check your phone’s saved passwords. If you added Google as a backup, use that. Still stuck? Tap “First time here?” and join again with a slightly different name.</p>':''}
   <button class="full" data-act="new">${n?'I already have a sign-in':'First time here? Start here'}</button>`}</div>`}
-function joinView(){return `<div class="panel"><h1>Join the family</h1><p class="soft" style="margin-top:8px">You only do this once.</p><form data-form="join">
-  <label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(ui.joinName)}"></label>
+function joinView(){const set=!ui.askName&&ui.joinName&&store.methods().code;return `<div class="panel"><h1>Join the family</h1><p class="soft" style="margin-top:8px">You only do this once.</p><form data-form="join">
+  ${set?`<p style="margin-top:14px">You’ll show up as <strong>${esc(ui.joinName)}</strong>.</p><input type="hidden" name="name" value="${esc(ui.joinName)}">`:`<label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(ui.joinName)}"></label>`}
   <label>Family code<input name="code" required autocomplete="off" autocapitalize="off"></label><p class="err" role="alert">${esc(ui.err)}</p><button class="main">Join</button></form>
   <button class="link" data-act="signout">Sign in a different way</button></div>`}
 
 let lastPhase='';
+const TABS=[['home','lists','Lists'],['events','event','Events'],['shop','buy','Buying']];
+// The tab bar lives outside #app so it isn't rebuilt with the page and its marker can slide.
+function navView(on){const n=$('#nav');if(!on){n.innerHTML='';return}
+  if(!n.firstChild)n.innerHTML=`<nav class="tabs" aria-label="Main">${TABS.map(([t,i,l])=>`<button data-act="tab" data-t="${t}">${icon(i)}${l}</button>`).join('')}</nav>`;
+  n.firstChild.style.setProperty('--i',TABS.findIndex(t=>t[0]===ui.tab));n.querySelectorAll('button').forEach(b=>b.dataset.t===ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function render(){
-  if(store?.demo)$('#demo').innerHTML=`<div class="d"><span>Preview as</span>${S.lists.filter(l=>!l.managed).map(l=>`<button data-act="viewas" data-id="${l.id}" aria-pressed="${l.id===S.me}">${esc(l.name)}</button>`).join('')}</div>`,$('#demo').className='demo';
-  let h;
+  if(S.phase==='in')sift();
+  if(store?.demo)$('#demo').innerHTML=`<div class="d"><span>Two days after Christmas. Preview as</span>${S.lists.filter(l=>!l.managed).map(l=>`<button data-act="viewas" data-id="${l.id}" aria-pressed="${l.id===S.me}">${esc(l.name)}</button>`).join('')}</div>`,$('#demo').className='demo';
+  let h,inside=false;
   if(S.phase==='out'||S.phase==='join'){if(lastPhase===S.phase&&!ui.force)return;h=S.phase==='out'?authView():joinView()}
-  else if(S.phase==='in'&&(S.lists.some(l=>l.id===S.me))){const l=ui.open&&listOf(ui.open);
-    h=(l?listView(l):`<div class="top"><h1>${{home:'Family Gift List',events:'Events',shop:'What I’m getting'}[ui.tab]}</h1><button class="round" data-act="menu" aria-label="Account">${icon('user')}</button></div>${{home:homeView,events:eventView,shop:shopView}[ui.tab]()}`)+`<nav class="tabs" aria-label="Main">${[['home','lists','Lists'],['events','event','Events'],['shop','buy','Getting']].map(([t,i,n])=>`<button data-act="tab" data-t="${t}" ${ui.tab===t?'aria-current="page"':''}>${icon(i)}${n}</button>`).join('')}</nav>`}
+  else if(S.phase==='in'&&(S.lists.some(l=>l.id===S.me))){const l=ui.open&&listOf(ui.open);inside=true;
+    h=l?listView(l):`<div class="top"><h1>${{home:'Family Gift List',events:'Events',shop:'What I’m buying'}[ui.tab]}</h1>${ui.tab==='events'?`<button class="add" data-act="addevent">${icon('plus')} Add event</button>`:''}<button class="round mine" data-act="menu" aria-label="Account">${faceOf(S.me)}</button></div>${{home:homeView,events:eventView,shop:shopView}[ui.tab]()}`}
   else h='<p class="soft">Loading your lists…</p>';
-  ui.force=false;lastPhase=S.phase;$('#app').innerHTML=h;
+  // Keep keyboard and VoiceOver focus where it was when the page is rebuilt.
+  const f=document.activeElement?.closest?.('#app [data-act]'),{act,id}=f?.dataset||{};
+  ui.force=false;lastPhase=S.phase;$('#app').innerHTML=h;navView(inside);
+  if(f)[...document.querySelectorAll('#app [data-act]')].find(x=>x.dataset.act===act&&x.dataset.id===id)?.focus({preventScroll:true});
 }
+// Page changes. A tile grows into its list where the browser supports it; otherwise, or with reduced motion, it just switches.
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let turn=0;
+function swap(fn,kind='fade',el){if(!document.startViewTransition||calm.matches||document.hidden)return fn();
+  const me=++turn,root=document.documentElement;root.dataset.vt=kind;if(el)el.style.viewTransitionName='card';
+  const t=document.startViewTransition(()=>{if(el)el.style.viewTransitionName='';fn()});t.ready.catch(()=>{});
+  t.finished.catch(()=>{}).then(()=>{if(me!==turn)return;delete root.dataset.vt;document.querySelectorAll('.tile,.hgifts').forEach(x=>x.style.viewTransitionName='')})}
 const again=()=>{ui.force=true;render()};
 let tt;function toast(m){clearTimeout(tt);$('#toast').className='toast';$('#toast').textContent=m;tt=setTimeout(()=>{$('#toast').className='';$('#toast').textContent=''},3500)}
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let onOk;
-function ask(html,ok){onOk=ok;dlg.innerHTML=html;dlg.showModal()}
+function ask(html,ok){onOk=ok;dlg.innerHTML='<div class="grab"></div>'+html;dlg.style.removeProperty('--drag');if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  // Start on the title, so the keyboard doesn't jump up and VoiceOver reads what opened.
+  const h=dlg.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+// Pull a sheet down by its handle to close it. Tapping outside closes sheets that have nothing to lose.
+let pull=null;
+dlg.addEventListener('pointerdown',e=>{if(e.target.className==='grab'){pull={y:e.clientY,d:0};e.target.setPointerCapture(e.pointerId);dlg.classList.add('dragging')}});
+dlg.addEventListener('pointermove',e=>{if(pull){pull.d=Math.max(0,e.clientY-pull.y);dlg.style.setProperty('--drag',pull.d+'px')}});
+const letGo=()=>{if(!pull)return;const d=pull.d;pull=null;dlg.classList.remove('dragging');if(d>90)dlg.close();dlg.style.removeProperty('--drag')};
+dlg.addEventListener('pointerup',letGo);dlg.addEventListener('pointercancel',letGo);
+dlg.addEventListener('click',e=>{if(e.target!==dlg||dlg.querySelector('form'))return;const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close()});
+// Lift the sheet above the iPhone keyboard.
+if(window.visualViewport){const v=visualViewport,fit=()=>{const k=Math.max(0,innerHeight-v.height-v.offsetTop);dlg.style.setProperty('--kb',(k>80&&v.scale===1?k:0)+'px')};v.addEventListener('resize',fit);v.addEventListener('scroll',fit)}
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)ui.folds[e.target.open?'add':'delete'](k)},true);
+// iPhone Safari only shows pressed states when something listens for touches.
+document.addEventListener('touchstart',()=>{},{passive:true});
 const chips=(name,opts,val)=>`<div class="chips">${opts.map(([v,t,i])=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${v===val?'checked':''}><span>${i?icon(i):''}${esc(t)}</span></label>`).join('')}</div>`;
-const eventChips=(listId,val,sur)=>{const o=eventsFor(listId,sur),cur=eventOf(val);if(cur&&!o.includes(cur)&&!o.some(e=>e.id===cur.id))o.push(cur);return chips('eventId',[...o.map(e=>[e.id,e.name,TYPES[e.type]?e.type:'event']),['','No event']],cur?val:'')};
+const nearest=listId=>eventsFor(listId,true).find(e=>daysTo(e)<=90)?.id||'';
+const eventChips=(listId,val,sur)=>{const o=eventsFor(listId,sur),cur=eventOf(val);if(cur&&!o.includes(cur)&&!o.some(e=>e.id===cur.id))o.push(cur);return chips('eventId',[...o.map(e=>[e.id,e.name,TYPES[e.type]?e.type:'event']),['','Any time']],cur?val:'')};
 const btns=(ok)=>`<p class="err" role="alert"></p><div class="row" style="margin-top:20px"><button class="main">${ok}</button><button type="button" data-act="close">Cancel</button></div>`;
 function giftDialog(c,g){const l=listOf(ui.open);
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${g?'Edit gift':c==='secrets'?`Secret idea for ${esc(l.name)}`:'Add a gift'}</h2>
-  <label>What is it?<input name="title" required maxlength="200" value="${esc(g?.title)}"></label><label>Link (optional)<input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(g?.url)}"></label>
-  <label>Price (optional)<input name="price" maxlength="40" value="${esc(g?.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(g?.note)}</textarea></label>${c==='items'?`<fieldset><legend>Wanted for</legend>${eventChips(l.id,g?.eventId||'')}</fieldset>`:''}${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
+  <label>Link (optional)<span class="paste"><input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(g?.url)}"><button type="button" data-act="paste">Paste</button></span></label><label>What is it?<input name="title" required maxlength="200" value="${esc(g?.title)}"></label>
+  <label>Price (optional)<input name="price" maxlength="40" value="${esc(g?.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(g?.note)}</textarea></label>${c==='items'?`<fieldset><legend>Wanted for</legend>${eventChips(l.id,g?.eventId||'')}</fieldset><label class="check"><input type="checkbox" name="want" ${g?.want?'checked':''}>Most wanted</label>`:''}${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
   async f=>{const title=f.title.trim();if(!title)throw{msg:'Type what the gift is.'};const url=safeUrl(f.url);if(f.url.trim()&&!url)throw{msg:'That link doesn’t look right. Copy it again, or leave it blank.'};
-    await store.save(c,g?.id,{listId:l.id,title,url,price:f.price.trim(),note:f.note.trim(),eventId:f.eventId||''});toast(g?'Changes saved':'Added')})}
+    const same=!g&&!warned&&[...S.items,...S.secrets].find(x=>x.listId===l.id&&!x.got&&(slugify(x.title)===slugify(title)||url&&x.url===url));if(same){warned=true;throw{msg:`“${same.title}” is already on this list. To add this anyway, tap the button again.`}}
+    await store.save(c,g?.id,{listId:l.id,title,url,price:f.price.trim(),note:f.note.trim(),eventId:f.eventId||'',...(c==='items'?{want:!!f.want}:{})});toast(g?'Changes saved':'Added')});
+  let warned=false;const U=dlg.querySelector('[name=url]'),N=dlg.querySelector('[name=title]');let auto='';
+  const take=t=>{const p=fromLink(t);U.value=p.url||t.trim();if(!N.value.trim()||N.value===auto)N.value=auto=p.title};
+  U.onpaste=e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t)}};U.onchange=()=>take(U.value);
+  dlg.takeLink=take}
+// Pulls the link out of pasted text, and guesses a title from the words around it or in the address.
+function fromLink(t){t=String(t||'').trim();const m=t.match(/https?:\/\/\S+/i),url=safeUrl(m?m[0]:/^\S+\.\S+$/.test(t)?t:'');if(!url)return{url:'',title:''};
+  let title=m?t.replace(m[0],' ').replace(/\s+/g,' ').replace(/^[\s:,-]+|[\s:,-]+$/g,''):'';
+  if(title.length<4){let best='';for(let s of new URL(url).pathname.split('/')){try{s=decodeURIComponent(s)}catch{}s=s.replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').replace(/\b(?=\w*\d)\w{7,}\b/g,'').replace(/\s+/g,' ').trim();if(s.split(' ').filter(w=>/^\p{L}{2,}/u.test(w)).length>1&&s.length>best.length)best=s}title=best?best[0].toUpperCase()+best.slice(1):''}
+  return{url,title:title.slice(0,90).trim()}}
 function getDialog(g){const c=S.claims.find(x=>x.id===g.id),l=listOf(g.listId);
-  ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(g.title)}</h2><p class="soft" style="margin-top:6px">${l.managed?`For ${esc(l.name)}`:l.house?`No one in ${esc(l.name)} will see any of this.`:`${esc(l.name)} won’t see any of this.`}</p><fieldset><legend>What’s it for?</legend>${eventChips(g.listId,c?c.eventId||'':g.eventId||'',true)}</fieldset>
-  <fieldset><legend>Have you bought it?</legend>${chips('status',[['reserved','Not yet'],['purchased','Yes, it’s bought']],c?.status||'reserved')}</fieldset>${btns(c?'Save changes':'I’m getting this')}</form>`,
-  async f=>{await store.claim(g,f.status,f.eventId);toast(c?'Changes saved':f.status==='purchased'?'Marked as bought':'You’re getting this')})}
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(g.title)}</h2><p class="soft" style="margin-top:6px">${l.managed?`For ${esc(l.name)}`:l.house?`No one in ${esc(l.name)} will see any of this.`:`${esc(l.name)} won’t see any of this.`}</p><fieldset><legend>What’s it for?</legend>${eventChips(g.listId,c?c.eventId||'':g.eventId&&eventsFor(g.listId,true).some(e=>e.id===g.eventId)?g.eventId:nearest(g.listId),true)}</fieldset>
+  <fieldset><legend>Have you bought it?</legend>${chips('status',[['reserved','Not yet'],['purchased','Yes, it’s bought']],c?.status||'reserved')}</fieldset>${btns(c?'Save changes':'I’ll get this')}</form>`,
+  async f=>{try{await store.claim(g,f.status,f.eventId)}catch(e){throw e?.code==='permission-denied'?{msg:'Someone else may have just claimed it. Close this and check the list again.'}:e}toast(c?'Changes saved':f.status==='purchased'?'Marked as bought':'You’re getting this')})}
 function listDialog(l){const at=l&&kindOf(l)!=='person'?houseOf(l.id):null,locked=at&&!canEditHouse(at);
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${l?'Edit list':'Add a pet or person'}</h2><label>Name<input name="name" required maxlength="40" value="${esc(l?.name)}"></label><fieldset><legend>What are they?</legend>${chips('kind',Object.entries(KINDS).map(([k,t])=>[k,t,k==='person'?'user':k]),l?kindOf(l):'dog')}</fieldset><p id="solo" class="soft" style="margin-top:16px">Only for someone who won’t use the app, like a young child. Anyone who signs in gets their own list when they join, and that’s the only kind that keeps their gifts a surprise.</p><fieldset id="own"><legend>Who do they belong to?</legend>${locked?`<p class="soft" style="margin-top:6px">${esc(at.name)}. Someone in that household can change this.</p>`:chips('owner',[...S.houses.filter(canEditHouse).map(h=>['h:'+h.id,h.name,'lists']),...sorted().filter(x=>!x.managed).map(x=>['p:'+x.id,x.id===S.me?'Me':x.name,'user'])],at?'h:'+at.id:l?'p:'+(l.owners||[])[0]:houseOf(S.me)?'h:'+houseOf(S.me).id:'p:'+S.me)}</fieldset>${btns(l?'Save changes':'Add list')}</form>`,
   async(f,all)=>{const n=f.name.trim(),pet=f.kind!=='person',own=pet&&!locked?f.owner||'':'',owners=own.startsWith('p:')?[own.slice(2)]:own||!l||!pet?[]:l.owners||[],to=own.startsWith('h:')?own.slice(2):'';if(pet&&!locked&&!own)throw{msg:'Choose who they belong to.'};if(!n)throw{msg:'Type a name.'};if(!l&&f.kind==='person'&&S.lists.some(x=>!x.managed&&slugify(x.name)===slugify(n)))throw{msg:`${n} already has a list. Sign in as ${n} to change it.`};const add=async(hid,lid)=>{const h=S.houses.find(h=>h.id===hid);if(h&&!h.members.includes(lid))await store.saveHouse(hid,{members:[...h.members,lid],past:(h.past||[]).filter(x=>x!==lid)})};
@@ -386,8 +695,8 @@ function listDialog(l){const at=l&&kindOf(l)!=='person'?houseOf(l.id):null,locke
   const kinds=dlg.querySelectorAll('[name=kind]'),ownText=()=>{const p=dlg.querySelector('[name=kind]:checked').value==='person';$('#own').hidden=p;$('#solo').hidden=!p};kinds.forEach(i=>i.onchange=ownText);ownText()}
 // Shrinks a photo on the device before saving. Redrawing it also drops hidden details like where it was taken.
 async function shrink(file){let url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
-  let side=900,q=.82,out;do{const k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);side*=.8;q=Math.max(.6,q-.06)}while(out.length>350000&&side>200);return out}
+  let side=520,q=.78,out;do{const k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);side*=.8;q=Math.max(.6,q-.06)}while(out.length>70000&&side>200);return out}
   catch{throw{msg:'That photo couldn’t be opened. Try a different one, or a JPEG or PNG.'}}finally{URL.revokeObjectURL(url)}}
 function lookDialog(l){const o=lookOf(l.id),k={style:styleOf(o),hue:hueNo(l.id),photo:safePhoto(o.photo),pos:o.pos||'50 50'};
   ask(`<form data-form="dlg"><h2 id="dlgTitle">Change look</h2><div id="pv" class="pv"></div>
@@ -405,39 +714,60 @@ function lookDialog(l){const o=lookOf(l.id),k={style:styleOf(o),hue:hueNo(l.id),
     at={x:e.clientX,y:e.clientY,p:k.pos.split(' ').map(Number),ox:im.naturalWidth*s-b.width,oy:im.naturalHeight*s-b.height};pv.setPointerCapture(e.pointerId)};
   pv.onpointermove=e=>{if(!at)return;const m=(p,d,o)=>o>1?Math.round(Math.min(100,Math.max(0,p-d/o*100))):50;k.pos=m(at.p[0],e.clientX-at.x,at.ox)+' '+m(at.p[1],e.clientY-at.y,at.oy);pv.querySelector('.pic').style.objectPosition=safePos(k.pos)};
   pv.onpointerup=pv.onpointercancel=()=>{at=null};draw()}
-function houseDialog(h){const was=h?.members||[S.me],inside=!!h&&was.includes(S.me),L=sorted().filter(l=>{const o=homeOf(l);return !o||o.id===h?.id}),box=l=>`<label><input type="checkbox" name="m" value="${esc(l.id)}" ${was.includes(l.id)?'checked':''}${''}><span>${icon(kindOf(l)==='person'?'user':kindOf(l))}${esc(l.id===S.me?'Me':l.name)}</span></label>`,ppl=L.filter(l=>kindOf(l)==='person'),pets=L.filter(l=>kindOf(l)!=='person');
+function houseDialog(h){let okd='';const was=h?.members||[S.me],inside=!!h&&was.includes(S.me),L=sorted().filter(l=>{const o=homeOf(l);return !o||o.id===h?.id}),box=l=>`<label><input type="checkbox" name="m" value="${esc(l.id)}" ${was.includes(l.id)?'checked':''}${''}><span>${icon(kindOf(l)==='person'?'user':kindOf(l))}${esc(l.id===S.me?'Me':l.name)}</span></label>`,ppl=L.filter(l=>kindOf(l)==='person'),pets=L.filter(l=>kindOf(l)!=='person');
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${h?'Edit household':'Set up your household'}</h2><label>Household name<input name="name" required maxlength="40" value="${esc(h?.name)}" placeholder="Like “The Garcias”"></label>
   <fieldset><legend>Who’s in it?</legend><div class="chips">${ppl.map(box).join('')}</div></fieldset>
   ${pets.length?`<fieldset><legend>Which pets belong to the whole household?</legend><div class="chips">${pets.map(box).join('')}</div><p class="soft small" style="margin-top:8px">A pet that belongs to one person will sit with them automatically.</p></fieldset>`:''}
-  <p class="soft small" style="margin-top:12px">Their squares will sit together, and you can list gifts for everyone to share.${h?' Anyone you take out still won’t see what was bought for the household.':''}</p>${btns(h?'Save changes':'Set up household')}</form>`,
-  async(f,all)=>{const name=f.name.trim(),members=[...new Set(all.getAll('m'))];if(!name)throw{msg:'Type a name.'};if(!members.length)throw{msg:'Choose at least one person or pet.'};const past=h?[...new Set([...(h.past||[]),...h.members])].filter(x=>!members.includes(x)):[];await store.saveHouse(h?.id,{name,members,...(h?{past}:{})});if(inside&&!members.includes(S.me))ui.open=null;for(const p of pets.filter(p=>members.includes(p.id)&&(p.owners||[]).length))await store.editList(p.id,{name:p.name,kind:kindOf(p),owners:[]});toast(h?'Changes saved':'Household set up')})}
+  <p class="soft small" style="margin-top:12px">Their squares will sit together, and you can list gifts for everyone to share.${h?' Anyone you take out still won’t see what was bought for the household.':''}</p>${h?`<button type="button" class="link quit" data-act="delhouse" data-id="${h.id}">Delete household</button>`:''}${btns(h?'Save changes':'Set up household')}</form>`,
+  async(f,all)=>{const name=f.name.trim(),members=[...new Set(all.getAll('m'))],add=members.filter(x=>x!==S.me&&!(h&&everIn(h).includes(x))&&!listOf(x)?.managed);if(!name)throw{msg:'Type a name.'};if(!members.length)throw{msg:'Choose at least one person or pet.'};if(add.length&&okd!==add.join()){okd=add.join();throw{msg:`${names(add.map(nameOf))} won’t be able to see what’s bought for ${name}, even after leaving it. Tap again to confirm.`}}const past=h?[...new Set([...(h.past||[]),...h.members])].filter(x=>!members.includes(x)):[];await store.saveHouse(h?.id,{name,members,...(h?{past}:{})});if(inside&&!members.includes(S.me))ui.open=null;for(const p of pets.filter(p=>members.includes(p.id)&&(p.owners||[]).length))await store.editList(p.id,{name:p.name,kind:kindOf(p),owners:[]});toast(h?'Changes saved':'Household set up')})}
 function eventDialog(e){const yearly=e?e.date.length===5:true,sel=(v,t,c)=>`<option value="${esc(v)}" ${c?'selected':''}>${esc(t)}</option>`;
-  ask(`<form data-form="dlg"><h2 id="dlgTitle">${e?'Edit event':'Add an event'}</h2><fieldset><legend>What kind?</legend>${chips('type',Object.entries(TYPES).map(([k,t])=>[k,t,k]),e?.type||'birthday')}</fieldset>
-  ${e?`<input type="hidden" name="listId" value="${esc(e.listId)}">`:`<label>Who’s it for?<select name="listId">${sel('','Everyone')}${sorted().map(l=>sel(l.id,l.id===S.me?'Me':l.name)).join('')}</select></label>`}
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">${e?'Edit event':'Add an event'}</h2>${e?`<input type="hidden" name="listId" value="${esc(e.listId)}">`:`<label>Who’s it for?<select name="listId">${sorted().map(l=>sel(l.id,l.id===S.me?'Me':l.name,l.id===S.me)).join('')}${sel('','Everyone')}</select></label>`}
+  <label>What kind?<select name="type">${Object.entries(TYPES).map(([k,t])=>sel(k,t,k===(e?.type||'birthday'))).join('')}</select></label>
   <label>Name<input name="name" maxlength="60" value="${esc(e?.name)}" placeholder="Leave blank to name it for me"></label><label>Next date<input name="date" type="date" required value="${e?iso(nextDate(e)):''}"></label>
-  <label class="check"><input type="checkbox" name="yearly" ${yearly?'checked':''}>Repeats every year</label>${e?'':'<label class="check"><input type="checkbox" name="surprise">Surprise: hide it from the person it’s for</label>'}${btns(e?'Save changes':'Add event')}</form>`,
+  <label class="check"><input type="checkbox" name="yearly" ${yearly?'checked':''}>Repeats every year</label>${e?'':'<label class="check" id="sur" hidden><input type="checkbox" name="surprise"><span></span></label>'}${btns(e?'Save changes':'Add event')}</form>`,
   async f=>{const l=listOf(f.listId),sur=e?!!e.surprise:!!f.surprise;if(sur&&(!l||l.id===S.me))throw{msg:'Choose someone else to hide this from.'};if(sur&&l.managed)throw{msg:'That list has no account, so there’s no one to hide it from.'};
     const t=TYPES[f.type],auto=f.type==='event'?'Event':t,name=f.name.trim()||(l?`${l.name}’s ${auto.toLowerCase()}`:auto);
-    await store.saveEvent(sur?'surprises':'events',e?.id,{name,type:f.type,date:f.yearly?f.date.slice(5):f.date,listId:f.listId});toast(e?'Changes saved':'Event added')})}
+    await store.saveEvent(sur?'surprises':'events',e?.id,{name,type:f.type,date:f.yearly?f.date.slice(5):f.date,listId:f.listId});toast(e?'Changes saved':'Event added')});
+  const ty=dlg.querySelector('[name=type]'),yr=dlg.querySelector('[name=yearly]'),who=dlg.querySelector('select[name=listId]');ty.onchange=()=>{yr.checked=!['graduation','event'].includes(ty.value);if(who&&ty.value==='holiday')who.value='';sur()};
+  const sur=()=>{const b=$('#sur');if(!b)return;const l=listOf(who.value);b.hidden=!l||l.id===S.me||l.managed;if(b.hidden)b.firstElementChild.checked=false;else b.lastElementChild.textContent=`Keep it a surprise from ${l.name}`};if(who)who.onchange=sur;sur()}
+function accountDialog(){const m=store.methods(),ways=[m.code&&'a passcode',m.email&&'your email',m.google&&'Google'].filter(Boolean);
+  ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:6px">You sign in with ${names(ways)}.</p>${m.code&&!m.google?'<p style="margin-top:12px">Add a backup so a forgotten passcode can’t lock you out.</p>':''}<p class="err" role="alert"></p>
+  ${m.google&&!m.code?'':`<div class="acts">${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>`}${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button class="bad" data-act="signout">Sign out</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
+function emailDialog(){ask(`<form data-form="dlg"><h2 id="dlgTitle">Use email instead</h2><p class="soft" style="margin-top:6px">We’ll send you a link. After you open it, sign in with <strong>Email</strong> and the passcode you use now. If you ever forget it, you can reset it by email.</p><label>Email<input name="email" type="email" autocomplete="email" required></label>${btns('Send the link')}</form>`,
+  async f=>{try{await store.useEmail(f.email.trim())}catch(e){throw e?.code==='auth/email-already-in-use'?{msg:'That email already has its own sign-in here. Use a different one.'}:e};toast('Check your email for the link')})}
 function confirmDialog(t,p,ok,fn){ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(t)}</h2><p style="margin-top:8px">${esc(p)}</p>${btns(ok)}</form>`,fn)}
 
-const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
+const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','auth/requires-recent-login':'For safety, sign out, sign back in, then try this again.','auth/credential-already-in-use':'That Google account already has its own list here. Use a different one.','auth/provider-already-linked':'Google is already added.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
 const quiet=['auth/popup-closed-by-user','auth/cancelled-popup-request'];
 const say=e=>e?.msg||ERR[e?.code]||(console.error(e),'That didn’t work. Check your connection and try again.');
 async function run(fn,ok){if(ui.busy)return;ui.busy=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e?.code==='permission-denied'?'Someone else may have just claimed it. Check the list again.':say(e))}finally{ui.busy=false}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id,c}=b.dataset,g=id&&[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);
-  const go=()=>{render();scrollTo(0,0)};
-  ({open(){ui.open=id;go()},back(){ui.open=null;go()},tab(){ui.tab=b.dataset.t;ui.open=null;go()},viewas(){store.viewAs(id)},close(){dlg.close()},
+  const go=(kind,el)=>swap(()=>{render();scrollTo(0,0)},kind,el);if('x' in b.dataset)dlg.close();
+  ({open(){const t=b.matches('.tile,.hgifts')?b:null;ui.y=scrollY;ui.seen=look.at(id);look.mark(id);ui.open=id;go(t?'card':'fade',t)},
+    back(){const was=ui.open;ui.open=null;swap(()=>{render();scrollTo(0,ui.y);const t=[...document.querySelectorAll('.tile,.hgifts')].find(x=>x.dataset.id===was);if(t&&document.documentElement.dataset.vt)t.style.viewTransitionName='card'},'card')},
+    tab(){if(ui.tab===b.dataset.t&&!ui.open)return scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});ui.tab=b.dataset.t;ui.open=null;go()},
+    gift(){giftSheet(g)},event(){eventSheet(eventOf(id))},
+    tick(){const c=S.claims.find(c=>c.id===id),on=c.status!=='purchased';b.classList.toggle('on',on);b.classList.add('pop');setTimeout(()=>run(()=>store.claim(g,on?'purchased':'reserved',c.eventId||''),on?'Marked as bought':'Back to not bought'),calm.matches?0:260)},viewas(){store.viewAs(id)},close(){dlg.close()},
     get(){getDialog(g)},look(){lookDialog(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared list will go away. This can’t be undone.','Delete household',async()=>{await store.closeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${e.name}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
-    claim(){run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'You’re getting this')},unclaim(){run(()=>store.unclaim(id),'Taken off your shopping list')},
+    claim(){run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'Back to not bought')},putback(){run(()=>store.save('items',id,{listId:S.goneItems.find(x=>x.id===id).listId,gone:0}),'Back on the list')},
+    async restore(){await run(()=>store.restoreList(id),'List restored');dlg.close()},
+    unclaim(){const c=S.claims.find(c=>c.id===id);if(dlg.open)dlg.close();if(c.with?.length)run(()=>store.handOff(c),`${nameOf(c.with[0])} has this one now`);else run(()=>store.unclaim(id),given(c)&&!itemOf(id)?.got?'Up for grabs again':'Taken off your Buying list')},
+    chip(){const on=!!b.dataset.on;run(()=>store.chipIn(S.claims.find(c=>c.id===id),on),on?'You’re in on this gift':'You’ve left this gift')},
+    got(){run(()=>store.save('items',id,{listId:g.listId,got:clock()}),'Moved to “Already have”')},ungot(){run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list')},
+    again(){run(()=>store.save('items',null,{listId:g.listId,title:g.title,url:g.url||'',price:g.price||'',note:g.note||'',eventId:'',want:false}),'Added to the list again')},
+    nobackup(){hush('backup',90);render()},
+    wrap(){wrapDialog()},later(){hush(id+b.dataset.d,3);render()},
+    about(){aboutDialog(listOf(id))},useemail(){emailDialog()},
+    async addgoogle(){try{await store.addGoogle();toast('Google added');accountDialog()}catch(x){if(!quiet.includes(x.code))dlg.querySelector('.err').textContent=say(x)}},
+    async paste(){const er=dlg.querySelector('.err');er.textContent='';try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;dlg.takeLink(t)}catch{dlg.querySelector('[name=url]').focus();er.textContent='Press and hold the link box, then tap Paste.'}},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
-    del(){confirmDialog('Remove this gift?',c==='items'&&isMine(listOf(g.listId))?`“${g.title}” will come off the list. If someone already bought it, they’ll still see it.`:`“${g.title}” will come off the list.`,'Remove gift',()=>store.remove(c,id))},
+    del(){confirmDialog('Remove this gift?',c==='items'&&isMine(listOf(g.listId))?`“${g.title}” will come off the list. If someone already bought it, they’ll still see it.`:`“${g.title}” will come off the list.`,'Remove gift',async()=>{if(c==='items')return store.save('items',id,{listId:g.listId,gone:clock()});const k=S.claims.find(x=>x.id===id);if(k?.by===S.me&&!k.with?.length)await store.unclaim(id);await store.remove(c,id)})},
     addlist(){listDialog()},
-    dellist(){confirmDialog('Delete this list?','Every gift on it will be deleted too. This can’t be undone.','Delete list',async()=>{await store.removeList(id);ui.open=null;render()})},
-    menu(){ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><div class="row" style="margin-top:14px"><button data-act="signout">Sign out</button><button data-act="close">Close</button></div>`)},
-    signout(){if(dlg.open)dlg.close();ui.err='';ui.open=null;ui.tab='home';ui.joinName='';store.signOut()},
-    method(){ui.method=b.dataset.m;ui.err='';again()},new(){ui.isNew=!ui.isNew;ui.err='';again()},
+    dellist(){confirmDialog('Delete this list?','You can bring it back from your profile for 30 days.','Delete list',async()=>{await store.removeList(id);ui.open=null;render();toast('List deleted')})},
+menu(){accountDialog()},
+    signout(){if(dlg.open)dlg.close();ui.err='';ui.open=null;ui.tab='home';ui.joinName='';ui.typed='';ui.askName=false;store.signOut()},
+    method(){ui.typed=$('[name=id]')?.value||ui.typed;ui.method=b.dataset.m;ui.err='';again()},new(){ui.typed=$('[name=id]')?.value||ui.typed;ui.isNew=!ui.isNew;ui.err='';again()},
     async google(){try{await store.google();mem.set('giftMethod','google')}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
     async reset(){const f=$('[name=id]');if(!f.reportValidity())return;try{await store.reset(f.value.trim());$('.err').textContent='If that email has a sign-in, a reset link is on its way.'}catch(x){$('.err').textContent=say(x)}}
   })[act]?.()});
@@ -446,7 +776,8 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   try{if(k==='dlg'){await onOk(d,new FormData(f));dlg.close()}
     else if(k==='auth'){if(ui.method==='code'&&!slugify(d.id))throw{msg:'Type your name.'};ui.err='';if(ui.isNew){if(ui.method==='code')ui.joinName=d.id.trim();await store.signUp(ui.method,d.id,d.pw)}else await store.signIn(ui.method,d.id,d.pw);mem.set('giftMethod',ui.method);ui.isNew=false}
     else if(k==='join'){const n=d.name.trim();if(!slugify(n))throw{msg:'Type your name.'};ui.err='';await store.join(n,d.code.trim())}
-  }catch(x){err.textContent=x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
+  }catch(x){if(x?.code==='name-taken'&&!ui.askName){ui.askName=true;ui.err=ERR['name-taken'];again();return}
+    err.textContent=x?.code==='auth/email-already-in-use'&&ui.method==='code'&&k==='auth'?`Someone already signs in as ${d.id.trim()}. If that’s you, tap “I already have a sign-in.” If not, add a last initial.`:x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
   finally{btn.disabled=false}});
 
 let store;
