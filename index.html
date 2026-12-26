@@ -158,6 +158,7 @@ button,.tile,.gift{-webkit-touch-callout:none;touch-action:manipulation}
 .tile .name{line-height:1.08}
 .stat{position:relative;display:flex;align-items:flex-end;gap:7px;min-height:38px}
 .stat .num{font-size:2.6rem;font-weight:700;line-height:.86;letter-spacing:-.04em}
+.tag{position:relative;display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:var(--x);color:var(--c);font-weight:700;font-size:.8rem;line-height:1.2}.tile.s-gift .tag{color:#fff;margin:2px 0 6px}.tile.s-gift .tx>span:last-child{display:block}
 .stat .lb{font-weight:600;font-size:.92rem;line-height:1.15}.stat .lb b{display:block;font-weight:700}
 .stat .ic{width:1.5em;height:1.5em;stroke-width:2.6;align-self:flex-end}
 .tile .bar{margin-top:10px}
@@ -242,7 +243,7 @@ label.check{gap:12px}
 .tabs button{justify-content:center;padding:10px 4px;min-height:48px;gap:7px;border-radius:999px}.tabs button[aria-current=page]{background:none}
 .tabs::before{content:"";position:absolute;z-index:-1;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:#fff;transform:translateX(calc(var(--i,0)*100%))}
 @media (prefers-reduced-motion:no-preference){.tabs::before{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}.tabs button{transition:color .2s,transform .18s}}
-.toast{bottom:calc(96px + env(safe-area-inset-bottom))}.toast.has{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 20px}.toast button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}.toast :focus-visible{outline-color:currentColor}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}.toast.has{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 20px;border-radius:28px}.toast button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}.toast :focus-visible{outline-color:currentColor}
 .none1{margin-top:14px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600}
 .more1{display:block;width:100%;margin-top:18px;min-height:48px}
 /* sheets */
@@ -313,9 +314,9 @@ const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"
 const KINDS={person:'A person',dog:'Dog',cat:'Cat',horse:'Horse',rabbit:'Rabbit',bird:'Bird',fish:'Fish',other:'Another pet'};
 const TYPES={birthday:'Birthday',adoption:'Adoption date',holiday:'Holiday',anniversary:'Anniversary',graduation:'Graduation',event:'Something else'};
 // phase: loading | out | join | in
-const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[],goneItems:[],goneLists:[],lapsed:[]};
+const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[],goneItems:[],goneLists:[],lapsed:[],goneMe:null};
 let skew=0;const clock=()=>Date.now()+skew;
-const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map()};
+const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map(),unsent:0};
 
 /* ---------- Demo store: made-up people, nothing saved ---------- */
 function demoStore(){
@@ -349,7 +350,7 @@ function demoStore(){
     async chipIn(g,on){const c=db.claims.find(x=>x.id===g.id),w=(c.with||[]).filter(x=>x!==me);c.with=on?[...w,me]:w;push()},
     async handOff(c){const x=db.claims.find(y=>y.id===c.id);[x.by,...x.with]=c.with;push()},
     async saveAbout(id,d){const i=db.about.findIndex(x=>x.id===id);if(i>=0)db.about.splice(i,1);db.about.push({id,...d});push()},
-    methods(){return {code:true,google:false,email:false}},async addGoogle(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},async useEmail(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},
+    async rename(name){L.find(x=>x.id===me).name=name;push()},methods(){return {as:me,code:true,google:false,email:false}},async addGoogle(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},async useEmail(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},
     async saveEvent(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
     async saveLook(id,d){const i=db.looks.findIndex(x=>x.id===id);if(i>=0)db.looks.splice(i,1);db.looks.push({id,...d});push()},
     async editList(id,d){Object.assign(L.find(x=>x.id===id),d);push()},
@@ -365,8 +366,14 @@ function demoStore(){
 /* ---------- Firebase store ---------- */
 async function fireStore(cfg){
   const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(SDK+'firebase-'+m+'.js')));
-  const app=A.initializeApp(cfg),auth=U.getAuth(app),db=F.getFirestore(app);
-  const {collection:col,doc,query,where,onSnapshot,getDoc,getDocs,updateDoc,deleteDoc,writeBatch,setDoc}=F;
+  const app=A.initializeApp(cfg),auth=U.getAuth(app);
+  // Keeps lists and unsent changes on the device, so both survive a lost signal.
+  const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  const {collection:col,doc,query,where,onSnapshot,getDoc,writeBatch}=F;
+  // Firestore waits for the server before saying a change is saved. With no signal, move on and let it send later.
+  const out=p=>new Promise((ok,no)=>{let late=false;const t=setTimeout(()=>{late=true;ui.unsent=Date.now();ok()},navigator.onLine?3500:250);
+    p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);if(!late)return no(e);console.error(e);toast('A change you made with no signal didn’t go through. Someone may have got there first.')})});
+  const setDoc=(...a)=>out(F.setDoc(...a)),updateDoc=(...a)=>out(F.updateDoc(...a)),deleteDoc=(...a)=>out(F.deleteDoc(...a));
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
   const fail=e=>{console.error(e);if(auth.currentUser)toast('Can’t load the lists right now. Check your connection and reload.')};
   let stops=[],per=new Map(),homes=new Map(),tries=new Map(),base=[];
@@ -386,7 +393,7 @@ async function fireStore(cfg){
   };
   const watchHomes=()=>{
     const want=new Map(S.houses.map(h=>[h.id,everIn(h).includes(S.me)]));
-    const again=(p,id)=>{if(p.wait)return;const n=(tries.get(id)||0)+1;tries.set(id,n);if(n>5)return;p.wait=setTimeout(()=>{if(homes.get(id)===p){p.stop();homes.delete(id);watchHomes()}},700*n)};
+    const again=(p,id)=>{if(p.wait||!navigator.onLine)return;const n=(tries.get(id)||0)+1;tries.set(id,n);if(n>5)return;p.wait=setTimeout(()=>{if(homes.get(id)===p){p.stop();homes.delete(id);watchHomes()}},700*n)};
     homes.forEach((p,id)=>{if(want.get(id)!==p.inside){p.stop();homes.delete(id)}});
     want.forEach((inside,id)=>{if(homes.has(id))return;const p={inside,items:[],claims:[],secrets:[]};homes.set(id,p);
       const un=(inside?['items']:['items','claims','secrets']).map(c=>onSnapshot(col(db,'households',id,c),s=>{p[c]=rows(s);if(c!=='items'||inside)tries.delete(id);merge()},e=>{console.warn(e);p[c]=[];merge();again(p,id)}));
@@ -400,14 +407,19 @@ async function fireStore(cfg){
     stops.push(onSnapshot(col(db,'about'),s=>{S.about=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'looks'),s=>{S.looks=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'events'),s=>{S.events=rows(s);render()},fail));render()};
+  // Someone who has joined goes straight in, even with no signal. If we can't tell yet, say so and keep trying.
+  let again_;const look_=async u=>{clearTimeout(again_);const me=doc(db,'lists',u.uid),still=()=>auth.currentUser?.uid===u.uid;
+    try{if((await F.getDocFromCache(me)).exists()){if(still())enter();return}}catch{}
+    try{const d=await getDoc(me);if(!still())return;if(d.exists())return enter();
+      if(!ui.joinName)ui.joinName=(u.displayName||'').split(' ')[0];S.phase='join'}
+    catch(e){console.warn(e);if(!still())return;S.phase='offline';again_=setTimeout(()=>look_(u),4000)}
+    render()};
+  addEventListener('online',()=>{if(S.phase==='offline'&&auth.currentUser)look_(auth.currentUser)});
   const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
   return {
     start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[]});
       if(!u){S.phase='out';return render()}
-      try{const d=await getDoc(doc(db,'lists',u.uid));if(d.exists())return enter();
-        if(!ui.joinName)ui.joinName=(u.displayName||'').split(' ')[0];S.phase='join'}
-      catch(e){console.error(e);ui.err='Can’t reach the gift list. Check your connection and reload.';S.phase='join'}
-      render()})},
+      look_(u)})},
     signIn:(m,id,pw)=>U.signInWithEmailAndPassword(auth,enc(m,id),pw),
     signUp:(m,id,pw)=>U.createUserWithEmailAndPassword(auth,enc(m,id),pw),
     google:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),
@@ -431,8 +443,12 @@ async function fireStore(cfg){
     chipIn:(g,on)=>updateDoc(ref('claims',g.listId,g.id),{with:on?F.arrayUnion(S.me):F.arrayRemove(S.me)}),
     handOff:c=>updateDoc(ref('claims',c.listId,c.id),{by:c.with[0],with:c.with.slice(1)}),
     saveAbout:(id,d)=>setDoc(doc(db,'about',id),d),
-    methods(){const u=auth.currentUser,has=p=>u.providerData.some(x=>x.providerId===p),code=/@giftlist\.example\.com$/.test(u.email||'');return {code:code&&has('password'),google:has('google.com'),email:!code&&has('password')}},
+    methods(){const u=auth.currentUser,has=p=>u.providerData.some(x=>x.providerId===p),code=/@giftlist\.example\.com$/.test(u.email||'');return {as:code?(n=>/x[0-9a-f]{2}/.test(n)?'':n)(u.email.split('@')[0]):'',code:code&&has('password'),google:has('google.com'),email:!code&&has('password')}},
     addGoogle:()=>U.linkWithPopup(auth.currentUser,new U.GoogleAuthProvider()),
+    async rename(name,slug){const at=doc(db,'names',slug),me=doc(db,'lists',S.me);
+      if(!navigator.onLine)throw{msg:'You need a signal to change your name. Try again when you’re online.'};
+      const d=await getDoc(at);if(d.exists()&&d.data().uid!==S.me)throw{code:'name-taken'};
+      const b=writeBatch(db);if(!d.exists())b.set(at,{uid:S.me});b.update(me,{name,slug});await b.commit()},
     useEmail:e=>U.verifyBeforeUpdateEmail(auth.currentUser,e),
     saveLook:(id,d)=>setDoc(doc(db,'looks',id),d),
     editList:(id,d)=>updateDoc(doc(db,'lists',id),d),
@@ -448,6 +464,7 @@ async function fireStore(cfg){
 const KEEP=30*864e5;
 // Splits removed gifts and lists away from current ones. They stay recoverable for 30 days.
 function sift(){const cur=(k,b)=>{if(sift[k]===S[k])return;S[b]=S[k].filter(x=>x.gone&&clock()-x.gone<KEEP);sift[k]=S[k]=S[k].filter(x=>!x.gone)};
+  if(sift.lists!==S.lists){sift.names=new Map(S.lists.map(l=>[l.id,l.name]));S.goneMe=S.lists.find(l=>l.id===S.me&&l.gone)||null}
   cur('items','goneItems');cur('lists','goneLists');
   // Claims nobody followed up on stop counting, for everyone.
   if(sift.c!==S.claims)sift.raw=S.claims;S.lapsed=sift.raw.filter(lapsed);S.claims=sift.c=sift.raw.filter(c=>!lapsed(c))}
@@ -461,7 +478,7 @@ const everIn=h=>[...(h.members||[]),...(h.past||[])];
 const homeOf=l=>houseOf(l.id)||(kindOf(l)==='person'?undefined:(l.owners||[]).map(houseOf).find(Boolean));
 const canEditHouse=h=>(h.members||[]).includes(S.me)||h.by===S.me;
 const isMine=l=>l.id===S.me||!!l.house&&everIn(l).includes(S.me);
-const nameOf=id=>id===S.me?'You':listOf(id)?.name||'Someone';
+const nameOf=id=>id===S.me?'You':listOf(id)?.name||sift.names?.get(id)||'Someone';
 const sorted=()=>[...S.lists].sort((a,b)=>(b.id===S.me)-(a.id===S.me)||(a.createdAt||0)-(b.createdAt||0));
 const lookOf=id=>S.looks.find(x=>x.id===id)||{};
 const COLORS=['Blue','Coral','Mint','Plum','Yellow','Sky','Forest'];
@@ -487,7 +504,8 @@ const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 const today=()=>parse(iso(new Date(clock())));
 const nextDate=e=>{if(e.date.length>5)return parse(e.date);const y=today().getFullYear(),d=parse(y+'-'+e.date);return d<today()?parse(y+1+'-'+e.date):d};
 const daysTo=e=>Math.round((nextDate(e)-today())/864e5);
-const allEvents=()=>[XMAS,...S.events,...S.surprises.map(e=>({...e,surprise:true}))].sort((a,b)=>nextDate(a)-nextDate(b));
+// Dates for a list that was removed go with it.
+const allEvents=()=>[XMAS,...S.events.filter(e=>!e.listId||listOf(e.listId)),...S.surprises.map(e=>({...e,surprise:true}))].sort((a,b)=>nextDate(a)-nextDate(b));
 const eventOf=id=>id&&allEvents().find(e=>e.id===id);
 // Events that make sense for a gift: the shared ones and that person's own.
 const eventsFor=(listId,surprises)=>allEvents().filter(e=>(!e.listId||e.listId===listId)&&daysTo(e)>=0&&(surprises||!e.surprise));
@@ -546,7 +564,7 @@ function giftSheet(g){const l=listOf(g.listId),news=S.claims.some(x=>x.id===g.id
   if(c&&moot(c)&&inOn(c)){main=mine?b('claim','Yes, I gave it','data-x data-s="purchased"','main wideb'):b('chip','OK','data-x data-on=""','main wideb');if(mine)a.push(b('unclaim','No, it wasn’t from me','data-x'))}
   else if(l&&!me&&(!it?.got||old)){if(!c)main=it?b('get','I’ll get this','','main wideb'):'';
     else if(old){if(mine)a.push(b('unclaim','I didn’t give this','data-x'))}
-    else if(mine){if(!done)main=b('claim','Mark as bought','data-x data-s="purchased"','main wideb');a.push(b('get','Change'),b('unclaim','I’m not getting this','data-x'))}
+    else if(mine){if(!done)main=b('claim','Mark as bought','data-x data-s="purchased"','main wideb');a.push(b('get','Change event'),b('unclaim','I’m not getting this','data-x'))}
     else if(inOn(c))a.push(b('chip','Leave this gift','data-x data-on=""'));else main=b('chip','Go in on this','data-x data-on="1"','main wideb')}
   if(ed&&(!old||it.got)){const cc=`data-c="${sec?'secrets':'items'}"`;
     if(it.got)a.push(b('again','Ask for it again','data-x'),b('ungot','Put it back on the list','data-x'));
@@ -569,15 +587,15 @@ function stillBanner(){const a=S.claims.filter(stale),k='still'+(a.length?iso(ne
   return `<section class="wrapup slot"><h2>Still getting ${a.length===1?'this':'these'}?</h2><p>${a.length===1?`You planned to get ${esc(itemOf(a[0].id)?.title||a[0].title)}${forEvent(a[0].eventId)}, but it isn’t marked bought.`:`You planned to get ${a.length} gifts that aren’t marked bought.`}</p><div class="row"><button class="main" data-act="tab" data-t="shop">Take a look</button><button class="link" data-act="later" data-id="still" data-d="${k.slice(5)}">Not now</button></div></section>`}
 function slotView(){const w=wrapBanner()||stillBanner()||backupBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
 function homeView(){const claimFor=claimOn,openOn=id=>S.items.filter(i=>i.listId===id&&!i.got&&!(claimFor(i)&&given(claimFor(i),i)));
-  const tile=(l,wide)=>{const me=l.id===S.me,its=openOn(l.id),n=its.length,cov=me?0:its.filter(claimFor).length,open=n-cov,fresh=me?0:its.filter(i=>isNew(i,look.at(l.id))).length;
-  const t=!n?`<span class="lb">${me?'Tap to add your first gift':'Nothing listed yet'}</span>`:me?`<span class="num">${n}</span><span class="lb">${n===1?'gift':'gifts'} listed</span>`:open?`<span class="num">${open}</span><span class="lb">${fresh?`<b>${fresh} new</b>`:''}${cov?`of ${n} `:''}to get</span>`:`${icon('check')}<span class="lb">All covered</span>`;
-  return `<button class="tile ${hue(l.id)} s-${styleOf(lookOf(l.id))} ${me?'me':''} ${wide?'wide':''}" data-act="open" data-id="${l.id}">${art(l)}<span class="tx"><span class="name${Math.max(...l.name.split(/\s+/).map(w=>w.length))>8&&!me?' long':''}">${esc(me?'Your list':l.name)}${ownersOf(l)?`<span class="own">${esc(ownersOf(l))}</span>`:''}</span><span><span class="stat">${t}</span>${cov&&open?`<span class="bar" aria-hidden="true"><i style="width:${cov/n*100}%"></i></span>`:''}</span></span></button>`};
+  const tile=(l,wide)=>{const me=l.id===S.me,its=openOn(l.id),n=its.length,cov=me?0:its.filter(claimFor).length,open=n-cov,fresh=!me&&its.some(i=>!claimFor(i)&&isNew(i,look.at(l.id)));
+  const t=!n?`<span class="lb">${me?'Tap to add your first gift':'Nothing listed yet'}</span>`:me?`<span class="num">${n}</span><span class="lb">${n===1?'gift':'gifts'} listed</span>`:open?`<span class="num">${open}</span><span class="lb">to get</span>`:`${icon('check')}<span class="lb">All covered</span>`;
+  return `<button class="tile ${hue(l.id)} s-${styleOf(lookOf(l.id))} ${me?'me':''} ${wide?'wide':''}" data-act="open" data-id="${l.id}">${art(l)}<span class="tx"><span class="name${Math.max(...l.name.split(/\s+/).map(w=>w.length))>8&&!me?' long':''}">${esc(me?'Your list':l.name)}${ownersOf(l)?`<span class="own">${esc(ownersOf(l))}</span>`:''}</span><span>${fresh?'<span class="tag">New</span>':''}<span class="stat">${t}</span></span></span></button>`};
   // Two across, never a gap: with an odd number, your own list goes wide, or the last one does.
   const L=sorted(),isPet=l=>kindOf(l)!=='person',order=a=>[...a.filter(l=>!isPet(l)),...a.filter(isPet)],grid=a=>{const o=order(a),odd=o.length%2,w=o.some(l=>l.id===S.me)?S.me:o.at(-1)?.id;return `<div class="grid">${o.map(l=>tile(l,odd&&l.id===w)).join('')}</div>`};
   const homes=S.houses.filter(h=>!h.closed).sort((a,b)=>(b.members||[]).includes(S.me)-(a.members||[]).includes(S.me)||(a.createdAt||0)-(b.createdAt||0));
   const free=L.filter(l=>!homeOf(l)),ppl=free.filter(l=>!isPet(l)),pets=free.filter(isPet),mineFree=ppl.some(l=>l.id===S.me);
   const house=h=>{const in_=everIn(h).includes(S.me),its=openOn(h.id),open=in_?0:its.filter(i=>!claimFor(i)).length;
-    const t=!its.length?'None yet':in_?`${its.length} listed`:open?`${open} to get`:'All covered';
+    const t=!its.length?'None yet':in_?`${its.length} ${its.length===1?'gift':'gifts'} listed`:open?`${open} to get`:'All covered';
     return `<section class="house group" aria-label="${esc(h.name)}"><div class="sechead"><h2>${esc(h.name)}</h2>${canEditHouse(h)?`<button class="link" data-act="edithouse" data-id="${h.id}" aria-label="Edit ${esc(h.name)}">Edit</button>`:''}</div>${grid(L.filter(l=>homeOf(l)?.id===h.id))}<button class="hgifts" data-act="open" data-id="${h.id}">Household gifts<span class="soft">${t}</span>${go_}</button></section>`};
   const loose=`${ppl.length?`<section class="house">${homes.length&&!mineFree?'<div class="sechead"><h2>Everyone else</h2></div>':''}${grid(ppl)}</section>`:''}`,loosePets=pets.length?`<section class="house"><div class="sechead"><h2>${homes.length?'Other pets':'Pets'}</h2></div>${grid(pets)}</section>`:'';
   return `${slotView()}${mineFree?loose:''}${homes.map(house).join('')}${mineFree?'':loose}${loosePets}
@@ -626,12 +644,12 @@ function eventSheet(e){const l=e.listId&&listOf(e.listId),cs=evClaims(e);
 
 function shopView(){const all=S.claims.filter(inOn),mine=all.filter(c=>!given(c)),old=all.filter(c=>given(c)).sort((a,b)=>(dayOf(b)||b.at||0)-(dayOf(a)||a.at||0));
   const live=mine.filter(c=>!moot(c)),left=live.filter(c=>c.status!=='purchased'),had=live.length-left.length;
-  const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?`About $${Math.round(sum).toLocaleString('en-US')}${no?`, plus ${no} with no price`:''}`:''};
+  const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?[`About $${Math.round(sum).toLocaleString('en-US')}`,no?`, not counting ${no} ${no===1?'gift':'gifts'} with no price`:'']:null};
   const tick=c=>{const on=c.status==='purchased';return c.by===S.me?`<button class="tick ${on?'on':''}" data-act="tick" data-id="${c.id}" aria-pressed="${on}" aria-label="Bought: ${esc(itemOf(c.id)?.title||c.title)}"><i>${icon('check')}</i></button>`:`<span class="tick">${faceOf(c.by)}</span>`};
   const row=c=>{const g=itemOf(c.id)||c,k=linkTo(g),w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${stale(c)?`, ${whenFor(c)||'any time'}`:''}${w.length?`, with ${esc(names(w))}`:''}</div>${itemOf(c.id)?'':`<div class="meta">${tookOff(c)}</div>`}${moot(c)?`<div class="meta">${already(c)}</div>`:''}${changed(c)?CHANGED:''}${stale(c)?`<div class="yn"><button data-act="keep" data-id="${c.id}" aria-label="Still getting ${esc(g.title)}">Still getting it</button><button data-act="unclaim" data-id="${c.id}" aria-label="Not getting ${esc(g.title)}">No</button></div><div class="meta">Others can claim this ${new Date(c.until||dueOf(c)+31*DAY).toLocaleDateString('en-US',{month:'long',day:'numeric'})} if you don’t answer</div>`:''}${k&&c.status!=='purchased'&&!moot(c)?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`})};
-  const group=(name,note,cs)=>cs.length?`<section class="grp"><div class="sechead"><h2>${name}</h2>${note?`<span class="soft">${note}</span>`:''}</div>${total(cs)?`<p class="soft" style="padding:2px 6px 0">${total(cs)}</p>`:''}<ul class="items">${cs.map(row).join('')}</ul></section>`:'';
-  const late=live.filter(c=>stale(c)||passed(c)),now=live.filter(c=>!late.includes(c));
-  return `${live.length?`<div class="sum"><div class="big">${left.length?`<span class="num">${left.length}</span><b>left to buy</b>`:`${icon('check')}<b>Everything’s bought</b>`}</div><span class="bar" aria-hidden="true"><i style="width:${had/live.length*100}%"></i></span><p><span>${had} of ${live.length} bought</span>${left.length&&total(left)?`<span>${total(left).split(',')[0]} to go</span>`:''}</p></div>`:`<div class="empty" style="margin-top:0"><h2>Nothing to buy right now</h2><p>Open someone’s list and tap “I’ll get this.” It’ll show up here, sorted by event.</p><button class="main" data-act="tab" data-t="home">See everyone’s lists</button></div>`}
+  const group=(name,note,cs)=>cs.length?`<section class="grp"><div class="sechead"><h2>${name}</h2>${note?`<span class="soft">${note}</span>`:''}</div>${groups>1&&cs.length>1&&total(cs)?`<p class="soft" style="padding:2px 6px 0">${total(cs).join(' in all')}</p>`:''}<ul class="items">${cs.map(row).join('')}</ul></section>`:'';
+  const late=live.filter(c=>stale(c)||passed(c)),now=live.filter(c=>!late.includes(c)),groups=new Set(now.map(c=>eventOf(c.eventId)?.id||'')).size+(late.length>0);
+  return `${live.length?`<div class="sum"><div class="big">${left.length?`<span class="num">${left.length}</span><b>left to buy</b>`:`${icon('check')}<b>Everything’s bought</b>`}</div>${left.length&&total(left)?`<p><span>${total(left).join(' left to spend')}</span></p>`:''}</div>`:`<div class="empty" style="margin-top:0"><h2>Nothing to buy right now</h2><p>Open someone’s list and tap “I’ll get this.” It’ll show up here, sorted by event.</p><button class="main" data-act="tab" data-t="home">See everyone’s lists</button></div>`}
   ${group('They already have these','',mine.filter(c=>moot(c)))}${group('Still getting these?','',late)}${[...allEvents(),{id:'',name:'Any time'}].map(e=>group(esc(e.name),e.date?when(daysTo(e)):'',now.filter(c=>(eventOf(c.eventId)?.id||'')===e.id))).join('')}
   ${old.length?`<section class="fold" style="margin-top:28px">${fold('shopgiven','Already given',old.length,`<ul class="items">${old.map(c=>giftRow(itemOf(c.id)||c,{plain:1,side:go_,sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${whenFor(c)?`, ${whenFor(c)}`:''}</div>`})).join('')}</ul>`)}</section>`:''}`}
 
@@ -649,6 +667,7 @@ function joinView(){const set=!ui.askName&&ui.joinName&&store.methods().code;ret
   <label>Family code<input name="code" required autocomplete="off" autocapitalize="off"></label><p class="err" role="alert">${esc(ui.err)}</p><button class="main">Join</button></form>
   <button class="link" data-act="signout">Sign in a different way</button></div>`}
 
+const OFFLINE='<div class="panel"><h1>You’re offline</h1><p class="soft" style="margin-top:8px">Your lists will show up here as soon as you have a signal.</p></div>';
 let lastPhase='';
 const TABS=[['home','lists','Lists'],['events','event','Events'],['shop','buy','Buying']];
 // The tab bar lives outside #app so it isn't rebuilt with the page and its marker can slide.
@@ -662,6 +681,8 @@ function render(){
   if(S.phase==='out'||S.phase==='join'){if(lastPhase===S.phase&&!ui.force)return;h=S.phase==='out'?authView():joinView()}
   else if(S.phase==='in'&&(S.lists.some(l=>l.id===S.me))){const l=ui.open&&listOf(ui.open);inside=true;
     h=l?listView(l):`<div class="top"><h1>${{home:'Family Gift List',events:'Events',shop:'What I’m buying'}[ui.tab]}</h1>${ui.tab==='events'?`<button class="add" data-act="addevent">${icon('plus')} Add event</button>`:''}<button class="round mine" data-act="menu" aria-label="Account">${faceOf(S.me)}</button></div>${{home:homeView,events:eventView,shop:shopView}[ui.tab]()}`}
+  else if(S.phase==='offline')h=OFFLINE;
+  else if(S.phase==='in'&&S.goneMe)h=`<div class="panel"><h1>Your list is removed</h1><p class="soft" style="margin-top:8px">No one in the family sees ${esc(S.goneMe.name)} anymore. You can bring it back whenever you like.</p><button class="main" style="margin-top:18px;width:100%" data-act="comeback">Bring my list back</button><button class="link" style="margin-top:6px" data-act="signout">Sign in a different way</button></div>`;
   else h='<p class="soft">Loading your lists…</p>';
   // Keep keyboard and VoiceOver focus where it was when the page is rebuilt.
   const f=document.activeElement?.closest?.('#app [data-act]'),{act,id}=f?.dataset||{};
@@ -685,7 +706,7 @@ addEventListener('popstate',()=>{if(leaving){leaving=false;return syncStep()}if(
   turn++;ui.open=null;render();scrollTo(0,ui.y)});
 // A message can carry one button, like Undo. It stays up longer so there's time to reach it.
 let tt,toastDo=null;function hush_(){clearTimeout(tt);toastDo=null;$('#toast').className='';$('#toast').textContent=''}
-function toast(m,label,fn){clearTimeout(tt);const t=$('#toast');toastDo=fn||null;t.className='toast'+(fn?' has':'');t.textContent=m;if(fn){const b=document.createElement('button');b.dataset.act='toastdo';b.textContent=label;t.append(b)}tt=setTimeout(hush_,fn?7000:3500)}
+function toast(m,label,fn){clearTimeout(tt);const t=$('#toast');toastDo=fn||null;if(ui.unsent){ui.unsent=0;m+='. No signal, so it’ll save later'}t.className='toast'+(fn?' has':'');t.textContent=m;if(fn){const b=document.createElement('button');b.dataset.act='toastdo';b.textContent=label;t.append(b)}tt=setTimeout(hush_,fn?7000:3500)}
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let onOk;
@@ -777,13 +798,24 @@ function eventDialog(e){const yearly=e?e.date.length===5:true,sel=(v,t,c)=>`<opt
   const ty=dlg.querySelector('[name=type]'),yr=dlg.querySelector('[name=yearly]'),who=dlg.querySelector('select[name=listId]');ty.onchange=()=>{yr.checked=!['graduation','event'].includes(ty.value);if(who&&ty.value==='holiday')who.value='';sur()};
   const sur=()=>{const b=$('#sur');if(!b)return;const l=listOf(who.value);b.hidden=!l||l.id===S.me||l.managed;if(b.hidden)b.firstElementChild.checked=false;else b.lastElementChild.textContent=`Keep it a surprise from ${l.name}`};if(who)who.onchange=sur;sur()}
 function accountDialog(){const m=store.methods(),ways=[m.code&&'a passcode',m.email&&'your email',m.google&&'Google'].filter(Boolean);
-  ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:6px">You sign in with ${names(ways)}.</p>${m.code&&!m.google?'<p style="margin-top:12px">Add a backup so a forgotten passcode can’t lock you out.</p>':''}<p class="err" role="alert"></p>
-  ${m.google&&!m.code?'':`<div class="acts">${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>`}${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button class="bad" data-act="signout">Sign out</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
+  ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:6px">You sign in with ${names(ways)}.${m.as&&m.as!==slugify(listOf(S.me)?.name||'')?` For your passcode, your name is still “${esc(m.as)}.”`:''}</p>${m.code&&!m.google?'<p style="margin-top:12px">Add a backup so a forgotten passcode can’t lock you out.</p>':''}<p class="err" role="alert"></p>
+  <div class="acts"><button data-act="myname">Edit name</button>${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button data-act="signout">Sign out</button><button class="bad" data-act="removeme">Remove my list</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
+function nameDialog(){const l=listOf(S.me),m=store.methods();
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">Edit name</h2><label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(l.name)}"></label>${m.code?`<p class="soft small" style="margin-top:10px">This doesn’t change how you sign in. With your passcode, keep using ${m.as?`“${esc(m.as)}”`:'the name you signed up with'}.</p>`:''}${btns('Save changes')}</form>`,
+  async f=>{const n=f.name.trim(),s=slugify(n),old=l.name;if(!s)throw{msg:'Type your name.'};if(n===old)return;
+    if(S.lists.some(x=>x.id!==S.me&&slugify(x.name)===s))throw{msg:`${n} is already on the list. Add a last initial.`};
+    try{await store.rename(n,s)}catch(e){throw e?.code==='name-taken'?{msg:`${n} is already taken. Add a last initial.`}:e}
+    // Dates named after you follow along, like “Bobb’s birthday”.
+    for(const e of S.events.filter(e=>e.listId===S.me&&e.name.startsWith(old+'’s ')))await store.saveEvent('events',e.id,{name:n+e.name.slice(old.length)});
+    toast('Name changed')})}
+function removeMe(){const mine=S.claims.filter(c=>c.by===S.me&&c.status==='reserved'),n=S.items.filter(i=>i.listId===S.me&&!i.got).length;
+  confirmDialog('Remove your list?',`This is for when you’ve joined twice. The family won’t see you${n?` or the ${n===1?'gift':`${n} gifts`} on your list`:''}${mine.length?`, and ${mine.length===1?'the gift':`the ${mine.length} gifts`} you planned to buy will open up for others`:''}. To bring it back, sign in this same way again.`,'Remove my list',async()=>{
+    for(const c of mine)await(c.with?.length?store.handOff(c):store.unclaim(c.id));await store.removeList(S.me);ui.open=null;ui.tab='home';render()})}
 function emailDialog(){ask(`<form data-form="dlg"><h2 id="dlgTitle">Use email instead</h2><p class="soft" style="margin-top:6px">We’ll send you a link. After you open it, sign in with <strong>Email</strong> and the passcode you use now. If you ever forget it, you can reset it by email.</p><label>Email<input name="email" type="email" autocomplete="email" required></label>${btns('Send the link')}</form>`,
   async f=>{try{await store.useEmail(f.email.trim())}catch(e){throw e?.code==='auth/email-already-in-use'?{msg:'That email already has its own sign-in here. Use a different one.'}:e};toast('Check your email for the link')})}
 function confirmDialog(t,p,ok,fn){ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(t)}</h2><p style="margin-top:8px">${esc(p)}</p>${btns(ok)}</form>`,fn)}
 
-const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','auth/requires-recent-login':'For safety, sign out, sign back in, then try this again.','auth/credential-already-in-use':'That Google account already has its own list here. Use a different one.','auth/provider-already-linked':'Google is already added.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
+const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. If you’ve changed your name in the app, use the one you signed up with. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','auth/requires-recent-login':'For safety, sign out, sign back in, then try this again.','auth/credential-already-in-use':'That Google account already has its own list here. Use a different one.','auth/provider-already-linked':'Google is already added.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
 const quiet=['auth/popup-closed-by-user','auth/cancelled-popup-request'];
 const say=e=>e?.msg||ERR[e?.code]||(console.error(e),'That didn’t work. Check your connection and try again.');
 async function run(fn,ok,label,after){if(ui.busy)return;ui.busy=true;try{await fn();if(ok)toast(ok,label,after)}catch(e){toast(e?.code==='permission-denied'?'Someone else may have just claimed it. Check the list again.':say(e))}finally{ui.busy=false}}
@@ -810,6 +842,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     wrap(){wrapDialog()},later(){const k=id+b.dataset.d,n='again:'+S.me+k,twice=mem.get(n);if(!store.demo)mem.set(n,1);hush(k,twice?60:3);render()},
     none(){dlg.close();for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast('They’ll stay on the list')},
     about(){aboutDialog(listOf(id))},useemail(){emailDialog()},
+    myname(){nameDialog()},removeme(){removeMe()},comeback(){run(()=>store.restoreList(S.me),'Welcome back')},
     async addgoogle(){try{await store.addGoogle();toast('Google added');accountDialog()}catch(x){if(!quiet.includes(x.code))dlg.querySelector('.err').textContent=say(x)}},
     async paste(){const er=dlg.querySelector('.err');er.textContent='';try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;dlg.takeLink(t)}catch{dlg.querySelector('[name=url]').focus();er.textContent='Press and hold the link box, then tap Paste.'}},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
@@ -834,7 +867,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   try{if(k==='dlg'){if(await onOk(d,new FormData(f))!==true)dlg.close()}
     else if(k==='auth'){if(ui.method==='code'&&!slugify(d.id))throw{msg:'Type your name.'};ui.err='';if(ui.isNew){if(ui.method==='code')ui.joinName=d.id.trim();await store.signUp(ui.method,d.id,d.pw)}else await store.signIn(ui.method,d.id,d.pw);mem.set('giftMethod',ui.method);ui.isNew=false}
     else if(k==='join'){const n=d.name.trim();if(!slugify(n))throw{msg:'Type your name.'};ui.err='';await store.join(n,d.code.trim())}
-  }catch(x){if(x?.code==='name-taken'&&!ui.askName){ui.askName=true;ui.err=ERR['name-taken'];again();return}
+  }catch(x){if(x?.code==='name-taken'&&!ui.askName){ui.askName=true;ui.err=ERR['name-taken'];again();const c=$('[name=code]');if(c)c.value=d.code||'';return}
     err.textContent=x?.code==='auth/email-already-in-use'&&ui.method==='code'&&k==='auth'?`Someone already signs in as ${d.id.trim()}. If that’s you, tap “I already have a sign-in.” If not, add a last initial.`:x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
   finally{btn.disabled=false}});
 
@@ -862,7 +895,9 @@ document.addEventListener('visibilitychange',()=>{document.hidden?savePlace():fr
 let store;
 loadPlace();
 try{store=window.FIREBASE_CONFIG&&!new URLSearchParams(location.search).has('demo')?await fireStore(window.FIREBASE_CONFIG):demoStore();store.start()}
-catch(e){console.error(e);$('#app').innerHTML='<div class="empty"><h2>The gift list couldn’t start</h2><p>Check your connection and reload. If you just set this up, check the Firebase config near the top of index.html.</p></div>'}
+catch(e){console.error(e);$('#app').innerHTML=OFFLINE;addEventListener('online',()=>location.reload());setInterval(()=>navigator.onLine&&!document.hidden&&fetch(SDK+'firebase-app.js',{method:'HEAD',cache:'no-store'}).then(()=>location.reload()).catch(()=>{}),15000)}
+// A small helper file keeps a copy of the app on the device, so it opens with no signal.
+if(window.FIREBASE_CONFIG&&!store?.demo&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(w=>w.active.postMessage({page:location.origin+location.pathname,keep:[location.origin+location.pathname,...['app','auth','firestore'].map(m=>SDK+'firebase-'+m+'.js'),...performance.getEntriesByType('resource').map(x=>x.name)]})).catch(()=>{});
 </script>
 </body>
 </html>
