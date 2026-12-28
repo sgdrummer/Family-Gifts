@@ -13,6 +13,12 @@
 <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)">
 <title>Family Gift List</title>
 <script>
+// Light, dark, or whatever the device uses. Set before anything is drawn, so the page never flashes the wrong one.
+function setTheme(t){const h=document.documentElement;if(t==='light'||t==='dark')h.dataset.theme=t;else delete h.dataset.theme;
+  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=(t==='dark'||t!=='light'&&i)?'#12141C':'#F2F3F6')}
+try{setTheme(localStorage.getItem('theme'))}catch{}
+</script>
+<script>
 /* Firebase config for this app. These values are meant to be public:
    the database rules are what protect the lists.
    Set it to null to run the page as a demo with made-up people. */
@@ -32,7 +38,9 @@ window.FIREBASE_CONFIG = {
 <style>
 /* Icons: Lucide (ISC license, lucide.dev). Horse: Tabler Icons (MIT license, tabler.io) */
 :root{color-scheme:light dark;--bg:#F2F3F6;--card:#fff;--ink:#151823;--soft:#5A6072;--line:#DFE2E9;--field:#8A90A2;--acc:#2F4BE0;--fill:#151823;--onfill:#fff;--ok:#DDF3E7;--okink:#0D4A31;--wait:#FFF0C4;--waitink:#5F4300;--bad:#B4232C}
-@media (prefers-color-scheme:dark){:root{--bg:#12141C;--card:#1D202B;--ink:#F1F2F6;--soft:#A7ADBE;--line:#303545;--field:#6F768A;--acc:#9DACFF;--fill:#F1F2F6;--onfill:#151823;--ok:#153D2C;--okink:#A9E8C8;--wait:#44360F;--waitink:#FBDD86;--bad:#FF9A9A}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141C;--card:#1D202B;--ink:#F1F2F6;--soft:#A7ADBE;--line:#303545;--field:#6F768A;--acc:#9DACFF;--fill:#F1F2F6;--onfill:#151823;--ok:#153D2C;--okink:#A9E8C8;--wait:#44360F;--waitink:#FBDD86;--bad:#FF9A9A}}
+:root[data-theme=dark]{--bg:#12141C;--card:#1D202B;--ink:#F1F2F6;--soft:#A7ADBE;--line:#303545;--field:#6F768A;--acc:#9DACFF;--fill:#F1F2F6;--onfill:#151823;--ok:#153D2C;--okink:#A9E8C8;--wait:#44360F;--waitink:#FBDD86;--bad:#FF9A9A}
+[data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif}
 h1,h2,h3,.name,.num{font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.025em;text-wrap:balance}
@@ -131,7 +139,8 @@ dialog{border:0;border-radius:26px;padding:24px;width:min(460px,calc(100vw - 20p
 /* ===== REDESIGN =====
    Everything below overrides or adds to the styles above. */
 :root{--tint:#ECEEF3;--press:#E4E7EE;--star:#D99A00;--sheet:#F2F3F6;--navbg:#151823}
-@media (prefers-color-scheme:dark){:root{--tint:#2B3040;--press:#343A4C;--star:#F4CF58;--sheet:#171A24;--navbg:#2A2F40}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tint:#2B3040;--press:#343A4C;--star:#F4CF58;--sheet:#171A24;--navbg:#2A2F40}}
+:root[data-theme=dark]{--tint:#2B3040;--press:#343A4C;--star:#F4CF58;--sheet:#171A24;--navbg:#2A2F40}
 h1{font-size:2.3rem}.num{font-variant-numeric:tabular-nums}
 .wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -180,6 +189,10 @@ button,.tile,.gift{-webkit-touch-callout:none;touch-action:manipulation}
 .gift:has(.t:active){background:var(--press)}
 .gift.done .t{color:var(--soft)}
 .chg{display:flex;align-items:center;gap:7px;margin-top:5px;font-weight:600;font-size:.95rem;color:var(--ink)}.chg::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#F06A47}.yn{position:relative;z-index:1;display:flex;gap:8px;margin:10px 0 6px}.yn button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--tint);color:var(--ink);font-weight:600}
+.dueh{font-size:1.15rem;margin:20px 0 0 4px}.dues{list-style:none;margin:10px 0 0;padding:0 16px;background:var(--card);border-radius:18px}.dues li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:4px 0;font-weight:600}.dues li+li{border-top:1px solid var(--line)}.dues .soft{font-weight:500}.dues button{min-height:44px;border:0;background:none;color:var(--acc);font-weight:600;padding:0 0 0 12px}.evfold{margin-top:16px}.evfold .glist{margin-top:0}.latewarn{margin-top:14px;padding:13px 16px 13px 36px;position:relative;border-radius:16px;background:var(--card);font-weight:500;line-height:1.4}.latewarn::before{content:"";position:absolute;left:16px;top:21px;width:9px;height:9px;border-radius:50%;background:#F06A47}
+.asks p{font-weight:600;margin-top:10px}.asks .yn{margin-bottom:2px}
+.seg.look3{margin:10px 0 20px;background:var(--card)}.seg.look3 button{min-height:44px}
+.rankbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:2px 6px 2px}.rankbar+.items{margin-top:0}#app{padding-bottom:calc(200px + env(safe-area-inset-bottom))}.rankbar .link{color:var(--acc);padding:8px 0 8px 12px}.rank{align-self:center;justify-self:center;font:700 1.25rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}.order{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;background:var(--card);border-radius:18px}.order li{counter-increment:n;position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:58px;padding:0 4px 0 14px;font-weight:600;border-radius:14px}.order li::before{content:counter(n);font:700 1.25rem/1 "Bricolage Grotesque",system-ui,sans-serif}.order li+li{box-shadow:inset 0 1px var(--line)}.order li.up{z-index:2;background:var(--card);box-shadow:0 6px 22px rgba(0,0,0,.24)}.order button{width:52px;height:52px;padding:0;border:0;background:none;color:var(--soft);display:grid;place-items:center;touch-action:none;cursor:grab}.order button:active{transform:none}.order button i{display:block;width:20px;height:13px;border:solid currentColor;border-width:2px 0;position:relative}.order button i::after{content:"";position:absolute;left:0;right:0;top:3.5px;height:2px;background:currentColor}
 .chgrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.chgrow .chg{margin:0}.chgrow .link{min-height:44px;color:var(--acc);padding:8px 0 8px 12px}
 .gift .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;color:var(--soft);margin-top:2px}
 .gift .note{color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -314,7 +327,7 @@ const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"
 const KINDS={person:'A person',dog:'Dog',cat:'Cat',horse:'Horse',rabbit:'Rabbit',bird:'Bird',fish:'Fish',other:'Another pet'};
 const TYPES={birthday:'Birthday',adoption:'Adoption date',holiday:'Holiday',anniversary:'Anniversary',graduation:'Graduation',event:'Something else'};
 // phase: loading | out | join | in
-const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[],goneItems:[],goneLists:[],lapsed:[],goneMe:null};
+const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],due:[],about:[],goneItems:[],goneLists:[],lapsed:[],goneMe:null};
 let skew=0;const clock=()=>Date.now()+skew;
 const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map(),unsent:0};
 
@@ -336,19 +349,24 @@ function demoStore(){
   db.items.find(x=>x.id==='i5').createdAt=n-36e5;db.items.find(x=>x.id==='i3').want=true;db.items.find(x=>x.id==='i2').want=true;
   db.items.push({...g('i20','jamie','Rain jacket','$80'),got:n-864e5});db.claims.push({id:'i20',listId:'jamie',title:'Rain jacket',by:'alex',status:'purchased',eventId:'christmas'},{id:'i7',listId:'kid',title:'Wooden train set',by:'alex',status:'purchased',eventId:'christmas'},{id:'s9',listId:'jamie',title:'Framed photo from the lake trip',by:'pat',status:'reserved',eventId:'e1'});
   db.claims.find(x=>x.id==='i3').status='reserved';db.claims.find(x=>x.id==='i4').status='purchased';db.claims.forEach(c=>c.at=parse('2026-12-10').getTime());Object.assign(db.items.find(x=>x.id==='i13'),{edited:n-864e5,url:'https://example.com/lights'});db.claims.find(x=>x.id==='i13').eventId='';db.items.push(g('i15','kid','Puzzle books','$15','','','jamie'));db.claims.push({id:'i15',listId:'kid',title:'Puzzle books',by:'alex',status:'reserved',eventId:'christmas',at:parse('2026-12-10').getTime()});
+  db.claims.find(x=>x.id==='i3').split='pat';db.due=[{by:'robin',eventId:'christmas',date:'10-01'},{by:'pat',eventId:'e1',date:'12-20'},{by:'robin',eventId:'e1',date:'01-05'}];
   db.about=[{id:'jamie',tops:'Medium',shoes:'9 women’s',colors:'Green, navy',likes:'Birds, hiking, anything lemon',avoid:'Scented candles'},{id:'dog',collar:'16 inches',likes:'Squeaky toys, peanut butter treats'}];
   let me='alex',k=100;
-  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)),events:db.events.slice(),looks:db.looks.slice(),about:db.about.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});S.claims.forEach(c=>c.until||=untilFor(c.eventId,c.at));render()};
+  const push=()=>{Object.assign(S,{phase:'in',me,lists:L.slice(),items:db.items.slice(),houses:db.houses.slice(),secrets:db.secrets.filter(x=>!hid(x.listId)),claims:db.claims.filter(x=>!hid(x.listId)||x.listId!==me&&(x.by===me||(x.with||[]).includes(me))),events:db.events.slice(),looks:db.looks.slice(),about:db.about.slice(),due:db.due.slice(),surprises:db.surprises.filter(x=>x.listId!==me)});S.claims.forEach(c=>c.until||=untilFor(c.eventId,c.at));render()};
   const rm=(c,id)=>{const i=db[c].findIndex(x=>x.id===id);if(i>=0)db[c].splice(i,1)};
   return {demo:true,start:push,viewAs(id){me=id;ui.open=null;push()},signOut(){toast('This is the demo, so there’s nothing to sign out of')},
     async save(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,addedBy:me,createdAt:clock(),...d});push()},
     async remove(c,id){rm(c,id);push()},
     async claim(g,status,eventId,was){const c=S.claims.some(x=>x.id===g.id)&&db.claims.find(x=>x.id===g.id);if(c){c.saw=c.saw??c.at??0;if(c.eventId!==eventId||!eventId&&status!==c.status)c.at=clock();Object.assign(c,{status,eventId,until:untilFor(eventId,c.at)})}else rm('claims',g.id),db.claims.push({until:untilFor(eventId,was?.at||clock()),id:g.id,listId:g.listId,title:g.title,by:me,status,eventId,at:was?.at||clock(),...(was?.saw?{saw:was.saw}:{})});push()},
     async keep(c){Object.assign(db.claims.find(x=>x.id===c.id),{saw:c.saw??c.at??0,eventId:'',at:clock(),until:untilFor('',clock())});push()},
+    async ask(c,on){const x=db.claims.find(y=>y.id===c.id),w=(x.asks||[]).filter(u=>u!==me);x.asks=on?[...w,me]:w;push()},
+    async answer(c,u,yes){const x=db.claims.find(y=>y.id===c.id),k=yes?'with':'no';x.asks=(x.asks||[]).filter(v=>v!==u);x[k]=[...(x[k]||[]),u];push()},
+    async setSplit(c,on){db.claims.find(x=>x.id===c.id).split=on?me:'';push()},
     async setSaw(c,t){db.claims.find(x=>x.id===c.id).saw=t;push()},
     async bring(c,g){db[c].push({...g});push()},
     async chipIn(g,on){const c=db.claims.find(x=>x.id===g.id),w=(c.with||[]).filter(x=>x!==me);c.with=on?[...w,me]:w;push()},
     async handOff(c){const x=db.claims.find(y=>y.id===c.id);[x.by,...x.with]=c.with;push()},
+    async saveDue(eventId,d){const i=db.due.findIndex(x=>x.by===me&&x.eventId===eventId);if(i>=0)db.due.splice(i,1);if(d.date)db.due.push({by:me,eventId,...d});push()},
     async saveAbout(id,d){const i=db.about.findIndex(x=>x.id===id);if(i>=0)db.about.splice(i,1);db.about.push({id,...d});push()},
     async rename(name){L.find(x=>x.id===me).name=name;push()},methods(){return {as:me,code:true,google:false,email:false}},async addGoogle(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},async useEmail(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},
     async saveEvent(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
@@ -397,6 +415,8 @@ async function fireStore(cfg){
     homes.forEach((p,id)=>{if(want.get(id)!==p.inside){p.stop();homes.delete(id)}});
     want.forEach((inside,id)=>{if(homes.has(id))return;const p={inside,items:[],claims:[],secrets:[]};homes.set(id,p);
       const un=(inside?['items']:['items','claims','secrets']).map(c=>onSnapshot(col(db,'households',id,c),s=>{p[c]=rows(s);if(c!=='items'||inside)tries.delete(id);merge()},e=>{console.warn(e);p[c]=[];merge();again(p,id)}));
+      // If you claimed one of its gifts before you were in the household, that claim is still yours to see and finish. Everyone else's stay hidden.
+      if(inside){const own={};[['by','=='],['with','array-contains']].forEach(([f,o])=>un.push(onSnapshot(query(col(db,'households',id,'claims'),where(f,o,S.me)),s=>{own[f]=rows(s);p.claims=[...new Map(Object.values(own).flat().map(c=>[c.id,c])).values()];merge()},e=>console.warn(e))))}
       p.stop=()=>{clearTimeout(p.wait);un.forEach(f=>f())}});
     merge();
   };
@@ -404,6 +424,7 @@ async function fireStore(cfg){
     stops.push(onSnapshot(col(db,'lists'),s=>{S.lists=rows(s);S.ready=true;sift();watchLists()},fail));
     stops.push(onSnapshot(col(db,'items'),s=>{base=rows(s);merge()},fail));
     stops.push(onSnapshot(col(db,'households'),s=>{S.houses=rows(s);watchHomes()},fail));
+    stops.push(onSnapshot(col(db,'deadlines'),s=>{S.due=rows(s);render()},e=>{console.warn(e);S.due=[]}));
     stops.push(onSnapshot(col(db,'about'),s=>{S.about=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'looks'),s=>{S.looks=rows(s);render()},fail));
     stops.push(onSnapshot(col(db,'events'),s=>{S.events=rows(s);render()},fail));render()};
@@ -417,7 +438,7 @@ async function fireStore(cfg){
   addEventListener('online',()=>{if(S.phase==='offline'&&auth.currentUser)look_(auth.currentUser)});
   const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
   return {
-    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],about:[]});
+    start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],due:[],about:[]});
       if(!u){S.phase='out';return render()}
       look_(u)})},
     signIn:(m,id,pw)=>U.signInWithEmailAndPassword(auth,enc(m,id),pw),
@@ -437,11 +458,15 @@ async function fireStore(cfg){
       if(S.lapsed.some(c=>c.id===g.id))await deleteDoc(to);const at=was?.at||Date.now();
       return setDoc(to,{listId:g.listId,title:g.title,by:S.me,status,eventId,at,until:untilFor(eventId,at),...(was?.saw?{saw:was.saw}:{})})},
     keep:c=>updateDoc(ref('claims',c.listId,c.id),{eventId:'',at:Date.now(),saw:c.saw??c.at??0,until:untilFor('',Date.now())}),
+    ask:(c,on)=>updateDoc(ref('claims',c.listId,c.id),{asks:on?F.arrayUnion(S.me):F.arrayRemove(S.me)}),
+    answer:(c,u,yes)=>updateDoc(ref('claims',c.listId,c.id),{asks:F.arrayRemove(u),[yes?'with':'no']:F.arrayUnion(u)}),
+    setSplit:(c,on)=>updateDoc(ref('claims',c.listId,c.id),{split:on?S.me:''}),
     setSaw:(c,t)=>updateDoc(ref('claims',c.listId,c.id),{saw:t}),
     bring:(c,{id,...d})=>setDoc(ref(c,d.listId,id),d),
     saveEvent:(c,id,d)=>id?updateDoc(doc(db,c,id),d):setDoc(doc(col(db,c)),{...d,by:S.me,createdAt:Date.now()}),
     chipIn:(g,on)=>updateDoc(ref('claims',g.listId,g.id),{with:on?F.arrayUnion(S.me):F.arrayRemove(S.me)}),
     handOff:c=>updateDoc(ref('claims',c.listId,c.id),{by:c.with[0],with:c.with.slice(1)}),
+    saveDue:(eventId,d)=>d.date?setDoc(doc(db,'deadlines',S.me+'_'+eventId),{by:S.me,eventId,...d}):deleteDoc(doc(db,'deadlines',S.me+'_'+eventId)),
     saveAbout:(id,d)=>setDoc(doc(db,'about',id),d),
     methods(){const u=auth.currentUser,has=p=>u.providerData.some(x=>x.providerId===p),code=/@giftlist\.example\.com$/.test(u.email||'');return {as:code?(n=>/x[0-9a-f]{2}/.test(n)?'':n)(u.email.split('@')[0]):'',code:code&&has('password'),google:has('google.com'),email:!code&&has('password')}},
     addGoogle:()=>U.linkWithPopup(auth.currentUser,new U.GoogleAuthProvider()),
@@ -500,6 +525,8 @@ const ownersOf=l=>{if(l.house||kindOf(l)==='person')return '';const o=(l.owners|
 const mark=l=>kindOf(l)==='person'?`<span class="mark" aria-hidden="true">${esc([...l.name][0]?.toUpperCase())}</span>`:icon(kindOf(l),'mark');
 // Yearly events are stored as MM-DD, one-time events as YYYY-MM-DD.
 const XMAS={id:'christmas',name:'Christmas',type:'holiday',date:'12-25',listId:'',builtin:true};
+// Your own events say “your birthday” instead of using your name.
+const evn=(e,start)=>{const n=e.listId===S.me&&listOf(S.me)?.name;return n&&(e.name.startsWith(n+'’s ')||e.name.startsWith(n+"'s "))?(start?'Your ':'your ')+e.name.slice(n.length+3):e.name};
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=()=>parse(iso(new Date(clock())));
 const nextDate=e=>{if(e.date.length>5)return parse(e.date);const y=today().getFullYear(),d=parse(y+'-'+e.date);return d<today()?parse(y+1+'-'+e.date):d};
@@ -525,12 +552,12 @@ const whoOn=c=>{const a=[c.by,...(c.with||[])];return names([...a.filter(x=>x===
 const inOn=c=>c.by===S.me||(c.with||[]).includes(S.me);
 const monthYear=t=>new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const lastPast=e=>{if(e.date.length>5)return parse(e.date);const y=today().getFullYear(),d=parse(y+'-'+e.date);return d<today()?d:parse(y-1+'-'+e.date)};
-const whenFor=c=>{const e=eventOf(c.eventId),d=dayOf(c);return e?`${esc(e.name)}${e.date.length===5?' '+d.getFullYear():''}`:''};
+const whenFor=c=>{const e=eventOf(c.eventId),d=dayOf(c);return e?`${esc(evn(e))}${e.date.length===5?' '+d.getFullYear():''}`:''};
 const money=g=>{const m=String(g?.price||'').match(/\d[\d,]*(\.\d+)?/);return m?+m[0].replace(/,/g,''):null};
 // "New since you last looked" is remembered on this device only. It counts what people asked for, never purchases.
 const look={m:null,get all(){if(!this.m||this.who!==S.me){this.who=S.me;try{this.m=JSON.parse(store.demo?'null':mem.get('seen:'+S.me))}catch{}this.m||={base:store.demo?parse('2026-12-20').getTime():Date.now()};this.save()}return this.m},save(){if(!store.demo)mem.set('seen:'+S.me,JSON.stringify(this.m))},at(id){return this.all[id]||this.all.base},mark(id){this.all[id]=clock();this.save()}};
 const isNew=(g,since)=>g.addedBy!==S.me&&!g.got&&(g.createdAt||0)>since;
-const forEvent=id=>{const e=eventOf(id);return e?` for ${esc(e.name)}`:''};
+const forEvent=id=>{const e=eventOf(id);return e?` for ${esc(evn(e))}`:''};
 
 const faceOf=id=>{const l=listOf(id),o=lookOf(id);return l?`<span class="av ${hue(id)}" aria-hidden="true">${styleOf(o)==='photo'?`<img alt="" src="${safePhoto(o.photo)}" style="object-position:${safePos(o.pos)}">`:esc([...l.name][0]?.toUpperCase())}</span>`:''};
 const go_=icon('next','go');
@@ -538,54 +565,81 @@ const canEditList=l=>l.house?isMine(l)&&l.members.includes(S.me):isMine(l)||!!l.
 // Purchases on your own or your household's lists are never looked up, so nothing drawn from this can hint at them.
 const claimOn=g=>{const l=listOf(g.listId);return l&&isMine(l)?null:S.claims.find(c=>c.id===g.id)};
 const cost=g=>g?.price?(/^\d[\d,.]*$/.test(g.price)?'$':'')+esc(g.price):'';
-const tookOff=c=>{const l=listOf(c.listId);return l&&!l.managed&&!l.house?`${esc(l.name)} took this off the list`:'Taken off the list'};
+const goneItem=id=>S.goneItems.find(x=>x.id===id);
+const tookOff=c=>{const l=listOf(c.listId);return goneItem(c.id)&&l&&!l.managed&&!l.house?`${esc(l.name)} took this off the list`:'Taken off the list'};
 const already=c=>{const l=listOf(c.listId);return `${esc(l?.name||'They')} already ${l?.house?'have':'has'} this. Was it from you?`};
 // If the details of a gift changed after you claimed it, say so. Every edit is stamped, claimed or not, so the stamp says nothing about purchases. It stays until you clear it.
-const changed=c=>{const g=itemOf(c.id);return !!g?.edited&&inOn(c)&&!moot(c)&&!given(c)&&g.edited>(c.saw??c.at??0)&&g.edited>(ui.read.get(S.me+c.id)||+mem.get('read:'+S.me+c.id)||0)};
+// The main buyer's answers are kept on the claim. Anyone sharing the gift answers for themselves.
+const seenTo=c=>(c.by===S.me?c.saw:null)??c.at??0;
+const changed=c=>{const g=itemOf(c.id);return !!g?.edited&&inOn(c)&&!moot(c)&&!given(c)&&g.edited>seenTo(c)&&g.edited>(ui.read.get(S.me+c.id)||+mem.get('read:'+S.me+c.id)||0)};
 const CHANGED='<p class="chg">Changed since you claimed it</p>';
 const linkTo=g=>{const u=safeUrl(g.url);return u?{u,host:new URL(u).hostname.replace(/^www\./,'')}:null};
 const ttl=(g,fresh)=>`<button class="t" data-act="gift" data-id="${g.id}">${esc(g.title)}</button>${fresh?' <span class="pill new">New</span>':''}`;
-function details(g,c){const k=linkTo(g),e=eventOf(g.eventId),m=[g.want&&!g.got?`<span class="want">${icon('star')}Most wanted</span>`:'',g.price?`<span>${cost(g)}</span>`:'',e&&c?.eventId!==e.id?`<span>For ${esc(e.name)}</span>`:''].join('');
+// The owner's order. A gift added later goes to the end until it's moved. Numbers show once a list has been ranked.
+const inOrder=a=>[...a].sort((x,y)=>(x.rank||1e9)-(y.rank||1e9)||(x.rank?0:!!y.want-!!x.want)||(x.createdAt||0)-(y.createdAt||0));
+// Shoppers see what's left, counted from 1. Owners never receive purchases, so their numbers can't hint at one.
+const active=id=>S.items.filter(i=>i.listId===id&&!i.got&&!S.claims.some(c=>c.id===i.id&&given(c,i)));
+const ranking=id=>{const a=active(id);return a.some(i=>i.rank)?inOrder(a).map(i=>i.id):[]};
+const rankOf=g=>ranking(g.listId).indexOf(g.id)+1;
+function details(g,c){const k=linkTo(g),e=eventOf(g.eventId),m=[g.price?`<span>${cost(g)}</span>`:'',e&&c?.eventId!==e.id?`<span>For ${esc(evn(e))}</span>`:''].join('');
   return `${m?`<div class="meta">${m}</div>`:''}${g.note?`<p class="note">${esc(g.note)}</p>`:''}${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`}
+// Whoever claimed a gift can say they'd like to split it. It's their own offer, so it ends if they hand the gift on, or once someone joins.
+const wantsSplit=c=>!!c.split&&c.split===c.by&&!(c.with||[]).length&&!given(c)&&!moot(c);
+// Each person's part of the price, once more than one person is in.
+const share=(c,g)=>{const n=1+(c?.with||[]).length,p=g&&money(g);if(n<2||p==null)return '';const v=p/n;return `$${v%1?v.toFixed(2):v} each`};
+// Asking to split a gift nobody offered to split. Its buyer says yes or no, before or after buying it.
+const pending=c=>c.by===S.me&&!given(c)&&!moot(c)?(c.asks||[]).filter(x=>!(c.with||[]).includes(x)&&listOf(x)):[];
+const askNote=c=>inOn(c)||given(c)||wantsSplit(c)?'':(c.asks||[]).includes(S.me)?`You asked ${esc(nameOf(c.by))} to split this`:(c.no||[]).includes(S.me)?`${esc(nameOf(c.by))} would rather not split this`:'';
+const yesNo=(c,u,main='',link='')=>`<button class="${main}" data-act="yes" data-id="${c.id}" data-u="${esc(u)}" data-x>Split it</button><button class="${link}" data-act="nope" data-id="${c.id}" data-u="${esc(u)}" data-x>No thanks</button>`;
+const asksOn=c=>pending(c).map(u=>`<div class="asks"><p>${esc(nameOf(u))} would like to split this with you</p><div class="yn">${yesNo(c,u)}</div></div>`).join('');
+function askBanner(){const c=S.claims.find(c=>pending(c).length);if(!c)return '';const u=pending(c)[0],g=itemOf(c.id)||goneItem(c.id)||[...S.secrets].find(x=>x.id===c.id)||c,p=money(g),v=p==null?0:p/(2+(c.with||[]).length);
+  return `<section class="wrapup slot"><h2>${esc(nameOf(u))} wants to split “${esc(g.title)}” with you</h2><p>${c.status==='purchased'?'You already bought it':'You’re getting it'} for ${esc(listOf(c.listId)?.name||'someone')}${p==null?'':`. That would be $${v%1?v.toFixed(2):v} each`}.</p><div class="row">${yesNo(c,u,'main','link')}</div></section>`}
 function claimLine(c){if(moot(c)&&inOn(c))return `<div class="who"><span>${already(c)}</span></div>`;
   const all=[c.by,...(c.with||[])],many=all.length>1||c.by===S.me,done=c.status==='purchased',old=given(c);
-  return `<div class="who"><span class="avs">${all.map(faceOf).join('')}</span><span>${esc(whoOn(c))} ${old&&done?'gave this':done?'bought this':many?'are getting this':'is getting this'}${old&&c.eventId?` for ${whenFor(c)}`:forEvent(c.eventId)}</span>${done?`<span class="ok">${icon('check')}</span>`:''}</div>`}
+  return `<div class="who"><span class="avs">${all.map(faceOf).join('')}</span><span>${wantsSplit(c)?`${esc(whoOn(c))} ${done?'bought this and ':''}${c.by===S.me?'want':'wants'} to split this`:`${esc(whoOn(c))} ${old&&done?'gave this':done?'bought this':many?'are getting this':'is getting this'}`}${old&&c.eventId?` for ${whenFor(c)}`:forEvent(c.eventId)}</span>${done?`<span class="ok">${icon('check')}</span>`:''}</div>`}
 // One row for every gift. The whole row opens its sheet; at most one button sits beside it.
 function giftRow(g,{fresh,side,lead,sub,plain}={}){const c=claimOn(g),l=listOf(g.listId);
-  side??=!c&&!g.got&&l&&!isMine(l)?`<button class="do" data-act="get" data-id="${g.id}" aria-label="I’ll get this: ${esc(g.title)}">I’ll get this</button>`:c&&c.by===S.me&&c.status!=='purchased'&&!moot(c)?`<button class="do" data-act="claim" data-s="purchased" data-id="${g.id}" aria-label="Mark bought: ${esc(g.title)}">Mark bought</button>`:go_;
-  return `<li class="gift ${lead?'lead':''} ${c?.status==='purchased'?'done':''}">${lead||''}<div>${ttl(g,fresh)}${sub??details(g,c)}${c&&!plain?claimLine(c):''}</div>${side}</li>`}
+  side??=!c&&!g.got&&l&&!isMine(l)?`<button class="do" data-act="get" data-id="${g.id}" aria-label="I’ll get this: ${esc(g.title)}">I’ll get this</button>`:c&&c.by===S.me&&c.status!=='purchased'&&!moot(c)?`<button class="do" data-act="claim" data-s="purchased" data-id="${g.id}" aria-label="Mark bought: ${esc(g.title)}">Mark bought</button>`:c&&!inOn(c)&&wantsSplit(c)?`<button class="do" data-act="chip" data-on="1" data-id="${g.id}" aria-label="Split ${esc(g.title)} with ${esc(nameOf(c.by))}">Split it</button>`:go_;
+  return `<li class="gift ${lead?'lead':''} ${c?.status==='purchased'?'done':''}">${lead||''}<div>${ttl(g,fresh)}${sub??details(g,c)+lateNote(g)}${c&&!plain?claimLine(c)+(askNote(c)?`<div class="meta">${askNote(c)}</div>`:''):''}</div>${side}</li>`}
 const fold=(key,title,n,body,sub='')=>`<details class="more" data-k="${key}" ${ui.folds.has(key)?'open':''}><summary><span>${title}${sub?`<small>${sub}</small>`:''}</span>${n?`<span class="soft">${n}</span>`:''}${go_}</summary>${body}</details>`;
 
 // The sizes someone saved, in one quiet line, for whoever is shopping for them.
 const sizesOf=l=>{const a=S.about.find(x=>x.id===l?.id),k=['tops','bottoms','shoes','collar','clothes'].filter(k=>a?.[k]&&factsFor(l).includes(k));return k.map(k=>`${FACTS[k]}: ${esc(a[k])}`).join(', ')};
 // Everything you can do with one gift, in one place.
-function giftSheet(g){const l=listOf(g.listId),news=S.claims.some(x=>x.id===g.id&&changed(x)),me=!!l&&isMine(l),c=claimOn(g),it=itemOf(g.id),sec=S.secrets.some(x=>x.id===g.id),k=linkTo(g),e=eventOf(it?.eventId),old=!!c&&given(c),mine=c?.by===S.me,done=c?.status==='purchased',ed=it&&l&&(sec?g.addedBy===S.me:canEditList(l));
+function giftSheet(g){const l=listOf(g.listId),news=S.claims.some(x=>x.id===g.id&&changed(x)),me=!!l&&isMine(l),c=claimOn(g)||(me&&S.claims.find(x=>x.id===g.id&&inOn(x)))||undefined,it=itemOf(g.id),sec=S.secrets.some(x=>x.id===g.id),k=linkTo(g),e=eventOf(it?.eventId),old=!!c&&given(c),mine=c?.by===S.me,done=c?.status==='purchased',ed=it&&l&&(sec?g.addedBy===S.me:canEditList(l));
   const b=(act,t,x='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${g.id}" ${x}>${t}</button>`;let main='',a=[];
   if(c&&moot(c)&&inOn(c)){main=mine?b('claim','Yes, I gave it','data-x data-s="purchased"','main wideb'):b('chip','OK','data-x data-on=""','main wideb');if(mine)a.push(b('unclaim','No, it wasn’t from me','data-x'))}
-  else if(l&&!me&&(!it?.got||old)){if(!c)main=it?b('get','I’ll get this','','main wideb'):'';
+  else if(l&&(!me||c)&&(!it?.got||old)){if(!c){if(it){main=b('get','I’ll get this','','main wideb');a.push(b('getsplit','I’d like to split this','data-x'))}}
     else if(old){if(mine)a.push(b('unclaim','I didn’t give this','data-x'))}
-    else if(mine){if(!done)main=b('claim','Mark as bought','data-x data-s="purchased"','main wideb');a.push(b('get','Change event'),b('unclaim','I’m not getting this','data-x'))}
-    else if(inOn(c))a.push(b('chip','Leave this gift','data-x data-on=""'));else main=b('chip','Go in on this','data-x data-on="1"','main wideb')}
+    else if(mine){if(!done)main=b('claim','Mark as bought','data-x data-s="purchased"','main wideb');if(!c.with?.length)a.push(wantsSplit(c)?b('nosplit','Stop looking to split','data-x'):b('split','I’d like to split this','data-x'));a.push(b('get','Change event'),b('unclaim','I’m not getting this','data-x'))}
+    else if(inOn(c))a.push(b('chip','Stop splitting this','data-x data-on=""'));else if(!wantsSplit(c)){if((c.asks||[]).includes(S.me))a.push(b('unask','Cancel my request','data-x'));else if(!(c.no||[]).includes(S.me))main=b('ask',`Ask ${esc(nameOf(c.by))} to split this`,'data-x','main wideb')}else main=b('chip',`Split this with ${esc(names([c.by,...(c.with||[])].map(nameOf)))}`,'data-x data-on="1"','main wideb')}
   if(ed&&(!old||it.got)){const cc=`data-c="${sec?'secrets':'items'}"`;
     if(it.got)a.push(b('again','Ask for it again','data-x'),b('ungot','Put it back on the list','data-x'));
     else a.push(b('edit','Edit',cc),sec?'':b('got',l.id===S.me?'I have this':l.house?'We have this':`${esc(l.name)} has this`,'data-x'),b('del','Remove',cc,'bad'))}
-  ask(`<h2 id="dlgTitle">${esc(g.title)}</h2><div class="facts"><p class="soft">${l?.id===S.me?'On your list':`For ${esc(l?.name||'someone')}`}${e?`, wanted for ${esc(e.name)}`:''}</p>${it?.price?`<p class="price">${cost(it)}</p>`:''}${it?.want&&!it.got?`<p class="want">${icon('star')}Most wanted</p>`:''}${it?.note?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(it.note)}</p>`:''}${it?'':`<p class="soft">${tookOff(g)}</p>`}${l&&l.id!==S.me&&!l.house&&!it?.got&&!old&&sizesOf(l)?`<p class="soft sizes">${sizesOf(l)}</p>`:''}</div>
-  ${news?`<div class="chgrow">${CHANGED}<button class="link" data-act="clear" data-id="${g.id}" data-x aria-label="Clear this note">Clear</button></div>`:''}${c?`<div class="say">${claimLine(c)}</div>`:''}${main}${k||a.length?`<div class="acts">${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}${go_}</a>`:''}${a.join('')}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
+  ask(`<h2 id="dlgTitle">${esc(g.title)}</h2><div class="facts"><p class="soft">${l?.id===S.me?'On your list':`For ${esc(l?.name||'someone')}`}${e?`, wanted for ${esc(evn(e))}`:''}</p>${it?.price?`<p class="price">${cost(it)}${c&&share(c,it)?` (${share(c,it)})`:''}</p>`:''}${it&&!it.got&&rankOf(it)?`<p>Number ${rankOf(it)} on the list</p>`:''}${it?.note?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(it.note)}</p>`:''}${it||unseen(g)?'':`<p class="soft">${tookOff(g)}</p>`}${l&&l.id!==S.me&&!l.house&&!it?.got&&!old&&sizesOf(l)?`<p class="soft sizes">${sizesOf(l)}</p>`:''}</div>
+  ${news?`<div class="chgrow">${CHANGED}<button class="link" data-act="clear" data-id="${g.id}" data-x aria-label="Clear this note">Clear</button></div>`:''}${c?`<div class="say">${claimLine(c)}${askNote(c)?`<p class="soft" style="margin-top:6px">${askNote(c)}</p>`:''}${asksOn(c)}</div>`:''}${main}${k||a.length?`<div class="acts">${k?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}${go_}</a>`:''}${a.join('')}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
 
 // After an event, offer to tick off what arrived. This never looks at purchases, so it can't hint at them.
 const tickable=()=>{const h=houseOf(S.me),L=[listOf(S.me),h&&listOf(h.id),...sorted().filter(l=>l.managed&&(h?homeOf(l)?.id===h.id:(l.owners||[]).includes(S.me)||l.by===S.me))].filter(Boolean);return L.map(l=>({l,its:byDate(S.items.filter(i=>i.listId===l.id&&!i.got))})).filter(x=>x.its.length)};
 const wrapEvent=()=>{const T=tickable(),ids=new Set(T.map(x=>x.l.id));return [XMAS,...S.events].filter(e=>!e.listId||ids.has(e.listId)).map(e=>({e,d:lastPast(e)})).filter(({e,d})=>{const n=(today()-d)/864e5;return n>0&&n<=21&&T.some(x=>(!e.listId||x.l.id===e.listId)&&x.its.some(i=>(i.createdAt||0)<d.getTime()+864e5))}).sort((a,b)=>b.d-a.d).find(({e,d})=>!ui.later.has(e.id+iso(d))&&!(+mem.get('later:'+S.me+e.id+iso(d))>clock()))};
 const hush=(k,days)=>{ui.later.add(k);if(!store.demo)mem.set('later:'+S.me+k,clock()+days*864e5)};
-function wrapBanner(){const w=wrapEvent();return w?`<section class="wrapup slot"><div><h2>${esc(w.e.name)} is over</h2><p>Tick off what you got so your list starts fresh.</p></div><div class="row"><button class="main" data-act="wrap" data-id="${w.e.id}">Tick off gifts</button><button class="link" data-act="later" data-id="${w.e.id}" data-d="${iso(w.d)}">Not now</button></div></section>`:''}
+function wrapBanner(){const w=wrapEvent();return w?`<section class="wrapup slot"><div><h2>${esc(evn(w.e,1))} is over</h2><p>Tick off what you got so your list starts fresh.</p></div><div class="row"><button class="main" data-act="wrap" data-id="${w.e.id}">Tick off gifts</button><button class="link" data-act="later" data-id="${w.e.id}" data-d="${iso(w.d)}">Not now</button></div></section>`:''}
 function backupBanner(){if(store.demo||ui.later.has('backup')||+mem.get('later:'+S.me+'backup')>clock())return '';const m=store.methods();return m.code&&!m.google?`<section class="wrapup slot"><h2>Add a backup sign-in</h2><p>If you forget your passcode, there’s no other way back into your list.</p><div class="row"><button class="main" data-act="menu">Add a backup</button><button class="link" data-act="nobackup">Not now</button></div></section>`:''}
 function wrapDialog(){const T=tickable(),mineT=T.filter(x=>x.l.id===S.me),restT=T.filter(x=>x.l.id!==S.me),tickBox=({l,its})=>`<fieldset><legend>${esc(l.id===S.me?'Your list':l.house?`${l.name} household gifts`:l.name)}</legend><div class="ticks">${its.map(i=>`<label class="check"><input type="checkbox" name="g" value="${i.id}">${esc(i.title)}</label>`).join('')}</div></fieldset>`;
   ask(`<form data-form="dlg"><h2 id="dlgTitle">What did you get?</h2><p class="soft" style="margin-top:6px">Tick what you have now. Anything you leave stays on the list.</p><button type="button" class="none1" data-act="none">I didn’t get any of these</button>${mineT.length?mineT.map(tickBox).join(''):'<p style="margin-top:16px">There’s nothing left to tick off on your own list.</p>'}${restT.length?`<details class="more" ${mineT.length?'':'open'}><summary>Also tick off for your household${restT.some(x=>x.l.managed)?', kids or pets':''}</summary><p class="soft small">These are shared lists, so anyone in the household can do it. Other people tick off their own.</p>${restT.map(tickBox).join('')}</details>`:''}${btns('Tick these off')}</form>`,
   async(f,all)=>{const ids=all.getAll('g');if(!ids.length)throw{msg:'Tick what you got, or tap “I didn’t get any of these.”'};for(const id of ids){const g=itemOf(id);if(g)await store.save('items',id,{listId:g.listId,got:clock()})}for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast(ids.length===1?'Moved to “Already have”':`${ids.length} gifts moved to “Already have”`)})}
 
 // The one spot above the lists: a wrap-up after an event, otherwise the next event if it's close.
+// A gift you planned to buy was taken off its list. Only its buyers are told, and only until they answer.
+// A secret idea for your own household: you can see your claim on it, but not the idea, so its details are missing rather than removed.
+const unseen=c=>{const l=listOf(c.listId);return !!l&&isMine(l)&&!goneItem(c.id)};
+const pulled=c=>{const g=goneItem(c.id);return !!g&&c.status==='reserved'&&inOn(c)&&g.gone>Math.max(seenTo(c),ui.read.get(S.me+c.id)||0,+mem.get('read:'+S.me+c.id)||0)};
+const dropKeep=c=>`<button class="$1" data-act="dropit" data-id="${c.id}" aria-label="Drop ${esc(c.title)}">Drop it</button><button class="$2" data-act="keepit" data-id="${c.id}" aria-label="Keep ${esc(c.title)}">Keep it</button>`;
+function pulledBanner(){const c=S.claims.find(pulled);if(!c)return '';const l=listOf(c.listId),n=esc(l?.name||'Someone'),t=esc(goneItem(c.id).title);
+  return `<section class="wrapup slot"><h2>${l&&!l.managed&&!l.house?`${n} took “${t}” off the list`:`“${t}” was taken off ${n}’s list`}</h2><p>You planned to get it${forEvent(c.eventId)}.</p><div class="row">${dropKeep(c).replace('$1','main').replace('$2','link')}</div></section>`}
 function stillBanner(){const a=S.claims.filter(stale),k='still'+(a.length?iso(new Date(Math.min(...a.map(dueOf)))):'');if(!a.length||ui.later.has(k)||+mem.get('later:'+S.me+k)>clock())return '';
   return `<section class="wrapup slot"><h2>Still getting ${a.length===1?'this':'these'}?</h2><p>${a.length===1?`You planned to get ${esc(itemOf(a[0].id)?.title||a[0].title)}${forEvent(a[0].eventId)}, but it isn’t marked bought.`:`You planned to get ${a.length} gifts that aren’t marked bought.`}</p><div class="row"><button class="main" data-act="tab" data-t="shop">Take a look</button><button class="link" data-act="later" data-id="still" data-d="${k.slice(5)}">Not now</button></div></section>`}
-function slotView(){const w=wrapBanner()||stillBanner()||backupBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
+function slotView(){const w=pulledBanner()||askBanner()||wrapBanner()||dueBanner()||stillBanner()||backupBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
 function homeView(){const claimFor=claimOn,openOn=id=>S.items.filter(i=>i.listId===id&&!i.got&&!(claimFor(i)&&given(claimFor(i),i)));
   const tile=(l,wide)=>{const me=l.id===S.me,its=openOn(l.id),n=its.length,cov=me?0:its.filter(claimFor).length,open=n-cov,fresh=!me&&its.some(i=>!claimFor(i)&&isNew(i,look.at(l.id)));
   const t=!n?`<span class="lb">${me?'Tap to add your first gift':'Nothing listed yet'}</span>`:me?`<span class="num">${n}</span><span class="lb">${n===1?'gift':'gifts'} listed</span>`:open?`<span class="num">${open}</span><span class="lb">to get</span>`:`${icon('check')}<span class="lb">All covered</span>`;
@@ -614,7 +668,7 @@ function aboutDialog(l){const a=S.about.find(x=>x.id===l.id)||{},pet=kindOf(l)!=
 // Only dates everyone can see. Surprise events never show here.
 const nextDay=l=>{const e=S.events.filter(e=>e.listId===l.id&&daysTo(e)>=0).sort((a,b)=>daysTo(a)-daysTo(b))[0];return e?`${esc(['event','holiday'].includes(e.type)?e.name:TYPES[e.type])} ${when(daysTo(e)).toLowerCase()}`:''};
 function listView(l){const me=isMine(l),left=l.house&&me&&!l.members.includes(S.me),edit=canEditList(l),every=byDate(S.items.filter(i=>i.listId===l.id)),allSec=byDate(S.secrets.filter(i=>i.listId===l.id)),cl=id=>me?null:S.claims.find(c=>c.id===id),isOld=i=>!i.got&&cl(i.id)&&given(cl(i.id),i);
-  const its=every.filter(i=>!i.got&&!isOld(i)).sort((a,b)=>!!b.want-!!a.want),got=every.filter(i=>i.got).reverse(),sec=allSec.filter(i=>!isOld(i)),old=[...every,...allSec].filter(isOld);
+  const its=inOrder(every.filter(i=>!i.got&&!isOld(i))),ranked=ranking(l.id).length>0,got=every.filter(i=>i.got).reverse(),sec=allSec.filter(i=>!isOld(i)),old=[...every,...allSec].filter(isOld);
   const known=new Set([...every,...allSec].map(i=>i.id)),left_=me?[]:S.claims.filter(c=>c.listId===l.id&&!known.has(c.id)),gone=left_.filter(c=>!given(c)),was=left_.filter(c=>given(c)),bin=edit?S.goneItems.filter(i=>i.listId===l.id):[];
   const rows=a=>`<ul class="items">${a.join('')}</ul>`;
   const past=[old.length+got.length+was.length?fold('done'+l.id,me?'Already have':'Already given',old.length+got.length+was.length,rows([...[...old,...was].map(g=>giftRow(g,{sub:''})),...got.map(g=>{const k=cl(g.id),ask_=k&&moot(k)&&inOn(k);return giftRow(g,{plain:!ask_,side:edit||ask_||k?.by===S.me?go_:'',sub:`<div class="meta">${monthYear(g.got)}${k?.status==='purchased'?`, from ${esc(whoOn(k).replace(/^You/,'you'))}`:''}</div>`})})])):'',
@@ -622,7 +676,7 @@ function listView(l){const me=isMine(l),left=l.house&&me&&!l.members.includes(S.
   return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button>${edit?`<span class="row">${l.house?'':`<button class="quiet" data-act="look" data-id="${l.id}">Change look</button>`}<button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
   <div><h1>${esc(l.id===S.me?'Your list':l.name)}</h1>${ownersOf(l)?`<p><strong>${esc(ownersOf(l))}</strong></p>`:!l.house&&kindOf(l)!=='person'&&houseOf(l.id)?`<p><strong>Belongs to ${esc(houseOf(l.id).name)}</strong></p>`:''}<p>${l.house?(left?'You used to be in this household, so what’s been bought for it stays hidden from you.':me?'Gifts for the whole household. No one in it can see what’s been bought.':'Gifts for the whole household. They can’t see who’s buying what.'):me?'Others can mark these as bought. You won’t see it when they do.':ui.knows&&nextDay(l)?nextDay(l):l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p></div></div>
   ${aboutView(l,l.id===S.me||l.managed)}
-  ${its.length?rows(its.map(g=>giftRow(g,{fresh:!me&&!cl(g.id)&&isNew(g,ui.seen)}))):every.length?`<div class="empty">${edit?'Nothing on this list right now. Add something whenever you think of it.':'Nothing new on this list right now.'}</div>`:`<div class="empty">${edit?`<h2>Start ${l.id===S.me?'your':'the'} list</h2><p>A link, size or color makes a gift easier to get right.</p><button class="main" data-act="add" data-c="items">Add the first gift</button>`:`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
+  ${its.length>1&&(edit||ranked)?`<div class="rankbar"><span class="soft">${ranked?'Most wanted first':''}</span>${edit?`<button class="link" data-act="rank" data-id="${l.id}">${ranked?'Change order':'Rank gifts'}</button>`:''}</div>`:''}${its.length?rows(its.map(g=>giftRow(g,{lead:ranked?`<span class="rank" aria-label="Number ${rankOf(g)}">${rankOf(g)}</span>`:'',fresh:!me&&!cl(g.id)&&isNew(g,ui.seen)}))):every.length?`<div class="empty">${edit?'Nothing on this list right now. Add something whenever you think of it.':'Nothing new on this list right now.'}</div>`:`<div class="empty">${edit?`<h2>Start ${l.id===S.me?'your':'the'} list</h2><p>A link, size or color makes a gift easier to get right.</p><button class="main" data-act="add" data-c="items">Add the first gift</button>`:`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
   ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small" style="margin-top:6px">Someone claimed these before they were removed.</p>${rows(gone.map(c=>giftRow(c,{sub:''})))}</section>`:''}
   ${me||l.managed||l.closed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button class="add" data-act="add" data-c="secrets" aria-label="Add a secret idea">${icon('plus')} Add idea</button></div><p class="soft small" style="margin-top:4px">Things ${esc(l.name)} didn’t ask for. ${l.house?'Only people outside the household':`Everyone but ${esc(l.name)}`} can see these.</p>${sec.length?rows(sec.map(g=>giftRow(g))):''}</section>`}
   ${past?`<section class="fold" style="margin-top:30px">${past}</section>`:''}
@@ -632,25 +686,45 @@ const evHue=e=>e.listId&&listOf(e.listId)&&!listOf(e.listId).house?hue(e.listId)
 const evClaims=e=>S.claims.filter(c=>{const l=listOf(c.listId);return c.eventId===e.id&&!(l&&isMine(l))&&(e.date.length>5||!passed(c)&&!given(c))});
 // You can fix a date you added, your own dates, and dates for pets and kids. Surprises stay with whoever made them.
 const canFix=e=>!e.builtin&&(e.by===S.me||!e.surprise&&!!e.listId&&(e.listId===S.me||!!listOf(e.listId)?.managed)),canDrop=e=>e.by===S.me||!e.surprise&&!!e.listId&&e.listId===S.me;
+// Deadlines belong to the shopper, not the event: each person can say when they'd like lists by, and only for themselves.
+// The day is kept without a year, so it comes back with the event.
+const dueFor=e=>e.surprise||daysTo(e)<0?[]:S.due.filter(d=>d.eventId===e.id&&d.date&&d.by!==e.listId&&listOf(d.by)).map(d=>{const ev=nextDate(e);let at=parse(ev.getFullYear()+'-'+d.date);if(at>=ev)at=parse(ev.getFullYear()-1+'-'+d.date);if(ev-at>330*DAY)return null;return{by:d.by,e,at,past:at<today(),left:Math.round((at-today())/864e5)}}).filter(Boolean).sort((a,b)=>a.at-b.at);
+const dayName=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+// Shoppers whose deadline has passed for this list, not counting anyone who doesn't shop for it.
+const pastDue=l=>eventsFor(l.id,false).flatMap(dueFor).filter(d=>d.past&&d.by!==S.me&&d.by!==l.id&&!(l.house&&everIn(l).includes(d.by)));
+const wants=d=>`${d.by===S.me?'You want':`${esc(nameOf(d.by))} wants`} lists by ${dayName(d.at)}`;
+const nextDue=e=>{const d=dueFor(e).find(d=>!d.past);return d?wants(d):''};
+const lateNote=g=>{const l=listOf(g.listId);if(!l||isMine(l)||g.got||!itemOf(g.id)||claimOn(g))return '';
+  const d=eventsFor(l.id,false).filter(e=>!g.eventId||g.eventId===e.id).flatMap(dueFor).find(d=>d.by===S.me&&d.past);if(!d)return '';const end=d.at.getTime()+DAY;
+  return g.createdAt>=end?'<div class="meta">Added after your deadline</div>':g.edited>=end?'<div class="meta">Changed after your deadline</div>':''};
+function dueBanner(){const d=allEvents().filter(e=>!e.listId||e.listId===S.me).flatMap(dueFor).filter(d=>d.by!==S.me&&!d.past&&d.left<=21&&!ui.later.has('due'+d.by+d.e.id+iso(d.at))&&+mem.get('later:'+S.me+'due'+d.by+d.e.id+iso(d.at))<=clock()).sort((a,b)=>a.at-b.at)[0];if(!d)return '';
+  return `<section class="wrapup slot"><h2>${esc(nameOf(d.by))} wants your list by ${dayName(d.at)}</h2><p>For ${esc(evn(d.e))}. ${d.left===0?'That’s today.':d.left===1?'That’s tomorrow.':`${d.left} days left.`}</p><div class="row"><button class="main" data-act="open" data-id="${S.me}">Open my list</button><button class="link" data-act="gotit" data-id="due${d.by}${d.e.id}" data-d="${iso(d.at)}">Got it</button></div></section>`}
+// Everyone in the family and when they want lists by, with your own row to set yours. The person the event is for isn't shopping for it.
+function dueSection(e){if(e.surprise||daysTo(e)<0)return '';const ds=dueFor(e),of=id=>ds.find(d=>d.by===id),day=d=>d?`${dayName(d.at)}${d.past?' (passed)':''}`:'No deadline',who=S.lists.filter(l=>!l.managed&&l.id!==e.listId).sort((a,b)=>(b.id===S.me)-(a.id===S.me)||(of(a.id)?.at||9e15)-(of(b.id)?.at||9e15));
+  return who.length?`<h3 class="dueh">When everyone wants lists by</h3><ul class="dues">${who.map(l=>`<li><span>${l.id===S.me?'You':esc(l.name)}</span>${l.id===S.me&&daysTo(e)>0?`<button data-act="mydue" data-id="${e.id}" aria-label="${of(l.id)?`Your deadline is ${day(of(l.id))}. Change it`:'Set my deadline'}">${of(l.id)?`${day(of(l.id))}, change`:'Set my deadline'}</button>`:`<span class="soft">${day(of(l.id))}</span>`}</li>`).join('')}</ul>`:''}
+function dueDialog(e){const cur=dueFor(e).find(d=>d.by===S.me),max=new Date(nextDate(e));max.setDate(max.getDate()-1);
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">When do you want lists by?</h2><p class="soft" style="margin-top:6px">For ${esc(e.name)}, ${dayName(nextDate(e))}. This is just your deadline. The family will see it with your name${e.date.length>5?'':', and it comes back every year'}.</p><label>Lists ready by<input type="date" name="date" required min="${iso(today())}" max="${iso(max)}" value="${cur&&!cur.past?iso(cur.at):''}"></label>${cur?`<button type="button" class="link more1 bad" data-act="nodue" data-id="${e.id}">Remove my deadline</button>`:''}${btns('Save deadline')}</form>`,
+  async f=>{const d=/^\d{4}-\d\d-\d\d$/.test(f.date)?parse(f.date):null;if(!d||d<today())throw{msg:'Pick a day that hasn’t passed yet.'};if(d>max)throw{msg:`Pick a day before ${e.name}.`};if(nextDate(e)-d>330*DAY)throw{msg:'Pick a day closer to the event.'};
+    await store.saveDue(e.id,{date:f.date.slice(5)});toast(`The family can see you want lists by ${dayName(d)}`)})}
 const planned=e=>{const n=evClaims(e).length;return n?`${n} ${n===1?'gift':'gifts'} planned`:''};
-function eventRow(e){const d=nextDate(e),n=planned(e);return `<button class="evrow" data-act="event" data-id="${e.id}"><span class="cal ${evHue(e)}"><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><span class="num">${d.getDate()}</span></span><span><strong>${esc(e.name)}</strong><span class="soft">${when(daysTo(e))}${n?`, ${n}`:''}</span>${e.surprise?`<span class="soft small" style="display:block">${icon('eye')} Hidden from ${esc(listOf(e.listId)?.name||'them')}</span>`:''}</span>${go_}</button>`}
+function eventRow(e){const d=nextDate(e),n=planned(e);return `<button class="evrow" data-act="event" data-id="${e.id}"><span class="cal ${evHue(e)}"><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><span class="num">${d.getDate()}</span></span><span><strong>${esc(evn(e,1))}</strong><span class="soft">${when(daysTo(e))}${n?`, ${n}`:''}</span>${nextDue(e)?`<span class="soft" style="display:block">${nextDue(e)}</span>`:''}${e.surprise?`<span class="soft small" style="display:block">${icon('eye')} Hidden from ${esc(listOf(e.listId)?.name||'them')}</span>`:''}</span>${go_}</button>`}
 function eventView(){const ev=allEvents(),[next,...up]=ev.filter(e=>daysTo(e)>=0),past=ev.filter(e=>daysTo(e)<0).reverse(),n=next?daysTo(next):0;
-  const hero=next?`<button class="evhero ${evHue(next)}" data-act="event" data-id="${next.id}">${icon(TYPES[next.type]?next.type:'event','mark')}<span class="cnt ${n<2?'word':''}"><span class="num">${n===0?'Today':n===1?'Tomorrow':n}</span>${n>1?'<b>days</b>':''}</span><span><h2>${esc(next.name)}</h2><p>${nextDate(next).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${planned(next)?`<br>${planned(next)}`:''}</p>${next.surprise?`<p>${icon('eye')} Hidden from ${esc(listOf(next.listId)?.name||'them')}</p>`:''}</span></button>`:'';
+  const hero=next?`<button class="evhero ${evHue(next)}" data-act="event" data-id="${next.id}">${icon(TYPES[next.type]?next.type:'event','mark')}<span class="cnt ${n<2?'word':''}"><span class="num">${n===0?'Today':n===1?'Tomorrow':n}</span>${n>1?'<b>days</b>':''}</span><span><h2>${esc(evn(next,1))}</h2><p>${nextDate(next).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${planned(next)?`<br>${planned(next)}`:''}${nextDue(next)?`<br>${nextDue(next)}`:''}</p>${next.surprise?`<p>${icon('eye')} Hidden from ${esc(listOf(next.listId)?.name||'them')}</p>`:''}</span></button>`:'';
   return `${hero}${up.length?`<div class="evs">${up.map(eventRow).join('')}</div>`:''}${past.length?`<section class="past"><h2>Past</h2><div class="evs">${past.map(eventRow).join('')}</div></section>`:''}`}
 function eventSheet(e){const l=e.listId&&listOf(e.listId),cs=evClaims(e);
-  ask(`<h2 id="dlgTitle">${esc(e.name)}</h2><div class="facts"><p class="soft">${nextDate(e).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><p class="price">${when(daysTo(e))}</p>${e.surprise?`<p class="soft">${icon('eye')} Hidden from ${esc(l?.name||'them')}</p>`:''}</div>
-  ${cs.length?`<ul class="glist">${cs.map(c=>`<li><strong>${esc(c.title)}</strong> for ${esc(listOf(c.listId)?.name||'someone')}<div class="who"><span class="avs">${[c.by,...(c.with||[])].map(faceOf).join('')}</span><span>${esc(whoOn(c))} ${c.status==='purchased'?'bought it':c.by===S.me||c.with?.length?'are getting it':'is getting it'}</span></div></li>`).join('')}</ul>`:''}
+  ask(`<h2 id="dlgTitle">${esc(evn(e,1))}</h2><div class="facts"><p class="soft">${nextDate(e).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><p class="price">${when(daysTo(e))}</p>${e.surprise?`<p class="soft">${icon('eye')} Hidden from ${esc(l?.name||'them')}</p>`:''}</div>
+  ${dueSection(e)}${cs.length?`<div class="fold evfold">${fold('ev'+e.id,planned(e)||'Gifts','',`<ul class="glist">${cs.map(c=>`<li><strong>${esc(c.title)}</strong> for ${esc(listOf(c.listId)?.name||'someone')}<div class="who"><span class="avs">${[c.by,...(c.with||[])].map(faceOf).join('')}</span><span>${esc(whoOn(c))} ${c.status==='purchased'?'bought it':c.by===S.me||c.with?.length?'are getting it':'is getting it'}</span></div></li>`).join('')}</ul>`)}</div>`:''}
   ${l||canFix(e)?`<div class="acts">${l?`<button data-act="open" data-x data-id="${l.id}">${l.id===S.me?'Open your list':`See ${esc(l.name)}’s list`}${go_}</button>`:''}${canFix(e)?`<button data-act="editevent" data-id="${e.id}">Edit</button>`:''}${canDrop(e)?`<button class="bad" data-act="delevent" data-id="${e.id}">Remove</button>`:''}</div>`:''}<div class="dfoot row"><button data-act="close">Close</button></div>`)}
 
 function shopView(){const all=S.claims.filter(inOn),mine=all.filter(c=>!given(c)),old=all.filter(c=>given(c)).sort((a,b)=>(dayOf(b)||b.at||0)-(dayOf(a)||a.at||0));
   const live=mine.filter(c=>!moot(c)),left=live.filter(c=>c.status!=='purchased'),had=live.length-left.length;
-  const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?[`About $${Math.round(sum).toLocaleString('en-US')}`,no?`, not counting ${no} ${no===1?'gift':'gifts'} with no price`:'']:null};
+  const total=cs=>{let sum=0,no=0;cs.forEach(c=>{const p=money(itemOf(c.id)||goneItem(c.id));p==null?no++:sum+=p/(1+(c.with||[]).length)});return sum?[`About $${Math.round(sum).toLocaleString('en-US')}`,no?`, not counting ${no} ${no===1?'gift':'gifts'} with no price`:'']:null};
   const tick=c=>{const on=c.status==='purchased';return c.by===S.me?`<button class="tick ${on?'on':''}" data-act="tick" data-id="${c.id}" aria-pressed="${on}" aria-label="Bought: ${esc(itemOf(c.id)?.title||c.title)}"><i>${icon('check')}</i></button>`:`<span class="tick">${faceOf(c.by)}</span>`};
-  const row=c=>{const g=itemOf(c.id)||c,k=linkTo(g),w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${stale(c)?`, ${whenFor(c)||'any time'}`:''}${w.length?`, with ${esc(names(w))}`:''}</div>${itemOf(c.id)?'':`<div class="meta">${tookOff(c)}</div>`}${moot(c)?`<div class="meta">${already(c)}</div>`:''}${changed(c)?CHANGED:''}${stale(c)?`<div class="yn"><button data-act="keep" data-id="${c.id}" aria-label="Still getting ${esc(g.title)}">Still getting it</button><button data-act="unclaim" data-id="${c.id}" aria-label="Not getting ${esc(g.title)}">No</button></div><div class="meta">Others can claim this ${new Date(c.until||dueOf(c)+31*DAY).toLocaleDateString('en-US',{month:'long',day:'numeric'})} if you don’t answer</div>`:''}${k&&c.status!=='purchased'&&!moot(c)?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`})};
+  const row=c=>{const g=itemOf(c.id)||goneItem(c.id)||c,k=linkTo(g),w=[c.by,...(c.with||[])].filter(x=>x!==S.me).map(nameOf);return giftRow(g,{plain:1,lead:tick(c),side:g.price?`<span class="price">${share(c,g)||cost(g)}</span>`:'',sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${stale(c)?`, ${whenFor(c)||'any time'}`:''}${w.length?`, splitting with ${esc(names(w))}`:''}</div>${wantsSplit(c)?'<div class="meta">You’d like to split this</div>':''}${asksOn(c)}${itemOf(c.id)||unseen(c)?'':`<div class="meta">${tookOff(c)}</div>`}${pulled(c)&&!stale(c)?`<div class="yn">${dropKeep(c).replace(/ class="\$\d"/g,'')}</div>`:''}${moot(c)?`<div class="meta">${already(c)}</div>`:''}${changed(c)?CHANGED:''}${stale(c)?`<div class="yn"><button data-act="keep" data-id="${c.id}" aria-label="Still getting ${esc(g.title)}">Still getting it</button><button data-act="unclaim" data-id="${c.id}" aria-label="Not getting ${esc(g.title)}">No</button></div><div class="meta">Others can claim this ${new Date(c.until||dueOf(c)+31*DAY).toLocaleDateString('en-US',{month:'long',day:'numeric'})} if you don’t answer</div>`:''}${k&&c.status!=='purchased'&&!moot(c)?`<a href="${esc(k.u)}" target="_blank" rel="noopener noreferrer">See it at ${esc(k.host)}</a>`:''}`})};
   const group=(name,note,cs)=>cs.length?`<section class="grp"><div class="sechead"><h2>${name}</h2>${note?`<span class="soft">${note}</span>`:''}</div>${groups>1&&cs.length>1&&total(cs)?`<p class="soft" style="padding:2px 6px 0">${total(cs).join(' in all')}</p>`:''}<ul class="items">${cs.map(row).join('')}</ul></section>`:'';
   const late=live.filter(c=>stale(c)||passed(c)),now=live.filter(c=>!late.includes(c)),groups=new Set(now.map(c=>eventOf(c.eventId)?.id||'')).size+(late.length>0);
   return `${live.length?`<div class="sum"><div class="big">${left.length?`<span class="num">${left.length}</span><b>left to buy</b>`:`${icon('check')}<b>Everything’s bought</b>`}</div>${left.length&&total(left)?`<p><span>${total(left).join(' left to spend')}</span></p>`:''}</div>`:`<div class="empty" style="margin-top:0"><h2>Nothing to buy right now</h2><p>Open someone’s list and tap “I’ll get this.” It’ll show up here, sorted by event.</p><button class="main" data-act="tab" data-t="home">See everyone’s lists</button></div>`}
-  ${group('They already have these','',mine.filter(c=>moot(c)))}${group('Still getting these?','',late)}${[...allEvents(),{id:'',name:'Any time'}].map(e=>group(esc(e.name),e.date?when(daysTo(e)):'',now.filter(c=>(eventOf(c.eventId)?.id||'')===e.id))).join('')}
+  ${group('They already have these','',mine.filter(c=>moot(c)))}${group('Still getting these?','',late)}${[...allEvents(),{id:'',name:'Any time'}].map(e=>group(esc(evn(e,1)),e.date?when(daysTo(e)):'',now.filter(c=>(eventOf(c.eventId)?.id||'')===e.id))).join('')}
   ${old.length?`<section class="fold" style="margin-top:28px">${fold('shopgiven','Already given',old.length,`<ul class="items">${old.map(c=>giftRow(itemOf(c.id)||c,{plain:1,side:go_,sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${whenFor(c)?`, ${whenFor(c)}`:''}</div>`})).join('')}</ul>`)}</section>`:''}`}
 
 function authView(){const m=ui.method,n=ui.isNew;
@@ -731,16 +805,35 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 const chips=(name,opts,val)=>`<div class="chips">${opts.map(([v,t,i])=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${v===val?'checked':''}><span>${i?icon(i):''}${esc(t)}</span></label>`).join('')}</div>`;
 const nearest=listId=>eventsFor(listId,true).find(e=>daysTo(e)<=90)?.id||'';
 const nextFor=g=>g.eventId&&eventsFor(g.listId,true).some(e=>e.id===g.eventId)?g.eventId:nearest(g.listId);
-const eventChips=(listId,val,sur)=>{const o=eventsFor(listId,sur),cur=eventOf(val);if(cur&&!o.includes(cur)&&!o.some(e=>e.id===cur.id))o.push(cur);return chips('eventId',[...o.map(e=>[e.id,e.name,TYPES[e.type]?e.type:'event']),['','Any time']],cur?val:'')};
+const eventChips=(listId,val,sur)=>{const o=eventsFor(listId,sur),cur=eventOf(val);if(cur&&!o.includes(cur)&&!o.some(e=>e.id===cur.id))o.push(cur);return chips('eventId',[...o.map(e=>[e.id,evn(e,1),TYPES[e.type]?e.type:'event']),['','Any time']],cur?val:'')};
 const btns=(ok)=>`<p class="err" role="alert"></p><div class="row" style="margin-top:20px"><button class="main">${ok}</button><button type="button" data-act="close">Cancel</button></div>`;
-function giftDialog(c,g,added,typed){const l=listOf(ui.open),key=c+l.id,d=typed||g||(added?{eventId:added.eventId}:ui.drafts.get(key))||{};
+// Put a list in order. Drag a gift by its handle, or tap the handle to move it up one.
+function rankDialog(l){const a=inOrder(active(l.id));
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">What’s most wanted?</h2><p class="soft" style="margin-top:6px">Drag to put these in order, with the most wanted at the top.</p><ol class="order">${a.map(g=>`<li data-id="${g.id}"><span>${esc(g.title)}</span><button type="button" aria-label="Move ${esc(g.title)} up"><i></i></button></li>`).join('')}</ol>${btns('Save order')}</form>`,
+  async()=>{const ids=[...dlg.querySelectorAll('.order li')].map(x=>x.dataset.id),go=ids.map((id,i)=>[id,i+1]).filter(([id,n])=>itemOf(id)&&itemOf(id).rank!==n);
+    await Promise.all(go.map(([id,rank])=>store.save('items',id,{listId:l.id,rank})));toast('Order saved')});
+  const box=dlg.querySelector('.order');let m=null;
+  // The dragged row stays put in the page and its neighbors move around it, so the finger never loses it.
+  const slide=y=>{const r=dlg.getBoundingClientRect(),s=dlg.scrollTop;if(y>r.bottom-130)dlg.scrollTop+=9;else if(y<r.top+70)dlg.scrollTop-=9;m.y-=dlg.scrollTop-s;
+    for(let p;(p=m.li.previousElementSibling)&&y-m.y<-p.offsetHeight/2;){m.li.after(p);m.y-=p.offsetHeight;m.moved=true}
+    for(let n;(n=m.li.nextElementSibling)&&y-m.y>n.offsetHeight/2;){m.li.before(n);m.y+=n.offsetHeight;m.moved=true}
+    m.li.style.transform=`translateY(${y-m.y}px)`};
+  const drop=()=>{if(!m)return;m.li.style.transform='';m.li.classList.remove('up');box.dataset.moved=m.moved||Math.abs(m.last-m.from)>6?'1':'';m=null};
+  box.addEventListener('pointerdown',e=>{const h=e.target.closest('button');if(!h)return;h.setPointerCapture(e.pointerId);m={li:h.closest('li'),y:e.clientY,from:e.clientY,last:e.clientY,moved:false};m.li.classList.add('up')});
+  box.addEventListener('pointermove',e=>{if(m){m.last=e.clientY;slide(e.clientY)}});box.addEventListener('pointerup',drop);box.addEventListener('pointercancel',drop);
+  box.addEventListener('click',e=>{const h=e.target.closest('button'),li=h?.closest('li');if(!li)return;if(box.dataset.moved){box.dataset.moved='';return}li.previousElementSibling?.before(li);h.focus()});
+  box.addEventListener('keydown',e=>{const h=e.target.closest('button'),li=h?.closest('li');if(!li||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();e.key==='ArrowUp'?li.previousElementSibling?.before(li):li.nextElementSibling?.after(li);h.focus()})}
+function giftDialog(c,g,added,typed){const l=listOf(g?.listId||ui.open),key=c+l.id,d=typed||g||(added?{eventId:added.eventId}:ui.drafts.get(key))||{};
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${g?'Edit gift':c==='secrets'?`Secret idea for ${esc(l.name)}`:'Add a gift'}</h2>${added?`<p class="soft" role="status" style="margin-top:6px">Added “${esc(added.title)}.” What’s next?</p>`:''}
-  <label>Link (optional)<span class="paste"><input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(d.url)}"><button type="button" data-act="paste">Paste</button></span></label><label>What is it?<input name="title" required maxlength="200" value="${esc(d.title)}"></label>
-  <label>Price (optional)<input name="price" inputmode="decimal" maxlength="40" value="${esc(d.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(d.note)}</textarea></label>${c==='items'?`<fieldset><legend>Wanted for</legend>${eventChips(l.id,d.eventId||'')}</fieldset><label class="check"><input type="checkbox" name="want" ${d.want?'checked':''}>Most wanted</label>`:''}${g?'':'<button type="button" class="link more1" data-act="more">Save and add another</button>'}${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
+  ${c==='items'?`<div class="latewarn" role="status" hidden></div>`:''}<label>Link (optional)<span class="paste"><input name="url" inputmode="url" autocapitalize="off" maxlength="1900" value="${esc(d.url)}"><button type="button" data-act="paste">Paste</button></span></label><label>What is it?<input name="title" required maxlength="200" value="${esc(d.title)}"></label>
+  <label>Price (optional)<input name="price" inputmode="decimal" maxlength="40" value="${esc(d.price)}"></label><label>Size, color or other notes (optional)<textarea name="note" rows="3" maxlength="1000">${esc(d.note)}</textarea></label>${c==='items'?`<fieldset><legend>Wanted for</legend>${eventChips(l.id,d.eventId||'')}</fieldset>`:''}${g?'':'<button type="button" class="link more1" data-act="more">Save and add another</button>'}${btns(g?'Save changes':c==='secrets'?'Add secret idea':'Add gift')}</form>`,
   async f=>{const more=dlg.more;dlg.more=false;const title=f.title.trim();if(!title)throw{msg:'Type what the gift is.'};const url=safeUrl(f.url);if(f.url.trim()&&!url)throw{msg:'That link doesn’t look right. Copy it again, or leave it blank.'};
     const same=!g&&!warned&&[...S.items,...S.secrets].find(x=>x.listId===l.id&&!x.got&&(slugify(x.title)===slugify(title)||url&&x.url===url));if(same){warned=true;throw{msg:`“${same.title}” is already on this list. To add this anyway, tap the button again.`}}
     const note=f.note.trim(),fix=g&&(g.title!==title||(g.url||'')!==url||(g.note||'')!==note);if(fix){ui.read.set(S.me+g.id,clock()+1e4);if(!store.demo)mem.set('read:'+S.me+g.id,clock()+1e4)}
-    await store.save(c,g?.id,{...(fix?{edited:clock()}:{}),listId:l.id,title,url,price:f.price.trim(),note,eventId:f.eventId||'',...(c==='items'?{want:!!f.want}:{})});dlg.draft=null;ui.drafts.delete(key);if(more){giftDialog(c,null,{title,eventId:f.eventId||''});return true}toast(g?'Changes saved':'Added')});if(!g)dlg.draft=key;dlg.form={c,id:g?.id||''};
+    await store.save(c,g?.id,{...(fix?{edited:clock()}:{}),listId:l.id,title,url,price:f.price.trim(),note,eventId:f.eventId||''});dlg.draft=null;ui.drafts.delete(key);if(more){giftDialog(c,null,{title,eventId:f.eventId||''});return true}toast(g?'Changes saved':'Added')});if(!g)dlg.draft=key;dlg.form={c,id:g?.id||''};
+  const late=c==='items'?pastDue(l):[],box=dlg.querySelector('.latewarn'),tell=()=>{if(!box)return;const ev=dlg.querySelector('[name=eventId]:checked')?.value||'',a=late.filter(d=>!ev||d.e.id===ev);box.hidden=!a.length;
+    const by=[...new Set(a.map(d=>d.by))],f=names([...new Set(a.map(d=>evn(d.e)))]),t=a.length?`${by.length===1&&a.length===1?`${nameOf(a[0].by)}’s deadline was ${dayName(a[0].at)}, so they may be done shopping for ${f}.`:`The deadline has passed for ${names([...new Set(a.map(d=>`${nameOf(d.by)} (${dayName(d.at)})`))])}, so they may be done shopping for ${f}.`} You can still ${g?'change':'add'} this, and they’ll see it was late.`:'';if(box.textContent!==t)box.textContent=t};
+  tell();dlg.querySelectorAll('[name=eventId]').forEach(x=>x.addEventListener('change',tell));
   let warned=false;const U=dlg.querySelector('[name=url]'),N=dlg.querySelector('[name=title]');let auto='';
   const take=t=>{const p=fromLink(t);U.value=p.url||t.trim();if(!N.value.trim()||N.value===auto)N.value=auto=p.title};
   U.onpaste=e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();take(t)}};U.onchange=()=>take(U.value);
@@ -797,9 +890,10 @@ function eventDialog(e){const yearly=e?e.date.length===5:true,sel=(v,t,c)=>`<opt
     await store.saveEvent(sur?'surprises':'events',e?.id,{name,type:f.type,date:f.yearly?f.date.slice(5):f.date,listId:f.listId});toast(e?'Changes saved':'Event added')});
   const ty=dlg.querySelector('[name=type]'),yr=dlg.querySelector('[name=yearly]'),who=dlg.querySelector('select[name=listId]');ty.onchange=()=>{yr.checked=!['graduation','event'].includes(ty.value);if(who&&ty.value==='holiday')who.value='';sur()};
   const sur=()=>{const b=$('#sur');if(!b)return;const l=listOf(who.value);b.hidden=!l||l.id===S.me||l.managed;if(b.hidden)b.firstElementChild.checked=false;else b.lastElementChild.textContent=`Keep it a surprise from ${l.name}`};if(who)who.onchange=sur;sur()}
+const themeRow=()=>{const now=document.documentElement.dataset.theme||'auto';return `<h3 class="dueh">Appearance</h3><div class="seg look3" role="group" aria-label="Appearance">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([k,t])=>`<button type="button" data-act="theme" data-t="${k}" aria-pressed="${k===now}">${t}</button>`).join('')}</div>`};
 function accountDialog(){const m=store.methods(),ways=[m.code&&'a passcode',m.email&&'your email',m.google&&'Google'].filter(Boolean);
   ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:6px">You sign in with ${names(ways)}.${m.as&&m.as!==slugify(listOf(S.me)?.name||'')?` For your passcode, your name is still “${esc(m.as)}.”`:''}</p>${m.code&&!m.google?'<p style="margin-top:12px">Add a backup so a forgotten passcode can’t lock you out.</p>':''}<p class="err" role="alert"></p>
-  <div class="acts"><button data-act="myname">Edit name</button>${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button data-act="signout">Sign out</button><button class="bad" data-act="removeme">Remove my list</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
+  <div class="acts"><button data-act="myname">Edit name</button>${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>${themeRow()}${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button data-act="signout">Sign out</button><button class="bad" data-act="removeme">Remove my list</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
 function nameDialog(){const l=listOf(S.me),m=store.methods();
   ask(`<form data-form="dlg"><h2 id="dlgTitle">Edit name</h2><label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(l.name)}"></label>${m.code?`<p class="soft small" style="margin-top:10px">This doesn’t change how you sign in. With your passcode, keep using ${m.as?`“${esc(m.as)}”`:'the name you signed up with'}.</p>`:''}${btns('Save changes')}</form>`,
   async f=>{const n=f.name.trim(),s=slugify(n),old=l.name;if(!s)throw{msg:'Type your name.'};if(n===old)return;
@@ -822,36 +916,48 @@ async function run(fn,ok,label,after){if(ui.busy)return;ui.busy=true;try{await f
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id,c}=b.dataset,g=id&&[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);
   const go=(kind,el)=>swap(()=>{render();scrollTo(0,0)},kind,el);if('x' in b.dataset)dlg.close();
-  ({toastdo(){const f=toastDo;hush_();f?.()},
+  const ACT_=({toastdo(){const f=toastDo;hush_();f?.()},
     open(){const t=b.matches('.tile,.hgifts')?b:null;ui.y=scrollY;ui.seen=look.at(id);look.mark(id);if(!isMine(listOf(id))){const n=store.demo?3:+mem.get('opens:'+S.me)||0;ui.knows=n>=3;if(n<3)mem.set('opens:'+S.me,n+1)}ui.open=id;go(t?'card':'fade',t)},
     back(){const was=ui.open;ui.open=null;swap(()=>{render();scrollTo(0,ui.y);const t=[...document.querySelectorAll('.tile,.hgifts')].find(x=>x.dataset.id===was);if(t&&document.documentElement.dataset.vt)t.style.viewTransitionName='card'},'card')},
     tab(){if(ui.tab===b.dataset.t&&!ui.open)return scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});ui.tab=b.dataset.t;ui.open=null;go()},
+    mydue(){dueDialog(eventOf(id))},
+    nodue(){dlg.close();const date=S.due.find(d=>d.by===S.me&&d.eventId===id)?.date;run(()=>store.saveDue(id,{}),'Deadline removed','Undo',()=>run(()=>store.saveDue(id,{date}),'Deadline is back'))},
+    gotit(){hush(id+b.dataset.d,60);render()},
+    rank(){rankDialog(listOf(id))},
     gift(){giftSheet(g)},event(){eventSheet(eventOf(id))},
     tick(){const c=S.claims.find(c=>c.id===id),on=c.status!=='purchased';b.classList.toggle('on',on);b.classList.add('pop');setTimeout(()=>run(()=>store.claim(g,on?'purchased':'reserved',c.eventId||''),on?'Marked as bought':'Back to not bought'),calm.matches?0:260)},viewas(){hush_();ui.drafts.clear();store.viewAs(id)},close(){if(dlg.draft){ui.drafts.delete(dlg.draft);dlg.draft=null}dlg.close()},more(){const f=dlg.querySelector('form');if(!f.reportValidity())return;dlg.more=true;f.requestSubmit(f.querySelector('.main'))},
     // One tap claims it for the next event. Change opens the gift, where the event can be switched or the claim dropped.
     get(){if(S.claims.some(x=>x.id===id))return getDialog(g);if(dlg.open)dlg.close();const ev=nextFor(g),e=eventOf(ev);ui.just=id;setTimeout(()=>ui.just='',900);
-      run(()=>store.claim(g,'reserved',ev),`You’re getting this${e?` for ${e.name}`:''}`,'Change',()=>{const x=[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);if(x)giftSheet(x)})},look(){lookDialog(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared list will go away. This can’t be undone.','Delete household',async()=>{await store.closeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${e.name}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
+      run(()=>store.claim(g,'reserved',ev),`You’re getting this${e?` for ${evn(e)}`:''}`,'Change',()=>{const x=[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);if(x)giftSheet(x)})},look(){lookDialog(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared list will go away. This can’t be undone.','Delete household',async()=>{await store.closeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${evn(e,1)}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
     // A double tap on “I’ll get this” must not land on “Mark bought,” which takes its place.
     claim(){if(ui.just===id&&!b.closest('dialog'))return;run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'Back to not bought')},putback(){run(()=>store.save('items',id,{listId:S.goneItems.find(x=>x.id===id).listId,gone:0}),'Back on the list')},
     async restore(){await run(()=>store.restoreList(id),'List restored');dlg.close()},
-    unclaim(){const c=S.claims.find(c=>c.id===id);if(dlg.open)dlg.close();if(c.with?.length)run(()=>store.handOff(c),`${nameOf(c.with[0])} has this one now`);else{const known=itemOf(id)||S.goneItems.some(x=>x.id===id);run(()=>store.unclaim(id),given(c)&&!itemOf(id)?.got?'Up for grabs again':'Taken off your Buying list',known&&'Undo',known&&(()=>run(()=>store.claim(c,c.status,c.eventId||'',c),'It’s yours again')))}},
-    chip(){const on=!!b.dataset.on;run(()=>store.chipIn(S.claims.find(c=>c.id===id),on),on?'You’re in on this gift':'You’ve left this gift',!on&&!moot(S.claims.find(c=>c.id===id))&&'Undo',!on&&!moot(S.claims.find(c=>c.id===id))&&(()=>run(()=>store.chipIn(S.claims.find(c=>c.id===id)||g,true),'You’re in on this gift')))},
+    unclaim(){const c=S.claims.find(c=>c.id===id);if(dlg.open)dlg.close();if(c.with?.length)run(()=>store.handOff(c),`${nameOf(c.with[0])} has this one now`);else{const known=(itemOf(id)||S.goneItems.some(x=>x.id===id))&&!isMine(listOf(c.listId)||{});run(()=>store.unclaim(id),given(c)&&!itemOf(id)?.got?'Up for grabs again':'Taken off your Buying list',known&&'Undo',known&&(()=>run(()=>store.claim(c,c.status,c.eventId||'',c),'It’s yours again')))}},
+    ask(){const c=S.claims.find(c=>c.id===id);run(()=>store.ask(c,true),`Asked ${nameOf(c.by)}. You’ll see the answer on this gift`)},unask(){run(()=>store.ask(S.claims.find(c=>c.id===id),false),'Request canceled')},
+    yes(){const u=b.dataset.u;run(()=>store.answer(S.claims.find(c=>c.id===id),u,true),`You’re splitting this with ${nameOf(u)}`)},nope(){const u=b.dataset.u;run(()=>store.answer(S.claims.find(c=>c.id===id),u,false),`${nameOf(u)} will see you’d rather not split it`)},
+    // Claims it and offers to split it in one go.
+    getsplit(){const ev=nextFor(g),e=eventOf(ev);ui.just=id;setTimeout(()=>ui.just='',900);run(async()=>{await store.claim(g,'reserved',ev);await store.setSplit(g,true)},`You’re getting this${e?` for ${evn(e)}`:''}, and others can see you’d like to split it`,'Change',()=>{const x=[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);if(x)giftSheet(x)})},
+    split(){run(()=>store.setSplit(S.claims.find(c=>c.id===id),true),'Everyone else shopping can see you’d like to split this','Undo',()=>run(()=>store.setSplit(S.claims.find(c=>c.id===id),false),'Not looking to split'))},nosplit(){run(()=>store.setSplit(S.claims.find(c=>c.id===id),false),'Not looking to split')},
+    chip(){const on=!!b.dataset.on;run(()=>store.chipIn(S.claims.find(c=>c.id===id),on),on?`You’re splitting this with ${names([S.claims.find(c=>c.id===id)].flatMap(c=>c?[c.by,...(c.with||[])]:[]).filter(x=>x!==S.me).map(nameOf))}`:'You’re no longer splitting this',!on&&!moot(S.claims.find(c=>c.id===id))&&'Undo',!on&&!moot(S.claims.find(c=>c.id===id))&&(()=>run(()=>store.chipIn(S.claims.find(c=>c.id===id)||g,true),'You’re in on this gift')))},
     got(){run(()=>store.save('items',id,{listId:g.listId,got:clock()}),'Moved to “Already have”','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list'))},ungot(){run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list')},
     again(){run(()=>store.save('items',null,{listId:g.listId,title:g.title,url:g.url||'',price:g.price||'',note:g.note||'',eventId:'',want:false}),'Added to the list again')},
     nobackup(){hush('backup',90);render()},
     wrap(){wrapDialog()},later(){const k=id+b.dataset.d,n='again:'+S.me+k,twice=mem.get(n);if(!store.demo)mem.set(n,1);hush(k,twice?60:3);render()},
     none(){dlg.close();for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast('They’ll stay on the list')},
     about(){aboutDialog(listOf(id))},useemail(){emailDialog()},
+    theme(){const t=b.dataset.t;setTheme(t);mem.set('theme',t);dlg.querySelectorAll('[data-act=theme]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
     myname(){nameDialog()},removeme(){removeMe()},comeback(){run(()=>store.restoreList(S.me),'Welcome back')},
     async addgoogle(){try{await store.addGoogle();toast('Google added');accountDialog()}catch(x){if(!quiet.includes(x.code))dlg.querySelector('.err').textContent=say(x)}},
     async paste(){const er=dlg.querySelector('.err');er.textContent='';try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;dlg.takeLink(t)}catch{dlg.querySelector('[name=url]').focus();er.textContent='Press and hold the link box, then tap Paste.'}},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
     keep(){run(()=>store.keep(S.claims.find(x=>x.id===id)),'Still yours')},
     // Whoever claimed it clears the note everywhere. Someone sharing the gift clears it on their own device.
+    keepit(){const c=S.claims.find(x=>x.id===id),k=S.me+id,t=clock();if(c.by===S.me)run(()=>store.setSaw(c,t),'Still on your Buying list');else{ui.read.set(k,t);if(!store.demo)mem.set('read:'+k,t);render();toast('Still on your Buying list')}},
+    dropit(){const c=S.claims.find(x=>x.id===id);if(c.by===S.me)return ACT_.unclaim();run(()=>store.chipIn(c,false),'You’ve left this gift')},
     clear(){const c=S.claims.find(x=>x.id===id),was=c.saw??c.at??0,k=S.me+id,mark=v=>{ui.read.set(k,v);if(!store.demo)mem.set('read:'+k,v);render()},old=ui.read.get(k)||+mem.get('read:'+k)||0;
       if(c.by===S.me)run(()=>store.setSaw(c,clock()),'Note cleared','Undo',()=>run(()=>store.setSaw(c,was),'Note is back'));else{mark(clock());toast('Note cleared','Undo',()=>mark(old))}},
     // Removing is easy to take back, so it doesn't ask first.
-    del(){if(dlg.open)dlg.close();if(c==='items')return run(()=>store.save('items',id,{listId:g.listId,gone:clock()}),'Gift removed','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,gone:0}),'Back on the list'));
+    del(){if(dlg.open)dlg.close();if(c==='items'&&S.claims.some(x=>x.id===id&&inOn(x))){const k=S.me+id,t=clock()+1e4;ui.read.set(k,t);if(!store.demo)mem.set('read:'+k,t)}if(c==='items')return run(()=>store.save('items',id,{listId:g.listId,gone:clock()}),'Gift removed','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,gone:0}),'Back on the list'));
       const k=S.claims.find(x=>x.id===id),mine=k?.by===S.me&&!k.with?.length?k:null;
       run(async()=>{if(mine)await store.unclaim(id);await store.remove(c,id)},'Secret idea removed','Undo',()=>run(async()=>{await store.bring(c,g);if(mine)await store.claim(mine,mine.status,mine.eventId||'',mine)},'Back on the list'))},
     addlist(){listDialog()},
@@ -861,7 +967,7 @@ menu(){accountDialog()},
     method(){ui.typed=$('[name=id]')?.value||ui.typed;ui.method=b.dataset.m;ui.err='';again()},new(){ui.typed=$('[name=id]')?.value||ui.typed;ui.isNew=!ui.isNew;ui.err='';again()},
     async google(){try{await store.google();mem.set('giftMethod','google')}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
     async reset(){const f=$('[name=id]');if(!f.reportValidity())return;try{await store.reset(f.value.trim());$('.err').textContent='If that email has a sign-in, a reset link is on its way.'}catch(x){$('.err').textContent=say(x)}}
-  })[act]?.()});
+  });ACT_[act]?.()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f)),btn=f.querySelector('.main'),err=f.querySelector('.err');
   err.textContent='';btn.disabled=true;
   try{if(k==='dlg'){if(await onOk(d,new FormData(f))!==true)dlg.close()}
