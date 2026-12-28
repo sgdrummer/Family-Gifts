@@ -117,9 +117,10 @@ dialog{border:0;border-radius:26px;padding:24px;width:min(460px,calc(100vw - 20p
 .quit{display:block;margin-top:18px;color:var(--bad)!important;padding-left:0!important}
 .ch{--c:#262B3B;--x:#fff}.chips input:disabled+span{opacity:.75}
 .own{display:block;font:600 .92rem/1.25 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin-top:5px}
-.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot{position:absolute;inset:0;overflow:hidden}.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@supports (width:1cqmax){.shot{container-type:size}.shot .pic{inset:auto;left:50%;top:50%;width:100cqmax;height:100cqmax;margin:-50cqmax 0 0 -50cqmax}}
 .s-photo{--x:#fff;--c:#1A1D28}.s-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,10,18,.12) 25%,rgba(8,10,18,.8));pointer-events:none}
-.tile.s-photo .tx{justify-content:flex-end;z-index:1}.hero.s-photo>*:not(.pic){z-index:1}.hero.s-photo>.pic{position:absolute}.hero.s-photo::after{background:rgba(8,10,18,.55);z-index:0}
+.tile.s-photo .tx{justify-content:flex-end;z-index:1}.hero.s-photo>*:not(.shot){z-index:1}.hero.s-photo>.shot{position:absolute;z-index:0}.hero.s-photo::after{background:rgba(8,10,18,.55);z-index:0}
 .hero.s-photo button{background:#fff;color:#151823}
 .s-gift{--r:#F6C945;background:radial-gradient(var(--t) 3px,transparent 3.5px) 0 0/22px 22px,radial-gradient(var(--t) 3px,transparent 3.5px) 11px 11px/22px 22px var(--c)}
 .s-gift.c1{--r:#FFF3E2}.s-gift.c2{--r:#D8304A}.s-gift.c4{--r:#D8304A}.s-gift.c5{--r:#fff}.s-gift.c6{--r:#E8475B}.s-gift.c3{--r:#F79AB8}
@@ -192,6 +193,19 @@ button,.tile,.gift{-webkit-touch-callout:none;touch-action:manipulation}
 .dueh{font-size:1.15rem;margin:20px 0 0 4px}.dues{list-style:none;margin:10px 0 0;padding:0 16px;background:var(--card);border-radius:18px}.dues li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:4px 0;font-weight:600}.dues li+li{border-top:1px solid var(--line)}.dues .soft{font-weight:500}.dues button{min-height:44px;border:0;background:none;color:var(--acc);font-weight:600;padding:0 0 0 12px}.evfold{margin-top:16px}.evfold .glist{margin-top:0}.latewarn{margin-top:14px;padding:13px 16px 13px 36px;position:relative;border-radius:16px;background:var(--card);font-weight:500;line-height:1.4}.latewarn::before{content:"";position:absolute;left:16px;top:21px;width:9px;height:9px;border-radius:50%;background:#F06A47}
 .asks p{font-weight:600;margin-top:10px}.asks .yn{margin-bottom:2px}
 .seg.look3{margin:10px 0 20px;background:var(--card)}.seg.look3 button{min-height:44px}
+.acts .as{display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 16px;font-weight:600}.acts .as .val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swap{margin:14px 0 0;text-align:center;color:var(--soft)}.swap .link{color:var(--acc);padding:10px 6px}.goog{margin-top:22px!important;min-height:52px}
+.acts .val{margin-left:auto;color:var(--soft);font-weight:500;text-align:right}.acts .val+.ic{margin:0 -4px 0 0;width:18px;height:18px;color:var(--soft)}.acts button>.ic:last-child{margin:0 -4px 0 0;width:18px;height:18px;color:var(--soft)}.acts .val.add1{color:var(--acc);font-weight:600}.acts .val.on{display:inline-flex;align-items:center;gap:6px}.val.on .ic{width:18px;height:18px;margin:0}
+.or{display:flex;align-items:center;gap:14px;margin:18px 0 4px;color:var(--soft);font-size:.95rem}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ways>div{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 16px;font-weight:600}.ways small{display:block;margin-top:2px;color:var(--soft);font-size:.875rem;font-weight:400}.note{margin:12px 6px 0}
+.prof{text-align:center;padding-top:6px}.prof h2{margin-top:12px}.prof p{margin-top:4px}.prof+p{text-align:center;text-wrap:balance}.round{place-content:center}.round .ic{margin:0}
+.face{position:relative;display:inline-block;width:112px;height:112px;min-height:0;padding:0;border:0;border-radius:50%;background:none}.face .av{width:112px;height:112px;font-size:3rem;box-shadow:none}
+.face .pen{position:absolute;right:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--onfill);border:3px solid var(--sheet)}.face .pen .ic{width:17px;height:17px}
+.face .av img{transition:opacity .2s}.saving{pointer-events:none}.saving .av,.hero.saving .shot{opacity:.5}
+#picker{padding:0 10px;background:none;overflow:visible;width:min(400px,100vw)}#picker .acts{background:var(--card);margin:0 0 8px}#picker .ic{width:22px;height:22px;flex:none}
+#picker .act{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;margin:0;font-weight:600;color:var(--ink);cursor:pointer}#picker .act:active{background:var(--press)}#picker .act input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#picker{outline:0}#picker .act:has(:focus-visible){outline:3px solid var(--acc);outline-offset:-3px;border-radius:20px}
+#picker .acts button{min-height:56px}#picker .stop{justify-content:center}
+@media (max-width:599px){#picker{width:100%;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
+.tools{display:flex;gap:10px;margin:14px 0 12px}.tools button{flex:1;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:10px 14px}.tools .main{flex:1.5}.tools .ic{width:20px;height:20px}.tools+.items{margin-top:0}
 .rankbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:2px 6px 2px}.rankbar+.items{margin-top:0}#app{padding-bottom:calc(200px + env(safe-area-inset-bottom))}.rankbar .link{color:var(--acc);padding:8px 0 8px 12px}.rank{align-self:center;justify-self:center;font:700 1.25rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}.order{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;background:var(--card);border-radius:18px}.order li{counter-increment:n;position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:58px;padding:0 4px 0 14px;font-weight:600;border-radius:14px}.order li::before{content:counter(n);font:700 1.25rem/1 "Bricolage Grotesque",system-ui,sans-serif}.order li+li{box-shadow:inset 0 1px var(--line)}.order li.up{z-index:2;background:var(--card);box-shadow:0 6px 22px rgba(0,0,0,.24)}.order button{width:52px;height:52px;padding:0;border:0;background:none;color:var(--soft);display:grid;place-items:center;touch-action:none;cursor:grab}.order button:active{transform:none}.order button i{display:block;width:20px;height:13px;border:solid currentColor;border-width:2px 0;position:relative}.order button i::after{content:"";position:absolute;left:0;right:0;top:3.5px;height:2px;background:currentColor}
 .chgrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.chgrow .chg{margin:0}.chgrow .link{min-height:44px;color:var(--acc);padding:8px 0 8px 12px}
 .gift .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;color:var(--soft);margin-top:2px}
@@ -290,6 +304,19 @@ dialog form>.row:last-child>button:not(.main),.dfoot>button:not(.main){backgroun
 .glist{list-style:none;margin:16px 0 0;padding:2px 16px;background:var(--card);border-radius:20px}.glist li{padding:12px 0}.glist li+li{border-top:1px solid var(--line)}.glist .who{margin-top:5px;color:var(--soft)}
 .ticks{background:var(--card);border-radius:20px;margin-top:8px;padding:0 14px}.ticks .check{margin:0;min-height:54px;font-weight:600}.ticks .check+.check{border-top:1px solid var(--line)}
 dialog .more summary{color:var(--ink)}
+#crop{inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#000;color:#fff;transform:none;transition:none;overflow:hidden;overflow:clip}
+#crop[open]{display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;align-items:center}
+#crop h2{font-size:1.2rem;padding:calc(20px + env(safe-area-inset-top)) 20px 12px}
+#crop .frame{position:relative;width:min(100vw,calc(100dvh - 210px),560px);aspect-ratio:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0}
+#crop .frame:active{cursor:grabbing}#crop .frame img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
+#crop .frame::after{content:"";position:absolute;inset:0;border-radius:300px;box-shadow:0 0 0 999px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.9);pointer-events:none}
+#crop .frame[data-shape=square]::after{border-radius:12%}#crop .frame[data-shape=wide]::after{inset:22% 0;border-radius:28px}
+@media (prefers-reduced-motion:no-preference){#crop .frame::after{transition:inset .28s cubic-bezier(.25,1,.4,1),border-radius .28s cubic-bezier(.25,1,.4,1)}}
+#crop .shapes{display:flex;gap:6px;padding:5px;margin:14px 0 6px;border-radius:999px;background:rgba(255,255,255,.12)}
+#crop .shapes button{width:60px;min-height:46px;padding:0;border:0;background:none;display:grid;place-items:center;color:rgba(255,255,255,.65)}#crop .shapes button[aria-pressed=true]{background:rgba(255,255,255,.22);color:#fff}
+#crop .shapes i{display:block;width:20px;height:20px;border:2px solid currentColor;border-radius:50%}#crop .shapes [data-shape=square] i{border-radius:5px}#crop .shapes [data-shape=wide] i{width:28px;height:16px;border-radius:5px}
+#crop .cbar{width:min(100%,560px);display:flex;justify-content:space-between;padding:12px 16px calc(20px + env(safe-area-inset-bottom))}
+#crop .cbar button{min-height:52px;padding:0 20px;border:0;background:none;color:#fff;font-size:1.1rem}#crop .cbar .ok{background:#fff;color:#12141C;font-weight:700}
 .sw{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:0;max-width:350px}.sw label{width:100%;max-width:44px}.sw span{margin:4px auto}
 .err{margin-bottom:0}
 /* page motion: a tile opens into its list. Ignored by browsers without view transitions */
@@ -310,26 +337,28 @@ html[data-vt=card] .hero{view-transition-name:card}
 <main class="wrap" id="app"><p class="soft">Loading your lists…</p></main>
 <div id="nav"></div>
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<dialog id="picker" aria-label="Photo" tabindex="-1" autofocus></dialog>
+<dialog id="crop" aria-labelledby="cropTitle"><h2 id="cropTitle">Move and scale</h2><div class="frame" tabindex="0" role="group" aria-label="Photo. Arrow keys move it, plus and minus zoom."><img alt="" draggable="false"></div><div class="shapes" role="group" aria-label="See it as"><button type="button" data-shape="circle" aria-pressed="false" aria-label="Circle"><i></i></button><button type="button" data-shape="square" aria-pressed="false" aria-label="Square"><i></i></button><button type="button" data-shape="wide" aria-pressed="false" aria-label="Banner"><i></i></button></div><div class="cbar"><button type="button" class="no">Cancel</button><button type="button" class="ok">Choose</button></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugify=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-const passEmail=n=>[...new TextEncoder().encode(slugify(n))].map(b=>(b>=97&&b<=122)||(b>=48&&b<=57)?String.fromCharCode(b):'x'+b.toString(16)).join('')+'@giftlist.example.com';
+
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const safeUrl=u=>{u=(u||'').trim();if(!u||/\s/.test(u))return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&/^[^.%]+(\.[^.%]+)+$/.test(x.hostname)?x.href:''}catch{return''}};
 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ICON={"adoption": "<path d=\"M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "horse": "<path d=\"M7 10l-.85 8.507a1.357 1.357 0 0 0 1.35 1.493h.146a2 2 0 0 0 1.857 -1.257l.994 -2.486a2 2 0 0 1 1.857 -1.257h1.292a2 2 0 0 1 1.857 1.257l.994 2.486a2 2 0 0 0 1.857 1.257h.146a1.37 1.37 0 0 0 1.364 -1.494l-.864 -9.506h-8c0 -3 -3 -5 -6 -5l-3 6l2 2l3 -2\" /> <path d=\"M22 14v-2a3 3 0 0 0 -3 -3\" />", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\" /> <path d=\"M16 14v.5\" /> <path d=\"M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309\" /> <path d=\"M8 14v.5\" /> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\" />", "cat": "<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17z\" />", "rabbit": "<path d=\"M13 16a3 3 0 0 1 2.24 5\" /> <path d=\"M18 12h.01\" /> <path d=\"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3\" /> <path d=\"M20 8.54V4a2 2 0 1 0-4 0v3\" /> <path d=\"M7.612 12.524a3 3 0 1 0-1.6 4.3\" />", "bird": "<path d=\"M16 7h.01\" /> <path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\" /> <path d=\"m20 7 2 .5-2 .5\" /> <path d=\"M10 18v3\" /> <path d=\"M14 17.75V21\" /> <path d=\"M7 18a6 6 0 0 0 3.84-10.61\" />", "fish": "<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\" /> <path d=\"M18 12v.5\" /> <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /> <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /> <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /> <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />", "other": "<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z\" />", "birthday": "<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\" /> <path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\" /> <path d=\"M2 21h20\" /> <path d=\"M7 8v3\" /> <path d=\"M12 8v3\" /> <path d=\"M17 8v3\" /> <path d=\"M7 4h.01\" /> <path d=\"M12 4h.01\" /> <path d=\"M17 4h.01\" />", "holiday": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z\" /> <path d=\"M12 22v-3\" />", "anniversary": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "graduation": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "event": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "lists": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "buy": "<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "back": "<path d=\"m15 18-6-6 6-6\" />", "user": "<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\" /> <circle cx=\"12\" cy=\"11\" r=\"4\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "eye": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />"};
-Object.assign(ICON,{next:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'});
+Object.assign(ICON,{pencil:'<path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62L7 20.66a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.900-3-5.500S12.500 5 12 2.500C11.500 5 10 7.400 8 9.500S5 13 5 15a7 7 0 0 0 7 7z"/>',next:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'});
 const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const KINDS={person:'A person',dog:'Dog',cat:'Cat',horse:'Horse',rabbit:'Rabbit',bird:'Bird',fish:'Fish',other:'Another pet'};
 const TYPES={birthday:'Birthday',adoption:'Adoption date',holiday:'Holiday',anniversary:'Anniversary',graduation:'Graduation',event:'Something else'};
 // phase: loading | out | join | in
 const S={phase:'loading',me:null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],due:[],about:[],goneItems:[],goneLists:[],lapsed:[],goneMe:null};
 let skew=0;const clock=()=>Date.now()+skew;
-const ui={tab:'home',open:null,later:new Set(),typed:'',askName:false,seen:0,method:mem.get('giftMethod')||'code',isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map(),unsent:0};
+const ui={tab:'home',open:null,later:new Set(),typed:'',seen:0,isNew:false,joinName:'',err:'',busy:false,folds:new Set(),y:0,drafts:new Map(),knows:false,read:new Map(),unsent:0};
 
 /* ---------- Demo store: made-up people, nothing saved ---------- */
 function demoStore(){
@@ -368,7 +397,7 @@ function demoStore(){
     async handOff(c){const x=db.claims.find(y=>y.id===c.id);[x.by,...x.with]=c.with;push()},
     async saveDue(eventId,d){const i=db.due.findIndex(x=>x.by===me&&x.eventId===eventId);if(i>=0)db.due.splice(i,1);if(d.date)db.due.push({by:me,eventId,...d});push()},
     async saveAbout(id,d){const i=db.about.findIndex(x=>x.id===id);if(i>=0)db.about.splice(i,1);db.about.push({id,...d});push()},
-    async rename(name){L.find(x=>x.id===me).name=name;push()},methods(){return {as:me,code:true,google:false,email:false}},async addGoogle(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},async useEmail(){throw{msg:'The preview has no real sign-ins. This works on the live site.'}},
+    async rename(name){L.find(x=>x.id===me).name=name;push()},signedInAs(){return {email:me+'@example.com',password:me==='alex'}},
     async saveEvent(c,id,d){if(id)Object.assign(db[c].find(x=>x.id===id),d);else db[c].push({id:'n'+k++,by:me,createdAt:Date.now(),...d});push()},
     async saveLook(id,d){const i=db.looks.findIndex(x=>x.id===id);if(i>=0)db.looks.splice(i,1);db.looks.push({id,...d});push()},
     async editList(id,d){Object.assign(L.find(x=>x.id===id),d);push()},
@@ -436,13 +465,12 @@ async function fireStore(cfg){
     catch(e){console.warn(e);if(!still())return;S.phase='offline';again_=setTimeout(()=>look_(u),4000)}
     render()};
   addEventListener('online',()=>{if(S.phase==='offline'&&auth.currentUser)look_(auth.currentUser)});
-  const enc=(method,id)=>method==='code'?passEmail(id):id.trim();
   return {
     start(){U.onAuthStateChanged(auth,async u=>{stopAll();Object.assign(S,{me:u?.uid||null,lists:[],items:[],secrets:[],claims:[],events:[],surprises:[],looks:[],houses:[],due:[],about:[]});
       if(!u){S.phase='out';return render()}
       look_(u)})},
-    signIn:(m,id,pw)=>U.signInWithEmailAndPassword(auth,enc(m,id),pw),
-    signUp:(m,id,pw)=>U.createUserWithEmailAndPassword(auth,enc(m,id),pw),
+    signIn:(id,pw)=>U.signInWithEmailAndPassword(auth,id.trim(),pw),
+    signUp:(id,pw)=>U.createUserWithEmailAndPassword(auth,id.trim(),pw),
     google:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),
     reset:e=>U.sendPasswordResetEmail(auth,e),
     signOut:()=>U.signOut(auth),
@@ -468,13 +496,11 @@ async function fireStore(cfg){
     handOff:c=>updateDoc(ref('claims',c.listId,c.id),{by:c.with[0],with:c.with.slice(1)}),
     saveDue:(eventId,d)=>d.date?setDoc(doc(db,'deadlines',S.me+'_'+eventId),{by:S.me,eventId,...d}):deleteDoc(doc(db,'deadlines',S.me+'_'+eventId)),
     saveAbout:(id,d)=>setDoc(doc(db,'about',id),d),
-    methods(){const u=auth.currentUser,has=p=>u.providerData.some(x=>x.providerId===p),code=/@giftlist\.example\.com$/.test(u.email||'');return {as:code?(n=>/x[0-9a-f]{2}/.test(n)?'':n)(u.email.split('@')[0]):'',code:code&&has('password'),google:has('google.com'),email:!code&&has('password')}},
-    addGoogle:()=>U.linkWithPopup(auth.currentUser,new U.GoogleAuthProvider()),
+    signedInAs(){const u=auth.currentUser;return {email:u.email||'',password:u.providerData.some(x=>x.providerId==='password')}},
     async rename(name,slug){const at=doc(db,'names',slug),me=doc(db,'lists',S.me);
       if(!navigator.onLine)throw{msg:'You need a signal to change your name. Try again when you’re online.'};
       const d=await getDoc(at);if(d.exists()&&d.data().uid!==S.me)throw{code:'name-taken'};
       const b=writeBatch(db);if(!d.exists())b.set(at,{uid:S.me});b.update(me,{name,slug});await b.commit()},
-    useEmail:e=>U.verifyBeforeUpdateEmail(auth.currentUser,e),
     saveLook:(id,d)=>setDoc(doc(db,'looks',id),d),
     editList:(id,d)=>updateDoc(doc(db,'lists',id),d),
     unclaim:id=>deleteDoc(ref('claims',whose('claims',id),id)),
@@ -513,11 +539,14 @@ const autoHue=id=>([...S.lists].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).f
 const byDate=a=>[...a].sort((x,y)=>(x.createdAt||0)-(y.createdAt||0));
 const kindOf=l=>KINDS[l.kind]?l.kind:'person';
 const safePhoto=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p||'')?p:'';
+// A photo's crop is kept as "left top zoom", with zoom in tenths, so "50 30 18" is 1.8 times.
+const zoomOf=p=>Math.min(30,Math.max(10,+String(p||'').split(' ')[2]||10));
+const cropCss=p=>{const at=safePos(p),z=zoomOf(p)/10;return `object-position:${at}${z>1?`;transform:scale(${z});transform-origin:${at}`:''}`};
 const safePos=p=>{const [x,y]=String(p||'').split(' ').map(n=>Math.min(100,Math.max(0,+n||0)));return p?`${x}% ${y??50}%`:'50% 50%'};
 const styleOf=k=>k.style==='photo'&&safePhoto(k.photo)?'photo':k.style==='gift'?'gift':'color';
 const BOW='<svg class="bow" viewBox="0 0 90 52" aria-hidden="true"><path d="M43 27C33 6 10 0 6 11c-4 12 19 21 37 16zM47 27C57 6 80 0 84 11c4 12-19 21-37 16z"/><path d="M41 28 25 49l10-1 5 4 7-22 7 22 4-4 11 1L49 28z"/><rect x="37" y="19" width="16" height="16" rx="6"/></svg>';
 // The background of a square: a photo, gift wrap, or a color with an initial or pet icon.
-const art=(l,k=lookOf(l.id))=>({photo:()=>`<img class="pic" alt="" draggable="false" src="${safePhoto(k.photo)}" style="object-position:${safePos(k.pos)}">`,gift:()=>`<span class="rib v"></span><span class="rib h"></span>${BOW}`,color:()=>mark(l)})[styleOf(k)]();
+const art=(l,k=lookOf(l.id))=>({photo:()=>`<span class="shot"><img class="pic" alt="" draggable="false" src="${safePhoto(k.photo)}" style="${cropCss(k.pos)}"></span>`,gift:()=>`<span class="rib v"></span><span class="rib h"></span>${BOW}`,color:()=>mark(l)})[styleOf(k)]();
 const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const ownersOf=l=>{if(l.house||kindOf(l)==='person')return '';const o=(l.owners||[]).map(listOf).filter(Boolean);if(!o.length)return '';const pet=kindOf(l)!=='person',noun=l.kind==='other'?'pet':l.kind;
   if(o.length===1&&o[0].id===S.me)return pet?`Your ${noun}`:'Looked after by you';const n=names(o.map(x=>x.id===S.me?'you':x.name));
@@ -559,7 +588,7 @@ const look={m:null,get all(){if(!this.m||this.who!==S.me){this.who=S.me;try{this
 const isNew=(g,since)=>g.addedBy!==S.me&&!g.got&&(g.createdAt||0)>since;
 const forEvent=id=>{const e=eventOf(id);return e?` for ${esc(evn(e))}`:''};
 
-const faceOf=id=>{const l=listOf(id),o=lookOf(id);return l?`<span class="av ${hue(id)}" aria-hidden="true">${styleOf(o)==='photo'?`<img alt="" src="${safePhoto(o.photo)}" style="object-position:${safePos(o.pos)}">`:esc([...l.name][0]?.toUpperCase())}</span>`:''};
+const faceOf=id=>{const l=listOf(id),o=lookOf(id);return l?`<span class="av ${hue(id)}" aria-hidden="true">${styleOf(o)==='photo'?`<img alt="" src="${safePhoto(o.photo)}" style="${cropCss(o.pos)}">`:esc([...l.name][0]?.toUpperCase())}</span>`:''};
 const go_=icon('next','go');
 const canEditList=l=>l.house?isMine(l)&&l.members.includes(S.me):isMine(l)||!!l.managed;
 // Purchases on your own or your household's lists are never looked up, so nothing drawn from this can hint at them.
@@ -624,7 +653,7 @@ const tickable=()=>{const h=houseOf(S.me),L=[listOf(S.me),h&&listOf(h.id),...sor
 const wrapEvent=()=>{const T=tickable(),ids=new Set(T.map(x=>x.l.id));return [XMAS,...S.events].filter(e=>!e.listId||ids.has(e.listId)).map(e=>({e,d:lastPast(e)})).filter(({e,d})=>{const n=(today()-d)/864e5;return n>0&&n<=21&&T.some(x=>(!e.listId||x.l.id===e.listId)&&x.its.some(i=>(i.createdAt||0)<d.getTime()+864e5))}).sort((a,b)=>b.d-a.d).find(({e,d})=>!ui.later.has(e.id+iso(d))&&!(+mem.get('later:'+S.me+e.id+iso(d))>clock()))};
 const hush=(k,days)=>{ui.later.add(k);if(!store.demo)mem.set('later:'+S.me+k,clock()+days*864e5)};
 function wrapBanner(){const w=wrapEvent();return w?`<section class="wrapup slot"><div><h2>${esc(evn(w.e,1))} is over</h2><p>Tick off what you got so your list starts fresh.</p></div><div class="row"><button class="main" data-act="wrap" data-id="${w.e.id}">Tick off gifts</button><button class="link" data-act="later" data-id="${w.e.id}" data-d="${iso(w.d)}">Not now</button></div></section>`:''}
-function backupBanner(){if(store.demo||ui.later.has('backup')||+mem.get('later:'+S.me+'backup')>clock())return '';const m=store.methods();return m.code&&!m.google?`<section class="wrapup slot"><h2>Add a backup sign-in</h2><p>If you forget your passcode, there’s no other way back into your list.</p><div class="row"><button class="main" data-act="menu">Add a backup</button><button class="link" data-act="nobackup">Not now</button></div></section>`:''}
+
 function wrapDialog(){const T=tickable(),mineT=T.filter(x=>x.l.id===S.me),restT=T.filter(x=>x.l.id!==S.me),tickBox=({l,its})=>`<fieldset><legend>${esc(l.id===S.me?'Your list':l.house?`${l.name} household gifts`:l.name)}</legend><div class="ticks">${its.map(i=>`<label class="check"><input type="checkbox" name="g" value="${i.id}">${esc(i.title)}</label>`).join('')}</div></fieldset>`;
   ask(`<form data-form="dlg"><h2 id="dlgTitle">What did you get?</h2><p class="soft" style="margin-top:6px">Tick what you have now. Anything you leave stays on the list.</p><button type="button" class="none1" data-act="none">I didn’t get any of these</button>${mineT.length?mineT.map(tickBox).join(''):'<p style="margin-top:16px">There’s nothing left to tick off on your own list.</p>'}${restT.length?`<details class="more" ${mineT.length?'':'open'}><summary>Also tick off for your household${restT.some(x=>x.l.managed)?', kids or pets':''}</summary><p class="soft small">These are shared lists, so anyone in the household can do it. Other people tick off their own.</p>${restT.map(tickBox).join('')}</details>`:''}${btns('Tick these off')}</form>`,
   async(f,all)=>{const ids=all.getAll('g');if(!ids.length)throw{msg:'Tick what you got, or tap “I didn’t get any of these.”'};for(const id of ids){const g=itemOf(id);if(g)await store.save('items',id,{listId:g.listId,got:clock()})}for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast(ids.length===1?'Moved to “Already have”':`${ids.length} gifts moved to “Already have”`)})}
@@ -639,7 +668,7 @@ function pulledBanner(){const c=S.claims.find(pulled);if(!c)return '';const l=li
   return `<section class="wrapup slot"><h2>${l&&!l.managed&&!l.house?`${n} took “${t}” off the list`:`“${t}” was taken off ${n}’s list`}</h2><p>You planned to get it${forEvent(c.eventId)}.</p><div class="row">${dropKeep(c).replace('$1','main').replace('$2','link')}</div></section>`}
 function stillBanner(){const a=S.claims.filter(stale),k='still'+(a.length?iso(new Date(Math.min(...a.map(dueOf)))):'');if(!a.length||ui.later.has(k)||+mem.get('later:'+S.me+k)>clock())return '';
   return `<section class="wrapup slot"><h2>Still getting ${a.length===1?'this':'these'}?</h2><p>${a.length===1?`You planned to get ${esc(itemOf(a[0].id)?.title||a[0].title)}${forEvent(a[0].eventId)}, but it isn’t marked bought.`:`You planned to get ${a.length} gifts that aren’t marked bought.`}</p><div class="row"><button class="main" data-act="tab" data-t="shop">Take a look</button><button class="link" data-act="later" data-id="still" data-d="${k.slice(5)}">Not now</button></div></section>`}
-function slotView(){const w=pulledBanner()||askBanner()||wrapBanner()||dueBanner()||stillBanner()||backupBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
+function slotView(){const w=pulledBanner()||askBanner()||wrapBanner()||dueBanner()||stillBanner();if(w)return w;const e=allEvents().find(e=>daysTo(e)>=0);return e&&daysTo(e)<=60?`<section class="evs slot" aria-label="Next event">${eventRow(e)}</section>`:''}
 function homeView(){const claimFor=claimOn,openOn=id=>S.items.filter(i=>i.listId===id&&!i.got&&!(claimFor(i)&&given(claimFor(i),i)));
   const tile=(l,wide)=>{const me=l.id===S.me,its=openOn(l.id),n=its.length,cov=me?0:its.filter(claimFor).length,open=n-cov,fresh=!me&&its.some(i=>!claimFor(i)&&isNew(i,look.at(l.id)));
   const t=!n?`<span class="lb">${me?'Tap to add your first gift':'Nothing listed yet'}</span>`:me?`<span class="num">${n}</span><span class="lb">${n===1?'gift':'gifts'} listed</span>`:open?`<span class="num">${open}</span><span class="lb">to get</span>`:`${icon('check')}<span class="lb">All covered</span>`;
@@ -673,10 +702,10 @@ function listView(l){const me=isMine(l),left=l.house&&me&&!l.members.includes(S.
   const rows=a=>`<ul class="items">${a.join('')}</ul>`;
   const past=[old.length+got.length+was.length?fold('done'+l.id,me?'Already have':'Already given',old.length+got.length+was.length,rows([...[...old,...was].map(g=>giftRow(g,{sub:''})),...got.map(g=>{const k=cl(g.id),ask_=k&&moot(k)&&inOn(k);return giftRow(g,{plain:!ask_,side:edit||ask_||k?.by===S.me?go_:'',sub:`<div class="meta">${monthYear(g.got)}${k?.status==='purchased'?`, from ${esc(whoOn(k).replace(/^You/,'you'))}`:''}</div>`})})])):'',
     bin.length?fold('bin'+l.id,'Recently removed',bin.length,rows(bin.map(g=>`<li class="gift"><div><strong>${esc(g.title)}</strong><div class="meta">Kept for 30 days</div></div><button class="do" data-act="putback" data-id="${g.id}">Put it back</button></li>`))):''].join('');
-  return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button>${edit?`<span class="row">${l.house?'':`<button class="quiet" data-act="look" data-id="${l.id}">Change look</button>`}<button data-act="add" data-c="items">Add a gift</button></span>`:''}</div>
+  return `<div class="hero ${l.house?'ch':`${hue(l.id)} s-${styleOf(lookOf(l.id))}`}">${l.house?'':art(l)}<div class="row"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button>${edit?`<span class="row">${l.house||l.id===S.me?'':`<button class="round" data-act="look" data-id="${l.id}" aria-label="Edit ${esc(l.name)}’s photo">${icon('pencil')}</button>`}</span>`:''}</div>
   <div><h1>${esc(l.id===S.me?'Your list':l.name)}</h1>${ownersOf(l)?`<p><strong>${esc(ownersOf(l))}</strong></p>`:!l.house&&kindOf(l)!=='person'&&houseOf(l.id)?`<p><strong>Belongs to ${esc(houseOf(l.id).name)}</strong></p>`:''}<p>${l.house?(left?'You used to be in this household, so what’s been bought for it stays hidden from you.':me?'Gifts for the whole household. No one in it can see what’s been bought.':'Gifts for the whole household. They can’t see who’s buying what.'):me?'Others can mark these as bought. You won’t see it when they do.':ui.knows&&nextDay(l)?nextDay(l):l.managed?'Anyone can add to this list and see what’s been bought.':`${esc(l.name)} can’t see who’s buying what.`}</p></div></div>
   ${aboutView(l,l.id===S.me||l.managed)}
-  ${its.length>1&&(edit||ranked)?`<div class="rankbar"><span class="soft">${ranked?'Most wanted first':''}</span>${edit?`<button class="link" data-act="rank" data-id="${l.id}">${ranked?'Change order':'Rank gifts'}</button>`:''}</div>`:''}${its.length?rows(its.map(g=>giftRow(g,{lead:ranked?`<span class="rank" aria-label="Number ${rankOf(g)}">${rankOf(g)}</span>`:'',fresh:!me&&!cl(g.id)&&isNew(g,ui.seen)}))):every.length?`<div class="empty">${edit?'Nothing on this list right now. Add something whenever you think of it.':'Nothing new on this list right now.'}</div>`:`<div class="empty">${edit?`<h2>Start ${l.id===S.me?'your':'the'} list</h2><p>A link, size or color makes a gift easier to get right.</p><button class="main" data-act="add" data-c="items">Add the first gift</button>`:`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
+  ${edit&&every.length?`<div class="tools"><button class="main" data-act="add" data-c="items">${icon('plus')} Add a gift</button>${its.length>1?`<button data-act="rank" data-id="${l.id}">${ranked?'Change order':'Rank gifts'}</button>`:''}</div>`:!edit&&ranked&&its.length>1?'<div class="rankbar"><span class="soft">Most wanted first</span></div>':''}${its.length?rows(its.map(g=>giftRow(g,{lead:ranked?`<span class="rank" aria-label="Number ${rankOf(g)}">${rankOf(g)}</span>`:'',fresh:!me&&!cl(g.id)&&isNew(g,ui.seen)}))):every.length?`<div class="empty">${edit?'Nothing on this list right now. Add something whenever you think of it.':'Nothing new on this list right now.'}</div>`:`<div class="empty">${edit?`<h2>Start ${l.id===S.me?'your':'the'} list</h2><p>A link, size or color makes a gift easier to get right.</p><button class="main" data-act="add" data-c="items">Add the first gift</button>`:`${esc(l.name)} hasn’t added anything yet. ${me?'':'You can still add a secret idea below.'}`}</div>`}
   ${gone.length?`<section><h2>Taken off the list</h2><p class="soft small" style="margin-top:6px">Someone claimed these before they were removed.</p>${rows(gone.map(c=>giftRow(c,{sub:''})))}</section>`:''}
   ${me||l.managed||l.closed?'':`<section><div class="sechead"><h2>Secret ideas</h2><button class="add" data-act="add" data-c="secrets" aria-label="Add a secret idea">${icon('plus')} Add idea</button></div><p class="soft small" style="margin-top:4px">Things ${esc(l.name)} didn’t ask for. ${l.house?'Only people outside the household':`Everyone but ${esc(l.name)}`} can see these.</p>${sec.length?rows(sec.map(g=>giftRow(g))):''}</section>`}
   ${past?`<section class="fold" style="margin-top:30px">${past}</section>`:''}
@@ -727,17 +756,15 @@ function shopView(){const all=S.claims.filter(inOn),mine=all.filter(c=>!given(c)
   ${group('They already have these','',mine.filter(c=>moot(c)))}${group('Still getting these?','',late)}${[...allEvents(),{id:'',name:'Any time'}].map(e=>group(esc(evn(e,1)),e.date?when(daysTo(e)):'',now.filter(c=>(eventOf(c.eventId)?.id||'')===e.id))).join('')}
   ${old.length?`<section class="fold" style="margin-top:28px">${fold('shopgiven','Already given',old.length,`<ul class="items">${old.map(c=>giftRow(itemOf(c.id)||c,{plain:1,side:go_,sub:`<div class="meta">For ${esc(listOf(c.listId)?.name||'someone')}${whenFor(c)?`, ${whenFor(c)}`:''}</div>`})).join('')}</ul>`)}</section>`:''}`}
 
-function authView(){const m=ui.method,n=ui.isNew;
-  return `<div class="panel"><h1>Family Gift List</h1><p class="soft" style="margin-top:8px">${n?'Choose how you want to sign in from now on.':'Sign in the same way you did last time.'}</p>
-  <div class="seg" role="group" aria-label="Sign-in method">${[['code','Passcode'],['email','Email'],['google','Google']].map(([k,t])=>`<button data-act="method" data-m="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</div>
-  ${m==='google'?`<button class="main" data-act="google">Continue with Google</button><p class="err" role="alert">${esc(ui.err)}</p>`:
-  `<form data-form="auth">${m==='code'?`<label>Your first name<input name="id" autocomplete="username" required maxlength="40" value="${esc(ui.typed)}"></label>`:`<label>Email<input name="id" type="email" autocomplete="email" required value="${esc(ui.typed.includes('@')?ui.typed:'')}"></label>`}
-  <label>${m==='code'?'Passcode':'Password'}<input name="pw" type="password" minlength="6" required autocomplete="${n?'new-password':'current-password'}"></label>${n?`<p class="small soft" style="margin-top:6px">At least 6 ${m==='code'?'digits or letters. Don’t reuse a bank or phone PIN. Save it on your phone. You can add a backup from your profile after you join.':'characters.'}</p>`:''}
-  <p class="err" role="alert">${esc(ui.err)}</p><button class="main">${n?'Create my sign-in':'Sign in'}</button></form>
-  ${m==='email'&&!n?'<button class="link" data-act="reset">Forgot your password?</button>':m==='code'&&!n?'<p class="small soft" style="margin-top:12px">Forgot your passcode? Check your phone’s saved passwords. If you added Google as a backup, use that. Still stuck? Tap “First time here?” and join again with a slightly different name.</p>':''}
-  <button class="full" data-act="new">${n?'I already have a sign-in':'First time here? Start here'}</button>`}</div>`}
-function joinView(){const set=!ui.askName&&ui.joinName&&store.methods().code;return `<div class="panel"><h1>Join the family</h1><p class="soft" style="margin-top:8px">You only do this once.</p><form data-form="join">
-  ${set?`<p style="margin-top:14px">You’ll show up as <strong>${esc(ui.joinName)}</strong>.</p><input type="hidden" name="name" value="${esc(ui.joinName)}">`:`<label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(ui.joinName)}"></label>`}
+function authView(){const n=ui.isNew;
+  return `<div class="panel"><h1>Family Gift List</h1><button class="full goog" data-act="google">Continue with Google</button><div class="or"><span>or</span></div>
+  <form data-form="auth"><label>Email<input name="id" type="email" autocomplete="${n?'email':'username'}" required value="${esc(ui.typed)}"></label>
+  <label>${n?'Choose a password':'Password'}<input name="pw" type="password" minlength="6" required autocomplete="${n?'new-password':'current-password'}"></label>${n?'<p class="small soft" style="margin-top:6px">At least 6 characters.</p>':''}
+  <p class="err" role="alert">${esc(ui.err)}</p><button class="main">${n?'Create account':'Sign in'}</button></form>
+  ${n?'':'<button class="link" data-act="reset">Forgot your password?</button>'}
+  <p class="swap">${n?'Already have an account?':'First time here?'} <button class="link" data-act="new">${n?'Sign in':'Create an account'}</button></p></div>`}
+function joinView(){return `<div class="panel"><h1>Join the family</h1><p class="soft" style="margin-top:8px">You only do this once.</p><form data-form="join">
+  <label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(ui.joinName)}"></label>
   <label>Family code<input name="code" required autocomplete="off" autocapitalize="off"></label><p class="err" role="alert">${esc(ui.err)}</p><button class="main">Join</button></form>
   <button class="link" data-act="signout">Sign in a different way</button></div>`}
 
@@ -776,6 +803,8 @@ function syncStep(){if(leaving||S.phase==='loading'||ui.place)return;const on=!!
 try{history.scrollRestoration='manual'}catch{}
 addEventListener('popstate',()=>{if(leaving){leaving=false;return syncStep()}if(!step)return;step=false;
   // With a sheet open, going back closes just the sheet.
+  if(cropper.open){cropper.close();return syncStep()}
+  if(picker.open){picker.close();return syncStep()}
   if(dlg.open){dlg.close();return syncStep()}
   turn++;ui.open=null;render();scrollTo(0,ui.y)});
 // A message can carry one button, like Undo. It stays up longer so there's time to reach it.
@@ -855,25 +884,50 @@ function listDialog(l){const at=l&&kindOf(l)!=='person'?houseOf(l.id):null,locke
   const kinds=dlg.querySelectorAll('[name=kind]'),ownText=()=>{const p=dlg.querySelector('[name=kind]:checked').value==='person';$('#own').hidden=p;$('#solo').hidden=!p};kinds.forEach(i=>i.onchange=ownText);ownText()}
 // Shrinks a photo on the device before saving. Redrawing it also drops hidden details like where it was taken.
 async function shrink(file){let url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
-  let side=520,q=.78,out;do{const k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);side*=.8;q=Math.max(.6,q-.06)}while(out.length>70000&&side>200);return out}
+  let side=900,q=.78,out;do{const k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);side*=.8;q=Math.max(.6,q-.06)}while(out.length>140000&&side>200);return out}
   catch{throw{msg:'That photo couldn’t be opened. Try a different one, or a JPEG or PNG.'}}finally{URL.revokeObjectURL(url)}}
-function lookDialog(l){const o=lookOf(l.id),k={style:styleOf(o),hue:hueNo(l.id),photo:safePhoto(o.photo),pos:o.pos||'50 50'};
-  ask(`<form data-form="dlg"><h2 id="dlgTitle">Change look</h2><div id="pv" class="pv"></div>
-  <fieldset><legend>Style</legend>${chips('style',[['color','Color'],['gift','Gift'],['photo','Photo']],k.style)}</fieldset>
-  <fieldset id="hues"><legend>Color</legend><div class="sw">${COLORS.map((n,i)=>`<label class="c${i}"><input type="radio" name="hue" value="${i}" aria-label="${n}" ${i===k.hue?'checked':''}><span></span></label>`).join('')}</div></fieldset>
-  <div id="ph"><label class="pick">Choose a photo<input type="file" id="file" accept="image/*"></label><p class="soft small" id="tip" style="margin-top:8px"></p></div>${btns('Save look')}</form>`,
-  async()=>{if(k.style==='photo'&&!k.photo)throw{msg:'Choose a photo first.'};await store.saveLook(l.id,{style:k.style,hue:k.hue,photo:k.style==='photo'?k.photo:'',pos:k.pos});toast('Look saved')});
-  const pv=$('#pv'),draw=()=>{const st=k.style==='photo'&&!k.photo?'none':k.style;
-    pv.innerHTML=st==='none'?'<div class="tile blank"><span class="soft">Your photo will show here</span></div>':`<div class="tile c${k.hue} s-${st}">${art(l,k)}<span class="tx"><span class="name">${esc(l.name)}</span><span class="st0">How others see it</span></span></div>`;
-    $('#hues').hidden=k.style==='photo';$('#ph').hidden=k.style!=='photo';$('#tip').textContent=k.photo?'Drag the photo to position it. Only your family can see it.':'On an iPhone, tap this and pick Photo Library. Only your family can see it.';pv.classList.toggle('drag',st==='photo')};
-  dlg.querySelectorAll('[name=style]').forEach(i=>i.onchange=()=>{k.style=i.value;$('#dlg .err').textContent='';draw()});
-  dlg.querySelectorAll('[name=hue]').forEach(i=>i.onchange=()=>{k.hue=+i.value;draw()});
-  $('#file').onchange=async e=>{const f=e.target.files[0],er=$('#dlg .err');if(!f)return;er.textContent='';$('#tip').textContent='Getting your photo ready…';try{k.photo=await shrink(f);k.pos='50 50'}catch(x){er.textContent=x.msg}draw()};
-  let at=null;pv.onpointerdown=e=>{if(!pv.classList.contains('drag'))return;const im=pv.querySelector('.pic'),b=im.getBoundingClientRect(),s=Math.max(b.width/im.naturalWidth,b.height/im.naturalHeight);
-    at={x:e.clientX,y:e.clientY,p:k.pos.split(' ').map(Number),ox:im.naturalWidth*s-b.width,oy:im.naturalHeight*s-b.height};pv.setPointerCapture(e.pointerId)};
-  pv.onpointermove=e=>{if(!at)return;const m=(p,d,o)=>o>1?Math.round(Math.min(100,Math.max(0,p-d/o*100))):50;k.pos=m(at.p[0],e.clientX-at.x,at.ox)+' '+m(at.p[1],e.clientY-at.y,at.oy);pv.querySelector('.pic').style.objectPosition=safePos(k.pos)};
-  pv.onpointerup=pv.onpointercancel=()=>{at=null};draw()}
+// The crop screen: drag to move, pinch (or scroll) to zoom, double-tap to jump in. Gives back the crop, or nothing if cancelled.
+const cropper=$('#crop');
+function cropPhoto(src,pos){return new Promise((done,fail)=>{const im=cropper.querySelector('img'),box=cropper.querySelector('.frame'),pts=new Map();let W,H,min,s,x,y,from=null,tap=0,out='';
+  const put=()=>{s=Math.min(min*3,Math.max(min,s));x=Math.min(0,Math.max(W-im.naturalWidth*s,x));y=Math.min(0,Math.max(H-im.naturalHeight*s,y));im.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  // Keep the same spot of the photo under the fingers while it moves and grows.
+  const zoomAt=(n,cx,cy)=>{n=Math.min(min*3,Math.max(min,n));x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;put()};
+  const mid=()=>{const a=[...pts.values()],r=box.getBoundingClientRect();return {x:a.reduce((t,p)=>t+p.x,0)/a.length-r.left,y:a.reduce((t,p)=>t+p.y,0)/a.length-r.top,gap:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}};
+  const mark=()=>{from=pts.size?mid():null};
+  const read=()=>{const at=(v,o)=>o<-.5?Math.round(v/o*100):50;return `${at(x,W-im.naturalWidth*s)} ${at(y,H-im.naturalHeight*s)} ${Math.round(s/min*10)}`};
+  const lay=p=>{W=box.clientWidth;H=box.clientHeight;min=Math.max(W/im.naturalWidth,H/im.naturalHeight);s=min*zoomOf(p)/10;const [a,b]=p.split(' ').map(Number);x=(W-im.naturalWidth*s)*(a||0)/100;y=(H-im.naturalHeight*s)*(b||0)/100;put()};
+  box.onpointerdown=e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{box.setPointerCapture(e.pointerId)}catch{}mark();
+    if(pts.size===1){const m=mid();if(tap&&Date.now()-tap.t<300&&Math.hypot(m.x-tap.x,m.y-tap.y)<30){zoomAt(s>min*1.5?min:min*2,m.x,m.y);tap=0}else tap={t:Date.now(),...m}}else tap=0};
+  box.onpointermove=e=>{if(!from||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mid();x+=m.x-from.x;y+=m.y-from.y;if(from.gap&&m.gap)zoomAt(s*m.gap/from.gap,m.x,m.y);else put();from=m};
+  box.onpointerup=box.onpointercancel=e=>{pts.delete(e.pointerId);mark()};
+  box.onwheel=e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX-r.left,e.clientY-r.top)};
+  box.onkeydown=e=>{const k=e.key,d={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[k];if(d){x+=d[0];y+=d[1];put()}else if(k==='+'||k==='=')zoomAt(s*1.1,W/2,H/2);else if(k==='-')zoomAt(s/1.1,W/2,H/2);else return;e.preventDefault()};
+  const shape=k=>{box.dataset.shape=k;cropper.querySelectorAll('[data-shape]').forEach(b=>{if(b!==box)b.setAttribute('aria-pressed',b.dataset.shape===k)})};shape('circle');
+  cropper.querySelector('.shapes').onclick=e=>{const b=e.target.closest('button');if(b)shape(b.dataset.shape)};
+  const turn=()=>lay(read());
+  cropper.querySelector('.ok').onclick=()=>{out=read();cropper.close()};cropper.querySelector('.no').onclick=()=>cropper.close();
+  cropper.onclose=()=>{removeEventListener('resize',turn);im.removeAttribute('src');done(out)};
+  im.src=src;im.decode().then(()=>{cropper.showModal();lay(pos||'50 50');addEventListener('resize',turn);box.focus({preventScroll:true})}).catch(fail)})}
+// Color and style, for tiles without a photo.
+function lookDialog(l){const o=lookOf(l.id),k={style:styleOf(o)==='gift'?'gift':'color',hue:hueNo(l.id)},mine=l.id===S.me;
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">Color and style</h2><div id="pv" class="pv"></div>
+  <fieldset><legend>Color</legend><div class="sw">${COLORS.map((n,i)=>`<label class="c${i}"><input type="radio" name="hue" value="${i}" aria-label="${n}" ${i===k.hue?'checked':''}><span></span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Style</legend>${chips('style',[['color','Plain'],['gift','Gift wrap']],k.style)}</fieldset>${btns('Save')}</form>`,
+  async()=>{await store.saveLook(l.id,{style:k.style,hue:k.hue,photo:'',pos:'50 50'});if(mine)setTimeout(accountDialog);else toast('Saved')});
+  const draw=()=>$('#pv').innerHTML=`<div class="tile c${k.hue} s-${k.style}">${art(l,k)}<span class="tx"><span class="name">${esc(l.name)}</span></span></div>`;
+  dlg.querySelectorAll('[name=style]').forEach(i=>i.onchange=()=>{k.style=i.value;draw()});
+  dlg.querySelectorAll('[name=hue]').forEach(i=>i.onchange=()=>{k.hue=+i.value;draw()});draw()}
+// The menu behind the pencil. Picking a photo goes to the crop screen, and Choose there saves it.
+const picker=$('#picker');
+function photoMenu(l){const o=lookOf(l.id),has=styleOf(o)==='photo'&&safePhoto(o.photo),mine=l.id===S.me;
+  picker.innerHTML=`<div class="acts"><label class="act">${has?'Choose a new photo':'Choose photo'}${icon('image')}<input type="file" id="file" accept="image/*"></label>${has?`<button type="button" data-p="crop">Crop photo${icon('crop')}</button><button type="button" class="bad" data-p="gone">Remove photo${icon('trash')}</button>`:`<button type="button" data-p="color">Color and style${icon('drop')}</button>`}</div><div class="acts"><button type="button" class="stop" data-p="no">Cancel</button></div>`;
+  const save=async(d,msg)=>{const av=document.querySelector(mine?'#dlg .face':'.hero');av?.classList.add('saving');try{await store.saveLook(l.id,{hue:hueNo(l.id),...d});if(mine){if(dlg.open)accountDialog()}else toast(msg)}catch(e){av?.classList.remove('saving');oops(e)}};
+  const oops=e=>{const m=e?.msg||(e?.code?say(e):'That photo wouldn’t open. Try another one.'),er=mine&&dlg.open&&dlg.querySelector('.err');if(er)er.textContent=m;else toast(m)};
+  const crop=async(src,pos)=>{const at=await cropPhoto(src,pos);if(at)await save({style:'photo',photo:src,pos:at},'Photo saved')};
+  picker.querySelector('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;picker.close();try{await crop(await shrink(f),'50 50')}catch(x){oops(x)}};
+  picker.onclick=e=>{const b=e.target.closest('[data-p]');if(!b){if(e.target===picker)picker.close();return}picker.close();const a=b.dataset.p;if(a==='crop')crop(has,o.pos||'50 50').catch(oops);if(a==='color')lookDialog(l);if(a==='gone')save({style:'color',photo:'',pos:'50 50'},'Photo removed')};
+  picker.showModal();picker.focus({preventScroll:true})}
 function houseDialog(h){let okd='';const was=h?.members||[S.me],inside=!!h&&was.includes(S.me),L=sorted().filter(l=>{const o=homeOf(l);return !o||o.id===h?.id}),box=l=>`<label><input type="checkbox" name="m" value="${esc(l.id)}" ${was.includes(l.id)?'checked':''}${''}><span>${icon(kindOf(l)==='person'?'user':kindOf(l))}${esc(l.id===S.me?'Me':l.name)}</span></label>`,ppl=L.filter(l=>kindOf(l)==='person'),pets=L.filter(l=>kindOf(l)!=='person');
   ask(`<form data-form="dlg"><h2 id="dlgTitle">${h?'Edit household':'Set up your household'}</h2><label>Household name<input name="name" required maxlength="40" value="${esc(h?.name)}" placeholder="Like “The Garcias”"></label>
   <fieldset><legend>Who’s in it?</legend><div class="chips">${ppl.map(box).join('')}</div></fieldset>
@@ -891,11 +945,13 @@ function eventDialog(e){const yearly=e?e.date.length===5:true,sel=(v,t,c)=>`<opt
   const ty=dlg.querySelector('[name=type]'),yr=dlg.querySelector('[name=yearly]'),who=dlg.querySelector('select[name=listId]');ty.onchange=()=>{yr.checked=!['graduation','event'].includes(ty.value);if(who&&ty.value==='holiday')who.value='';sur()};
   const sur=()=>{const b=$('#sur');if(!b)return;const l=listOf(who.value);b.hidden=!l||l.id===S.me||l.managed;if(b.hidden)b.firstElementChild.checked=false;else b.lastElementChild.textContent=`Keep it a surprise from ${l.name}`};if(who)who.onchange=sur;sur()}
 const themeRow=()=>{const now=document.documentElement.dataset.theme||'auto';return `<h3 class="dueh">Appearance</h3><div class="seg look3" role="group" aria-label="Appearance">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([k,t])=>`<button type="button" data-act="theme" data-t="${k}" aria-pressed="${k===now}">${t}</button>`).join('')}</div>`};
-function accountDialog(){const m=store.methods(),ways=[m.code&&'a passcode',m.email&&'your email',m.google&&'Google'].filter(Boolean);
-  ask(`<h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2><p class="soft" style="margin-top:6px">You sign in with ${names(ways)}.${m.as&&m.as!==slugify(listOf(S.me)?.name||'')?` For your passcode, your name is still “${esc(m.as)}.”`:''}</p>${m.code&&!m.google?'<p style="margin-top:12px">Add a backup so a forgotten passcode can’t lock you out.</p>':''}<p class="err" role="alert"></p>
-  <div class="acts"><button data-act="myname">Edit name</button>${m.google?'':'<button data-act="addgoogle">Add Google</button>'}${m.code?'<button data-act="useemail">Use email instead</button>':''}</div>${themeRow()}${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button data-act="signout">Sign out</button><button class="bad" data-act="removeme">Remove my list</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
-function nameDialog(){const l=listOf(S.me),m=store.methods();
-  ask(`<form data-form="dlg"><h2 id="dlgTitle">Edit name</h2><label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(l.name)}"></label>${m.code?`<p class="soft small" style="margin-top:10px">This doesn’t change how you sign in. With your passcode, keep using ${m.as?`“${esc(m.as)}”`:'the name you signed up with'}.</p>`:''}${btns('Save changes')}</form>`,
+function accountDialog(){const m=store.signedInAs();
+  ask(`<div class="prof"><button class="face" data-act="look" data-id="${S.me}" aria-label="Edit your photo">${faceOf(S.me)}<span class="pen">${icon('pencil')}</span></button><h2 id="dlgTitle">${esc(listOf(S.me)?.name)}</h2></div><p class="err" role="alert"></p>
+  <div class="acts"><button data-act="myname">Edit name${icon('next')}</button>${m.password?`<button data-act="newpass">Change password${icon('next')}</button>`:''}<div class="as"><span>${m.password?'Email':'Google'}</span><span class="val">${esc(m.email)}</span></div></div>${themeRow()}${S.goneLists.filter(l=>l.by===S.me||(l.owners||[]).includes(S.me)).map(l=>`<div class="row"><span>${esc(l.name)}’s list was deleted.</span><button data-act="restore" data-id="${l.id}">Restore</button></div>`).join('')}<div class="acts"><button data-act="signout">Sign out</button><button class="bad" data-act="removeme">Remove my list</button></div><div class="dfoot row"><button data-act="close">Close</button></div>`)}
+// A new password is set through an emailed link, the same as when one is forgotten.
+function passwordDialog(){const e=store.signedInAs().email;confirmDialog('Change password',`We’ll email a link to ${e}. Open it to choose a new password.`,'Send the link',async()=>{await store.reset(e);toast('Link sent. Check your email.')})}
+function nameDialog(){const l=listOf(S.me);
+  ask(`<form data-form="dlg"><h2 id="dlgTitle">Edit name</h2><label>Your name, as the family knows you<input name="name" required maxlength="40" value="${esc(l.name)}"></label>${btns('Save changes')}</form>`,
   async f=>{const n=f.name.trim(),s=slugify(n),old=l.name;if(!s)throw{msg:'Type your name.'};if(n===old)return;
     if(S.lists.some(x=>x.id!==S.me&&slugify(x.name)===s))throw{msg:`${n} is already on the list. Add a last initial.`};
     try{await store.rename(n,s)}catch(e){throw e?.code==='name-taken'?{msg:`${n} is already taken. Add a last initial.`}:e}
@@ -905,11 +961,9 @@ function nameDialog(){const l=listOf(S.me),m=store.methods();
 function removeMe(){const mine=S.claims.filter(c=>c.by===S.me&&c.status==='reserved'),n=S.items.filter(i=>i.listId===S.me&&!i.got).length;
   confirmDialog('Remove your list?',`This is for when you’ve joined twice. The family won’t see you${n?` or the ${n===1?'gift':`${n} gifts`} on your list`:''}${mine.length?`, and ${mine.length===1?'the gift':`the ${mine.length} gifts`} you planned to buy will open up for others`:''}. To bring it back, sign in this same way again.`,'Remove my list',async()=>{
     for(const c of mine)await(c.with?.length?store.handOff(c):store.unclaim(c.id));await store.removeList(S.me);ui.open=null;ui.tab='home';render()})}
-function emailDialog(){ask(`<form data-form="dlg"><h2 id="dlgTitle">Use email instead</h2><p class="soft" style="margin-top:6px">We’ll send you a link. After you open it, sign in with <strong>Email</strong> and the passcode you use now. If you ever forget it, you can reset it by email.</p><label>Email<input name="email" type="email" autocomplete="email" required></label>${btns('Send the link')}</form>`,
-  async f=>{try{await store.useEmail(f.email.trim())}catch(e){throw e?.code==='auth/email-already-in-use'?{msg:'That email already has its own sign-in here. Use a different one.'}:e};toast('Check your email for the link')})}
 function confirmDialog(t,p,ok,fn){ask(`<form data-form="dlg"><h2 id="dlgTitle">${esc(t)}</h2><p style="margin-top:8px">${esc(p)}</p>${btns(ok)}</form>`,fn)}
 
-const ERR={'auth/invalid-credential':'That name or email and passcode don’t match. If you’ve changed your name in the app, use the one you signed up with. First time here? Use the button below.','auth/user-not-found':'No sign-in found. First time here? Use the button below.','auth/wrong-password':'That passcode or password isn’t right.','auth/email-already-in-use':'That one’s already set up. Choose “I already have a sign-in.”','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the name or email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use a passcode instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','auth/requires-recent-login':'For safety, sign out, sign back in, then try this again.','auth/credential-already-in-use':'That Google account already has its own list here. Use a different one.','auth/provider-already-linked':'Google is already added.','name-taken':'That name is already on the list. If it’s you, go back and sign in the way you did before.'};
+const ERR={'auth/invalid-credential':'That email and password don’t match. If you joined with Google, use Continue with Google.','auth/user-not-found':'No account with that email yet. Create one below.','auth/wrong-password':'That password isn’t right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or use Continue with Google.','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'Check the email and try again.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups, or use your email instead.','auth/unauthorized-domain':'This web address isn’t on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'This sign-in method isn’t turned on in Firebase yet.','auth/requires-recent-login':'For safety, sign out, sign back in, then try this again.','auth/credential-already-in-use':'That Google account already has its own list here. Use a different one.','auth/provider-already-linked':'Google is already added.','name-taken':'That name is already on the list. If it’s you, sign in the way you did before. If not, add a last initial.'};
 const quiet=['auth/popup-closed-by-user','auth/cancelled-popup-request'];
 const say=e=>e?.msg||ERR[e?.code]||(console.error(e),'That didn’t work. Check your connection and try again.');
 async function run(fn,ok,label,after){if(ui.busy)return;ui.busy=true;try{await fn();if(ok)toast(ok,label,after)}catch(e){toast(e?.code==='permission-denied'?'Someone else may have just claimed it. Check the list again.':say(e))}finally{ui.busy=false}}
@@ -928,7 +982,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     tick(){const c=S.claims.find(c=>c.id===id),on=c.status!=='purchased';b.classList.toggle('on',on);b.classList.add('pop');setTimeout(()=>run(()=>store.claim(g,on?'purchased':'reserved',c.eventId||''),on?'Marked as bought':'Back to not bought'),calm.matches?0:260)},viewas(){hush_();ui.drafts.clear();store.viewAs(id)},close(){if(dlg.draft){ui.drafts.delete(dlg.draft);dlg.draft=null}dlg.close()},more(){const f=dlg.querySelector('form');if(!f.reportValidity())return;dlg.more=true;f.requestSubmit(f.querySelector('.main'))},
     // One tap claims it for the next event. Change opens the gift, where the event can be switched or the claim dropped.
     get(){if(S.claims.some(x=>x.id===id))return getDialog(g);if(dlg.open)dlg.close();const ev=nextFor(g),e=eventOf(ev);ui.just=id;setTimeout(()=>ui.just='',900);
-      run(()=>store.claim(g,'reserved',ev),`You’re getting this${e?` for ${evn(e)}`:''}`,'Change',()=>{const x=[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);if(x)giftSheet(x)})},look(){lookDialog(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared list will go away. This can’t be undone.','Delete household',async()=>{await store.closeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${evn(e,1)}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
+      run(()=>store.claim(g,'reserved',ev),`You’re getting this${e?` for ${evn(e)}`:''}`,'Change',()=>{const x=[...S.items,...S.secrets,...S.claims].find(x=>x.id===id);if(x)giftSheet(x)})},look(){photoMenu(listOf(id))},addhouse(){houseDialog()},edithouse(){houseDialog(S.houses.find(h=>h.id===id))},delhouse(){confirmDialog('Delete this household?','The people and pets keep their own lists. The household’s shared list will go away. This can’t be undone.','Delete household',async()=>{await store.closeHouse(id);ui.open=null;render()})},editlist(){listDialog(listOf(id))},addevent(){eventDialog()},editevent(){eventDialog(eventOf(id))},delevent(){const e=eventOf(id);confirmDialog('Remove this event?',`Gifts tagged “${evn(e,1)}” stay claimed, but won’t show an event.`,'Remove event',()=>store.remove(e.surprise?'surprises':'events',id))},
     // A double tap on “I’ll get this” must not land on “Mark bought,” which takes its place.
     claim(){if(ui.just===id&&!b.closest('dialog'))return;run(()=>store.claim(g,b.dataset.s,S.claims.find(c=>c.id===id)?.eventId||''),b.dataset.s==='purchased'?'Marked as bought':'Back to not bought')},putback(){run(()=>store.save('items',id,{listId:S.goneItems.find(x=>x.id===id).listId,gone:0}),'Back on the list')},
     async restore(){await run(()=>store.restoreList(id),'List restored');dlg.close()},
@@ -941,13 +995,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     chip(){const on=!!b.dataset.on;run(()=>store.chipIn(S.claims.find(c=>c.id===id),on),on?`You’re splitting this with ${names([S.claims.find(c=>c.id===id)].flatMap(c=>c?[c.by,...(c.with||[])]:[]).filter(x=>x!==S.me).map(nameOf))}`:'You’re no longer splitting this',!on&&!moot(S.claims.find(c=>c.id===id))&&'Undo',!on&&!moot(S.claims.find(c=>c.id===id))&&(()=>run(()=>store.chipIn(S.claims.find(c=>c.id===id)||g,true),'You’re in on this gift')))},
     got(){run(()=>store.save('items',id,{listId:g.listId,got:clock()}),'Moved to “Already have”','Undo',()=>run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list'))},ungot(){run(()=>store.save('items',id,{listId:g.listId,got:0}),'Back on the list')},
     again(){run(()=>store.save('items',null,{listId:g.listId,title:g.title,url:g.url||'',price:g.price||'',note:g.note||'',eventId:'',want:false}),'Added to the list again')},
-    nobackup(){hush('backup',90);render()},
     wrap(){wrapDialog()},later(){const k=id+b.dataset.d,n='again:'+S.me+k,twice=mem.get(n);if(!store.demo)mem.set(n,1);hush(k,twice?60:3);render()},
     none(){dlg.close();for(let w;w=wrapEvent();)hush(w.e.id+iso(w.d),60);render();toast('They’ll stay on the list')},
-    about(){aboutDialog(listOf(id))},useemail(){emailDialog()},
+    about(){aboutDialog(listOf(id))},newpass(){passwordDialog()},
     theme(){const t=b.dataset.t;setTheme(t);mem.set('theme',t);dlg.querySelectorAll('[data-act=theme]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
     myname(){nameDialog()},removeme(){removeMe()},comeback(){run(()=>store.restoreList(S.me),'Welcome back')},
-    async addgoogle(){try{await store.addGoogle();toast('Google added');accountDialog()}catch(x){if(!quiet.includes(x.code))dlg.querySelector('.err').textContent=say(x)}},
+
     async paste(){const er=dlg.querySelector('.err');er.textContent='';try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;dlg.takeLink(t)}catch{dlg.querySelector('[name=url]').focus();er.textContent='Press and hold the link box, then tap Paste.'}},
     add(){giftDialog(c)},edit(){giftDialog(c,g)},
     keep(){run(()=>store.keep(S.claims.find(x=>x.id===id)),'Still yours')},
@@ -963,18 +1016,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     addlist(){listDialog()},
     dellist(){confirmDialog('Delete this list?','You can bring it back from your profile for 30 days.','Delete list',async()=>{await store.removeList(id);ui.open=null;render();toast('List deleted')})},
 menu(){accountDialog()},
-    signout(){if(dlg.open)dlg.close();hush_();ui.drafts.clear();ui.place=null;try{localStorage.removeItem('place')}catch{}ui.err='';ui.open=null;ui.tab='home';ui.joinName='';ui.typed='';ui.askName=false;store.signOut()},
-    method(){ui.typed=$('[name=id]')?.value||ui.typed;ui.method=b.dataset.m;ui.err='';again()},new(){ui.typed=$('[name=id]')?.value||ui.typed;ui.isNew=!ui.isNew;ui.err='';again()},
-    async google(){try{await store.google();mem.set('giftMethod','google')}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
+    signout(){if(dlg.open)dlg.close();hush_();ui.drafts.clear();ui.place=null;try{localStorage.removeItem('place')}catch{}ui.err='';ui.open=null;ui.tab='home';ui.joinName='';ui.typed='';store.signOut()},
+    new(){ui.typed=$('[name=id]')?.value||ui.typed;ui.isNew=!ui.isNew;ui.err='';again()},
+    async google(){try{await store.google()}catch(x){if(!quiet.includes(x.code)){$('.err').textContent=say(x)}}},
     async reset(){const f=$('[name=id]');if(!f.reportValidity())return;try{await store.reset(f.value.trim());$('.err').textContent='If that email has a sign-in, a reset link is on its way.'}catch(x){$('.err').textContent=say(x)}}
   });ACT_[act]?.()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,d=Object.fromEntries(new FormData(f)),btn=f.querySelector('.main'),err=f.querySelector('.err');
   err.textContent='';btn.disabled=true;
   try{if(k==='dlg'){if(await onOk(d,new FormData(f))!==true)dlg.close()}
-    else if(k==='auth'){if(ui.method==='code'&&!slugify(d.id))throw{msg:'Type your name.'};ui.err='';if(ui.isNew){if(ui.method==='code')ui.joinName=d.id.trim();await store.signUp(ui.method,d.id,d.pw)}else await store.signIn(ui.method,d.id,d.pw);mem.set('giftMethod',ui.method);ui.isNew=false}
+    else if(k==='auth'){ui.err='';await(ui.isNew?store.signUp(d.id,d.pw):store.signIn(d.id,d.pw));ui.isNew=false}
     else if(k==='join'){const n=d.name.trim();if(!slugify(n))throw{msg:'Type your name.'};ui.err='';await store.join(n,d.code.trim())}
-  }catch(x){if(x?.code==='name-taken'&&!ui.askName){ui.askName=true;ui.err=ERR['name-taken'];again();const c=$('[name=code]');if(c)c.value=d.code||'';return}
-    err.textContent=x?.code==='auth/email-already-in-use'&&ui.method==='code'&&k==='auth'?`Someone already signs in as ${d.id.trim()}. If that’s you, tap “I already have a sign-in.” If not, add a last initial.`:x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
+  }catch(x){err.textContent=x?.code==='permission-denied'?(k==='join'?'That family code isn’t right.':'You can’t change this one.'):say(x)}
   finally{btn.disabled=false}});
 
 // Leaving the app saves where you were and what you were typing, on this device only, for half an hour.
